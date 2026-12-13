@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sky_fauna"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "sky_fauna:whale_bone_block"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "sky_fauna:whale_bone_dust",
+      "count": 4
+    },
+    {
+      "id": "sky_fauna:whale_bone_dust",
+      "chance": 0.5
+    }
+  ]
+}

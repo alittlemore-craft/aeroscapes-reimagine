@@ -3612,6 +3612,27 @@
       "parity": "exact",
       "review": {},
       "verification": "The official CurseForge CDN file matches the GitHub release JAR byte for byte."
+    },
+    {
+      "slug": "evasion",
+      "primary_project_id": "github:alittlemore-craft/evasion",
+      "primary_sha512": "1eb6728c9af67327f9ff5e39c568150bbf6cf62996802e97c2793642f953d4ed138d1f981a6437c62135d8334633ee5bb36fd390eac40bf23495ea389ae1c74e",
+      "status": "blocked",
+      "reason": "Evasion 0.1.0.alpha.4 is available only on GitHub. No CurseForge project or file ID exists."
+    },
+    {
+      "slug": "held-models",
+      "primary_project_id": "github:alittlemore-craft/held-models",
+      "primary_sha512": "77445841a635e72ad2bb22f4bea2a5a0cc20e01b362d2a6a83523e4b73ebba1728ead87d7ab60e5488cc956183dfdc1481b1bcf7ac81af53aa7ee8e8a8e41311",
+      "status": "blocked",
+      "reason": "Held Models 0.1.0.alpha.4 is available only on GitHub. No CurseForge project or file ID exists."
+    },
+    {
+      "slug": "sky-fauna",
+      "primary_project_id": "github:alittlemore-craft/sky-fauna",
+      "primary_sha512": "7b377b16978989ff4896fa687200dbbe4cd0eda0a01c7c94acdf79274a6833e3315f075d2f391f055d31852511a0d9950f8dc7ba7070d69f3f391894b7c7256f",
+      "status": "blocked",
+      "reason": "Sky Fauna 0.1.0.alpha.3 is available only on GitHub. No CurseForge project or file ID exists."
     }
   ],
   "policy_url": "https://support.curseforge.com/support/solutions/articles/9000197908",

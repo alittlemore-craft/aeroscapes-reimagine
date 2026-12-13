@@ -1,0 +1,12 @@
+name = "A Little More: Sky Fauna"
+filename = "sky_fauna-neoforge-1.21.1-0.1.0.alpha.3.jar"
+side = "both"
+
+[download]
+url = "https://github.com/alittlemore-craft/sky-fauna/releases/download/v0.1.0.alpha.3/sky_fauna-neoforge-1.21.1-0.1.0.alpha.3.jar"
+hash-format = "sha512"
+hash = "7b377b16978989ff4896fa687200dbbe4cd0eda0a01c7c94acdf79274a6833e3315f075d2f391f055d31852511a0d9950f8dc7ba7070d69f3f391894b7c7256f"
+
+[source.github]
+repository = "alittlemore-craft/sky-fauna"
+tag = "v0.1.0.alpha.3"

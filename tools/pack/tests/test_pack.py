@@ -475,6 +475,35 @@ def test_maven_dependency_keeps_exact_identity_and_export(
         audit_metadata(source, (replace(maven_artifact, version_id="1.0.4"),))
 
 
+@pytest.mark.parametrize("version", ["v1.0.0.alpha.4", "v1.0.0.beta.2", "v1.0.0"])
+def test_github_pin_requires_matching_release_and_filename(
+    project: Project, artifact: Artifact, version: str
+) -> None:
+    metadata = project.pack / "mods/client.pw.toml"
+    url = f"https://github.com/demo/client/releases/download/{version}/client.jar"
+    pin = (
+        metadata.read_text(encoding="utf-8")
+        .split("[update.modrinth]")[0]
+        .replace("https://cdn.modrinth.com/data/fixture/client.jar", url)
+        + f'[source.github]\nrepository = "demo/client"\ntag = "{version}"\n'
+    )
+    metadata.write_text(pin, encoding="utf-8")
+    write_lock(project.pack)
+    source = read_source(project.pack)
+    selected = replace(artifact, project_id="github:demo/client", version_id=version)
+    audit_metadata(source, (selected,))
+    assert source.dependencies["mods/client.jar"].url == url
+    for old, wrong in (
+        ("demo/client", "demo/other"),
+        (version, "v2.0.0"),
+        ("client.jar", "other.jar"),
+    ):
+        metadata.write_text(pin.replace(url, url.replace(old, wrong)), encoding="utf-8")
+        write_lock(project.pack)
+        with pytest.raises(PackError, match="GitHub release URL"):
+            read_source(project.pack)
+
+
 def test_curseforge_dependency_keeps_exact_file_identity(
     project: Project, artifact: Artifact
 ) -> None:
@@ -517,6 +546,8 @@ def test_curseforge_ids_must_be_positive_integers(
     "provenance",
     [
         "",
+        '[source.github]\nrepository = "demo/client"\ntag = "v1.0.0"\n'
+        '[update.modrinth]\nmod-id = "fixture"\nversion = "exact"\n',
         '[update.modrinth]\nmod-id = "fixture"\nversion = "exact"\n'
         '[source.maven]\ngroup = "dev.engine-room"\nartifact = "flywheel"\n'
         'version = "1.0.6"\n',

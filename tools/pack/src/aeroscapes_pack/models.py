@@ -120,9 +120,15 @@ class PinnedFile:
             raise PackError(f"{context}: dependency needs an exact SHA-512")
         update = table(record.get("update", {}), f"{context}.update")
         source = table(record.get("source", {}), f"{context}.source")
-        if sum(("modrinth" in update, "curseforge" in update, "maven" in source)) != 1:
+        identities = (
+            "modrinth" in update,
+            "curseforge" in update,
+            "maven" in source,
+            "github" in source,
+        )
+        if sum(identities) != 1:
             raise PackError(
-                f"{context}: need exactly one Modrinth, CurseForge or Maven source identity"
+                f"{context}: need exactly one Modrinth, CurseForge, Maven or GitHub source identity"
             )
         if "modrinth" in update:
             modrinth = table(update.get("modrinth"), f"{context}.update.modrinth")
@@ -136,6 +142,21 @@ class PinnedFile:
                 raise PackError(f"{context}: CurseForge project-id and file-id must be positive")
             project_id = f"curseforge:{project}"
             version_id = str(version)
+        elif "github" in source:
+            github = table(source.get("github"), f"{context}.source.github")
+            repository = field(github, "repository", context)
+            version_id = field(github, "tag", context)
+            if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9][A-Za-z0-9_.-]*", repository):
+                raise PackError(f"{context}: invalid GitHub repository")
+            if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.+-]*", version_id):
+                raise PackError(f"{context}: invalid GitHub release tag")
+            filename = field(record, "filename", context)
+            expected = f"https://github.com/{repository}/releases/download/{version_id}/{filename}"
+            if field(download, "url", context) != expected:
+                raise PackError(
+                    f"{context}: GitHub release URL must match repository, tag and file"
+                )
+            project_id = f"github:{repository}"
         else:
             maven = table(source.get("maven"), f"{context}.source.maven")
             group = field(maven, "group", context)

@@ -73,6 +73,13 @@ public final class TestAirshipBlueprint {
   private static final BlockPos FREIGHT_TOOLS = new BlockPos(1, 1, 6);
   private static final double STANDARD_CARGO_MASS = 30.0;
   private static final BlockPos OFFSET = new BlockPos(-2, -1, -4);
+
+  enum Layout {
+    STANDARD,
+    FREIGHT,
+    EVASION
+  }
+
   private final SchematicLevel schematic;
   private final Map<BlockPos, BlockState> blocks;
 
@@ -86,6 +93,10 @@ public final class TestAirshipBlueprint {
   }
 
   public static TestAirshipBlueprint load(ServerLevel level, boolean freight) throws IOException {
+    return load(level, freight ? Layout.FREIGHT : Layout.STANDARD);
+  }
+
+  static TestAirshipBlueprint load(ServerLevel level, Layout layout) throws IOException {
     Map.of("aeronautics", "1.3.2", "simulated", "1.3.2", "create", "6.0.10", "sable", "2.0.6")
         .forEach(
             (id, expected) -> {
@@ -133,25 +144,13 @@ public final class TestAirshipBlueprint {
       if (!state.isAir()) blocks.put(position.offset(OFFSET).immutable(), state);
     }
     if (blocks.size() != 166) throw new IOException("Incomplete test-airship palette");
-    if (freight) fitFreight(blocks);
+    if (layout == Layout.FREIGHT) widenEnvelope(blocks, 2);
+    if (layout != Layout.STANDARD) fitFreight(blocks);
+    if (layout == Layout.EVASION) EvasionAirshipHull.fit(blocks);
     return new TestAirshipBlueprint(schematic, blocks);
   }
 
   private static void fitFreight(Map<BlockPos, BlockState> blocks) {
-    var envelope = nativeBlock("aeronautics", "white_envelope");
-    // Widen the gas cells symmetrically and close the new sides around the original drive shaft.
-    for (int side : new int[] {-1, 1}) {
-      for (int y = 5; y <= 7; y++) {
-        blocks.put(new BlockPos(2 * side, y, -3), envelope);
-        blocks.put(new BlockPos(2 * side, y, 5), envelope);
-        for (int z = -2; z <= 4; z++) {
-          blocks.remove(new BlockPos(2 * side, y, z));
-          blocks.put(new BlockPos(3 * side, y, z), envelope);
-          blocks.put(new BlockPos(2 * side, 4, z), envelope);
-          blocks.put(new BlockPos(2 * side, 8, z), envelope);
-        }
-      }
-    }
     blocks.put(
         FREIGHT_WINCH,
         nativeBlock("simulated", "rope_winch")
@@ -170,7 +169,26 @@ public final class TestAirshipBlueprint {
     blocks.put(FREIGHT_TOOLS, Blocks.BARREL.defaultBlockState());
   }
 
-  private static BlockState nativeBlock(String namespace, String path) {
+  private static void widenEnvelope(Map<BlockPos, BlockState> blocks, int wall) {
+    var envelope = nativeBlock("aeronautics", "white_envelope");
+    // Move both side walls and extend the caps around the existing drive shaft.
+    for (int side : new int[] {-1, 1}) {
+      int inside = wall * side;
+      int outside = (wall + 1) * side;
+      for (int y = 5; y <= 7; y++) {
+        blocks.put(new BlockPos(inside, y, -3), envelope);
+        blocks.put(new BlockPos(inside, y, 5), envelope);
+        for (int z = -2; z <= 4; z++) {
+          blocks.remove(new BlockPos(inside, y, z));
+          blocks.put(new BlockPos(outside, y, z), envelope);
+          blocks.put(new BlockPos(inside, 4, z), envelope);
+          blocks.put(new BlockPos(inside, 8, z), envelope);
+        }
+      }
+    }
+  }
+
+  static BlockState nativeBlock(String namespace, String path) {
     return BuiltInRegistries.BLOCK
         .getOptional(ResourceLocation.fromNamespaceAndPath(namespace, path))
         .orElseThrow()
@@ -193,6 +211,7 @@ public final class TestAirshipBlueprint {
           if (level.getBlockEntity(target) instanceof ExtraKinetics extra
               && extra.getExtraKinetics() != null) extra.getExtraKinetics().warnOfMovement();
           BlockEntity source = schematic.getBlockEntity(relative.subtract(OFFSET));
+          if (source != null && !source.getBlockState().is(state.getBlock())) source = null;
           CompoundTag data = BlockHelper.prepareBlockEntityData(level, state, source);
           if (source instanceof RedstoneLinkBlockEntity) {
             if (data == null) throw new IllegalStateException("Missing native radio settings");
@@ -200,24 +219,27 @@ public final class TestAirshipBlueprint {
                 data.getCompound("FrequencyFirst")
                     .getString("id")
                     .equals("aeronautics:adjustable_burner");
-            long token = ship.getUniqueId().getLeastSignificantBits();
-            ItemStack first = new ItemStack(Items.LEATHER_HELMET),
-                second = new ItemStack(Items.LEATHER_BOOTS);
-            first.set(
-                DataComponents.DYED_COLOR,
-                new DyedItemColor((int) (token >>> 24) & 0xffffff, false));
-            second.set(
-                DataComponents.DYED_COLOR,
-                new DyedItemColor(((int) token ^ (lift ? 0 : 1)) & 0xffffff, false));
-            data.put("FrequencyFirst", first.saveOptional(level.registryAccess()));
-            data.put("FrequencyLast", second.saveOptional(level.registryAccess()));
+            var keys = privateFrequency(ship, lift ? 0 : 1);
+            data.put("FrequencyFirst", keys.getFirst().saveOptional(level.registryAccess()));
+            data.put("FrequencyLast", keys.getLast().saveOptional(level.registryAccess()));
           }
+          data = EvasionTestShip.steeringSettings(ship, relative, data);
           BlockHelper.placeSchematicBlock(level, state, target, null, data);
         });
     for (Entity glue : schematic.getEntityList()) {
       glue.setPos(glue.position().add(Vec3.atLowerCornerOf(origin.offset(OFFSET))));
       if (!level.addFreshEntity(glue)) throw new IllegalStateException("Native glue rejected");
     }
+  }
+
+  static List<ItemStack> privateFrequency(ServerSubLevel ship, int channel) {
+    long token = ship.getUniqueId().getLeastSignificantBits();
+    ItemStack first = new ItemStack(Items.LEATHER_HELMET);
+    ItemStack second = new ItemStack(Items.LEATHER_BOOTS);
+    first.set(DataComponents.DYED_COLOR, new DyedItemColor((int) (token >>> 24) & 0xffffff, false));
+    second.set(
+        DataComponents.DYED_COLOR, new DyedItemColor(((int) token ^ channel) & 0xffffff, false));
+    return List.of(first, second);
   }
 
   public static <T extends BlockEntity> T entity(
@@ -234,6 +256,10 @@ public final class TestAirshipBlueprint {
   }
 
   public static void initialize(ServerSubLevel ship, Set<UUID> allocated, boolean freight) {
+    initialize(ship, allocated, freight ? Layout.FREIGHT : Layout.STANDARD);
+  }
+
+  static void initialize(ServerSubLevel ship, Set<UUID> allocated, Layout layout) {
     ServerLevel level = ship.getLevel();
     var container = SubLevelContainer.getContainer(level);
     for (BlockPos relative :
@@ -243,11 +269,8 @@ public final class TestAirshipBlueprint {
             new BlockPos(0, 1, 0),
             new BlockPos(1, 6, -2),
             new BlockPos(1, 6, 4))) entity(ship, relative, RedstoneLinkBlockEntity.class).tick();
-    PortableEngineBlockEntity engine = entity(ship, ENGINE, PortableEngineBlockEntity.class);
-    if (!engine.inventory.insertSlot(new ItemStack(Items.COAL_BLOCK, 64), 0, false).isEmpty())
-      throw new IllegalStateException("Engine rejected fuel");
-    engine.tick();
-    engine.tick();
+    fuelEngine(ship, ENGINE);
+    if (layout == Layout.EVASION) fuelEngine(ship, EvasionAirshipHull.AUXILIARY_ENGINE);
     entity(ship, DRIVE_LEVER, ThrottleLeverBlockEntity.class).setSignal(15);
     var bearing = entity(ship, BEARING, SwivelBearingBlockEntity.class);
     Set<UUID> before = new HashSet<>();
@@ -272,30 +295,45 @@ public final class TestAirshipBlueprint {
         .equals(ship.getUniqueId()))
       throw new IllegalStateException("Native steering ownership was not captured");
     HotAirBurnerBlockEntity burner = entity(ship, BURNER, HotAirBurnerBlockEntity.class);
-    burner.tick();
-    burner.tickBalloonLogic();
-    if (!(burner.getBalloon() instanceof ServerBalloon balloon))
-      throw new IllegalStateException("Downloaded envelope did not form a native balloon");
+    List<HotAirBurnerBlockEntity> burners =
+        layout == Layout.EVASION
+            ? List.of(
+                burner, entity(ship, EvasionAirshipHull.AFT_BURNER, HotAirBurnerBlockEntity.class))
+            : List.of(burner);
+    for (var heater : burners) {
+      heater.tick();
+      heater.tickBalloonLogic();
+    }
+    if (!(burner.getBalloon() instanceof ServerBalloon balloon)
+        || burners.stream().anyMatch(heater -> heater.getBalloon() != balloon))
+      throw new IllegalStateException("The ship's burners did not join one native balloon");
     Vec3 center = balloon.getCenter();
     Vector3d world =
         ship.logicalPose().transformPosition(new Vector3d(center.x, center.y, center.z));
     double pressure = DimensionPhysicsData.getAirPressure(level, world),
         strength = burner.getLiftingGasType().getLiftStrength();
     double mass = ship.getMassTracker().getMass() + child.getMassTracker().getMass();
-    double loadedMass = mass + (freight ? STANDARD_CARGO_MASS : 0);
+    double loadedMass = mass + (layout == Layout.FREIGHT ? STANDARD_CARGO_MASS : 0);
     if (balloon.getCapacity() * strength * pressure < loadedMass * 1.02)
       throw new IllegalStateException(
           "Not enough native lift at this altitude; create the test airship lower");
-    ScrollValueBehaviour amount = burner.getBehaviour(ScrollValueBehaviour.TYPE);
     double neutral = mass / (strength * pressure);
-    int signal = 8;
-    amount.setValue((int) (Math.ceil(neutral * 15 / signal / 5) * 5));
+    int signal = layout == Layout.EVASION ? 12 : 8;
+    int burnerTarget = (int) (Math.ceil(neutral * 15 / signal / burners.size() / 5) * 5);
     entity(ship, LIFT_LEVER, ThrottleLeverBlockEntity.class).setSignal(signal);
-    burner.updateSignal();
-    CompoundTag burnerTag = burner.saveCustomOnly(level.registryAccess());
-    burnerTag.putInt("SignalStrength", signal);
-    burner.loadCustomOnly(burnerTag, level.registryAccess());
-    double gas = Math.min(balloon.getCapacity(), amount.value * signal / 15.0);
+    int totalSetting = 0;
+    for (var heater : burners) {
+      ScrollValueBehaviour amount = heater.getBehaviour(ScrollValueBehaviour.TYPE);
+      amount.setValue(burnerTarget);
+      totalSetting += amount.value;
+      heater.updateSignal();
+      CompoundTag burnerTag = heater.saveCustomOnly(level.registryAccess());
+      burnerTag.putInt("SignalStrength", signal);
+      heater.loadCustomOnly(burnerTag, level.registryAccess());
+    }
+    double gas = Math.min(balloon.getCapacity(), totalSetting * signal / 15.0);
+    if (layout == Layout.EVASION && gas < neutral)
+      throw new IllegalStateException("The tender cannot reach neutral lift at this altitude");
     balloon.loadFrom(
         new SavedBalloon(
             new BoundingBox3i(balloon.getBounds()),
@@ -304,10 +342,16 @@ public final class TestAirshipBlueprint {
                 new LiftingGasHolder(
                     burner.getLiftingGasType(), new LiftingGasData(gas, gas, 0)))));
     balloon.tick();
-    if (freight) {
-      if (Math.min(balloon.getCapacity(), amount.value) * strength * pressure < loadedMass * 1.02)
+    if (layout != Layout.STANDARD) {
+      if (layout == Layout.FREIGHT
+          && Math.min(balloon.getCapacity(), totalSetting) * strength * pressure
+              < loadedMass * 1.02)
         throw new IllegalStateException("The test freighter cannot trim for its standard crate");
-      var tools = entity(ship, FREIGHT_TOOLS, BarrelBlockEntity.class);
+      var tools =
+          entity(
+              ship,
+              layout == Layout.EVASION ? EvasionAirshipHull.TOOLS : FREIGHT_TOOLS,
+              BarrelBlockEntity.class);
       var coupling =
           BuiltInRegistries.ITEM
               .getOptional(ResourceLocation.fromNamespaceAndPath("simulated", "rope_coupling"))
@@ -324,7 +368,15 @@ public final class TestAirshipBlueprint {
             balloon.getCapacity(),
             balloon.getTotalFilledVolume(),
             balloon.getTotalLift(),
-            amount.value);
+            totalSetting);
+  }
+
+  private static void fuelEngine(ServerSubLevel ship, BlockPos position) {
+    var engine = entity(ship, position, PortableEngineBlockEntity.class);
+    if (!engine.inventory.insertSlot(new ItemStack(Items.COAL_BLOCK, 64), 0, false).isEmpty())
+      throw new IllegalStateException("Engine rejected fuel");
+    engine.tick();
+    engine.tick();
   }
 
   public static void stop(ServerSubLevel ship) {

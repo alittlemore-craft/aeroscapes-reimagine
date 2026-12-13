@@ -1,7 +1,10 @@
 package dev.aeroscapes.testship;
 
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
+import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -25,9 +28,72 @@ public final class TestShipCommands {
                 .executes(TestShipCommands::spawn)
                 .then(Commands.literal("spawn").executes(TestShipCommands::spawn))
                 .then(Commands.literal("freight").executes(TestShipCommands::spawnFreighter))
+                .then(evasionCommands())
                 .then(Commands.literal("board").executes(context -> run(context, "board")))
                 .then(Commands.literal("leave").executes(context -> run(context, "leave")))
                 .then(Commands.literal("remove").executes(context -> run(context, "remove"))));
+  }
+
+  private static LiteralArgumentBuilder<CommandSourceStack> evasionCommands() {
+    var lanes = Commands.literal("lane");
+    for (var lane : EvasionTestShip.Lane.values()) {
+      lanes.then(Commands.literal(lane.name).executes(context -> startTrail(context, lane)));
+    }
+    return Commands.literal("evasion")
+        .executes(TestShipCommands::spawnEvasion)
+        .then(Commands.literal("trail").executes(context -> startTrail(context, null)))
+        .then(Commands.literal("stop").executes(TestShipCommands::stopSmoke))
+        .then(Commands.literal("status").executes(TestShipCommands::evasionStatus))
+        .then(
+            Commands.literal("cruise")
+                .executes(context -> cruise(context, true))
+                .then(Commands.literal("stop").executes(context -> cruise(context, false))))
+        .then(lanes);
+  }
+
+  private static int spawnEvasion(CommandContext<CommandSourceStack> context)
+      throws CommandSyntaxException {
+    TestShips.spawnEvasion(context.getSource().getPlayerOrException());
+    feedback(context, "evasion_spawned");
+    return 1;
+  }
+
+  private static int startTrail(
+      CommandContext<CommandSourceStack> context, EvasionTestShip.Lane lane)
+      throws CommandSyntaxException {
+    var ship = EvasionTestShip.owned(context.getSource().getPlayerOrException());
+    controls(ship).startTrail(ship, lane);
+    feedback(context, "evasion_arming");
+    return 1;
+  }
+
+  private static int stopSmoke(CommandContext<CommandSourceStack> context)
+      throws CommandSyntaxException {
+    var ship = EvasionTestShip.owned(context.getSource().getPlayerOrException());
+    controls(ship).stopSmoke(ship);
+    feedback(context, "evasion_stopped");
+    return 1;
+  }
+
+  private static int evasionStatus(CommandContext<CommandSourceStack> context)
+      throws CommandSyntaxException {
+    var source = context.getSource();
+    EvasionTestShip.status(EvasionTestShip.owned(source.getPlayerOrException()), source);
+    return 1;
+  }
+
+  private static int cruise(CommandContext<CommandSourceStack> context, boolean enabled)
+      throws CommandSyntaxException {
+    var ship = EvasionTestShip.owned(context.getSource().getPlayerOrException());
+    controls(ship).setCruise(ship, enabled);
+    feedback(context, enabled ? "evasion_cruise" : "evasion_cruise_stopped");
+    return 1;
+  }
+
+  private static EvasionTestShip.Controls controls(ServerSubLevel ship) {
+    return ((TestShipContainer) SubLevelContainer.getContainer(ship.getLevel()))
+        .aeroscapes$testShips()
+        .evasion();
   }
 
   @SubscribeEvent

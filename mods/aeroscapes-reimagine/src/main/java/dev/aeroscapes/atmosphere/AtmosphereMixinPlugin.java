@@ -51,6 +51,8 @@ public final class AtmosphereMixinPlugin implements IMixinConfigPlugin {
               "21.1.248");
     } else if (mixinClassName.endsWith("JadeHarvestToolsMixin")) {
       versions = Map.of("jade", "15.10.5+neoforge", "overgeared", "1.21.1-1.7.1");
+    } else if (mixinClassName.endsWith("JadeShipRayTraceMixin")) {
+      versions = Map.of("jade", "15.10.5+neoforge", "sable", "2.0.6", "neoforge", "21.1.248");
     } else if (mixinClassName.endsWith("ProfessionOliveHarvestMixin")) {
       versions = Map.of("natures_spirit", "2.2.5-1.21.1");
     } else if (mixinClassName.endsWith("AspectCauldronJadeConfigMixin")) {
@@ -141,7 +143,7 @@ public final class AtmosphereMixinPlugin implements IMixinConfigPlugin {
         return false;
       versions = Map.of("exposure", "1.9.19", "neoforge", "21.1.248");
     } else if (mixinClassName.startsWith("dev.aeroscapes.mixin.sky.")) {
-      versions = Map.of("sky_fauna", "0.2.0", "sable", "2.0.6", "neoforge", "21.1.248");
+      versions = Map.of("sky_fauna", "0.1.0.alpha.3", "sable", "2.0.6", "neoforge", "21.1.248");
     } else if (mixinClassName.endsWith("TooltipScrollBoundaryMixin")) {
       versions = Map.of("smart_tooltip_scroll", "1.1.1+1.21.1", "neoforge", "21.1.248");
     } else if (mixinClassName.endsWith("MiscTranslationFallbackMixin")) {
@@ -518,6 +520,8 @@ public final class AtmosphereMixinPlugin implements IMixinConfigPlugin {
       versions = Map.of("simulated", "1.3.2", "sable", "2.0.6");
     } else if (mixinClassName.endsWith("TestShipContainerMixin")) {
       versions = Map.of("sable", "2.0.6");
+    } else if (mixinClassName.endsWith("SableLadderContactMixin")) {
+      versions = Map.of("sable", "2.0.6", "neoforge", "21.1.248");
     } else if (mixinClassName.endsWith("MidnightLibLookAndFeelMixin")) {
       versions = Map.of("midnightlib", "1.9.2");
     } else if (mixinClassName.endsWith("PuzzleLoadingOverlayMixin")) {

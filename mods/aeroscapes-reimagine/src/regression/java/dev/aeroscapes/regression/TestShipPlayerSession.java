@@ -5,6 +5,8 @@ import dev.aeroscapes.magic.AbilityNetwork;
 import dev.aeroscapes.testship.TestShipNetwork;
 import dev.ryanhcode.sable.network.packets.tcp.ClientboundFinalizeSubLevelPacket;
 import dev.ryanhcode.sable.network.packets.tcp.ClientboundStartTrackingSubLevelPacket;
+import io.github.alittlemorecraft.smoke_screens.SmokeArrows;
+import io.github.alittlemorecraft.smoke_screens.SmokeCloudSync;
 import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -235,10 +237,20 @@ final class TestShipPlayerSession implements AutoCloseable {
     return report;
   }
 
+  boolean hasPayload(Class<? extends CustomPacketPayload> type) {
+    return connection.lastPayloadByType.containsKey(type);
+  }
+
   <T extends CustomPacketPayload> T takePayload(Class<T> type) {
     var payload = connection.lastPayloadByType.remove(type);
     require(payload != null, "Missing outgoing " + type.getSimpleName());
     return type.cast(payload);
+  }
+
+  SmokeArrows.Cloud takeSmokeCloud() {
+    var changes = takePayload(SmokeCloudSync.Batch.class);
+    require(changes.updates().size() == 1, "Expected one deployed smoke screen");
+    return changes.updates().getFirst();
   }
 
   Map<Holder<MobEffect>, Packet<?>> takeEffectChanges() {

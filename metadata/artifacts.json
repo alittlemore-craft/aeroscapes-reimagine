@@ -15475,5 +15475,126 @@
       "type": "github",
       "url": "https://github.com/alittlemore-craft/endurance/releases/download/v0.1.1/endurance-neoforge-1.21.1-0.1.1.jar"
     }
+  },
+  {
+    "slug": "evasion",
+    "name": "A Little More: Evasion",
+    "project_id": "github:alittlemore-craft/evasion",
+    "version_id": "v0.1.0.alpha.4",
+    "version": "0.1.0.alpha.4",
+    "filename": "evasion-neoforge-1.21.1-0.1.0.alpha.4.jar",
+    "sha512": "1eb6728c9af67327f9ff5e39c568150bbf6cf62996802e97c2793642f953d4ed138d1f981a6437c62135d8334633ee5bb36fd390eac40bf23495ea389ae1c74e",
+    "sha1": "87e7fb9ae75781a99cb94d93ca574503b9d6736f",
+    "file_size": 918887,
+    "release_type": "alpha",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "GPL-3.0-or-later",
+      "name": "GNU General Public License v3.0 or later",
+      "url": "https://github.com/alittlemore-craft/evasion/blob/v0.1.0.alpha.4/LICENSE"
+    },
+    "source_url": "https://github.com/alittlemore-craft/evasion/tree/v0.1.0.alpha.4",
+    "dependencies": [],
+    "status": "included",
+    "origin": "Standalone Evasion prerelease on GitHub",
+    "distribution": "download",
+    "source": {
+      "type": "github",
+      "url": "https://github.com/alittlemore-craft/evasion/releases/download/v0.1.0.alpha.4/evasion-neoforge-1.21.1-0.1.0.alpha.4.jar"
+    },
+    "exception": "Aeroscapes Reimagine 1.4.5 uses the existing Evasion alpha from its first standalone GitHub build."
+  },
+  {
+    "slug": "held-models",
+    "name": "A Little More: Held Models",
+    "project_id": "github:alittlemore-craft/held-models",
+    "version_id": "v0.1.0.alpha.4",
+    "version": "0.1.0.alpha.4",
+    "filename": "held_models-neoforge-1.21.1-0.1.0.alpha.4.jar",
+    "sha512": "77445841a635e72ad2bb22f4bea2a5a0cc20e01b362d2a6a83523e4b73ebba1728ead87d7ab60e5488cc956183dfdc1481b1bcf7ac81af53aa7ee8e8a8e41311",
+    "sha1": "5b81f09bf54f30c9e54afbce69aebbcb044d8eb4",
+    "file_size": 2355140,
+    "release_type": "alpha",
+    "side": "client",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "GPL-3.0-or-later",
+      "name": "GNU General Public License v3.0 or later",
+      "url": "https://github.com/alittlemore-craft/held-models/blob/v0.1.0.alpha.4/LICENSE"
+    },
+    "source_url": "https://github.com/alittlemore-craft/held-models/tree/v0.1.0.alpha.4",
+    "dependencies": [
+      {
+        "project_id": "6l1WUegn",
+        "version_id": "ndAFoNmO",
+        "dependency_type": "required"
+      },
+      {
+        "project_id": "qjlkcVfy",
+        "version_id": "cy8BkRZc",
+        "dependency_type": "required"
+      },
+      {
+        "project_id": "3IuO68q1",
+        "version_id": "bZNDTLHq",
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Standalone Held Models prerelease on GitHub",
+    "distribution": "download",
+    "source": {
+      "type": "github",
+      "url": "https://github.com/alittlemore-craft/held-models/releases/download/v0.1.0.alpha.4/held_models-neoforge-1.21.1-0.1.0.alpha.4.jar"
+    },
+    "exception": "Aeroscapes Reimagine 1.4.5 uses the existing Held Models alpha from its first standalone GitHub build."
+  },
+  {
+    "slug": "sky-fauna",
+    "name": "A Little More: Sky Fauna",
+    "project_id": "github:alittlemore-craft/sky-fauna",
+    "version_id": "v0.1.0.alpha.3",
+    "version": "0.1.0.alpha.3",
+    "filename": "sky_fauna-neoforge-1.21.1-0.1.0.alpha.3.jar",
+    "sha512": "7b377b16978989ff4896fa687200dbbe4cd0eda0a01c7c94acdf79274a6833e3315f075d2f391f055d31852511a0d9950f8dc7ba7070d69f3f391894b7c7256f",
+    "sha1": "16e4c7dd9340ce66840b6609aeeff713e5fa2dad",
+    "file_size": 1866180,
+    "release_type": "alpha",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "GPL-3.0-or-later",
+      "name": "GNU General Public License v3.0 or later",
+      "url": "https://github.com/alittlemore-craft/sky-fauna/blob/v0.1.0.alpha.3/LICENSE"
+    },
+    "source_url": "https://github.com/alittlemore-craft/sky-fauna/tree/v0.1.0.alpha.3",
+    "dependencies": [],
+    "status": "included",
+    "origin": "Standalone Sky Fauna prerelease on GitHub",
+    "distribution": "download",
+    "source": {
+      "type": "github",
+      "url": "https://github.com/alittlemore-craft/sky-fauna/releases/download/v0.1.0.alpha.3/sky_fauna-neoforge-1.21.1-0.1.0.alpha.3.jar"
+    },
+    "exception": "Aeroscapes Reimagine 1.4.5 uses the existing Sky Fauna alpha from its first standalone GitHub build."
   }
 ]

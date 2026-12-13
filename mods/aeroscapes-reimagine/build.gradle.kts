@@ -24,15 +24,18 @@ neoForge {
 
 repositories {
   mavenCentral()
-  exclusiveContent {
-    forRepository {
-      ivy {
-        url = uri("https://github.com/alittlemore-craft/endurance/releases/download")
-        patternLayout { artifact("v[revision]/[artifact]-[revision].[ext]") }
-        metadataSources { artifact() }
+  for (projectName in listOf("endurance", "evasion", "held-models", "sky-fauna")) {
+    val artifactName = projectName.replace('-', '_') + "-neoforge-1.21.1"
+    exclusiveContent {
+      forRepository {
+        ivy {
+          url = uri("https://github.com/alittlemore-craft/$projectName/releases/download")
+          patternLayout { artifact("v[revision]/[artifact]-[revision].[ext]") }
+          metadataSources { artifact() }
+        }
       }
+      filter { includeModule("io.github.alittlemorecraft", artifactName) }
     }
-    filter { includeModule("io.github.alittlemorecraft", "endurance-neoforge-1.21.1") }
   }
   exclusiveContent {
     forRepository { maven("https://cursemaven.com") }
@@ -239,10 +242,25 @@ val extractSableApi =
     into(sableNestedApiDirectory)
   }
 
+val standaloneModels =
+  configurations.create("standaloneModels") {
+    isCanBeConsumed = false
+    isTransitive = false
+  }
+
+val standaloneAssets = layout.buildDirectory.dir("standalone-assets")
+val extractStandaloneAssets =
+  tasks.register<Sync>("extractStandaloneAssets") {
+    from(standaloneModels.map { zipTree(it) })
+    include("models/assets/**", "assets/sky_fauna/**")
+    into(standaloneAssets)
+  }
+
 dependencies {
-  compileOnly(files("../../pack/mods/smoke_screens-neoforge-1.21.1-0.1.0.alpha.3.jar"))
-  compileOnly(files("../../pack/mods/sky_fauna-neoforge-1.21.1-0.2.0.jar"))
-  compileOnly(files("../../pack/mods/held_models-neoforge-1.21.1-0.1.0.alpha.3.jar"))
+  compileOnly("io.github.alittlemorecraft:evasion-neoforge-1.21.1:0.1.0.alpha.4@jar")
+  standaloneModels("io.github.alittlemorecraft:sky_fauna-neoforge-1.21.1:0.1.0.alpha.3@jar")
+  standaloneModels("io.github.alittlemorecraft:held_models-neoforge-1.21.1:0.1.0.alpha.4@jar")
+  compileOnly(files(standaloneModels))
   compileOnly("maven.modrinth:modonomicon:OKyLanIn") { isTransitive = false }
   compileOnly("maven.modrinth:aeronautics-delivery-quests:GBzcF6Il") { isTransitive = false }
   compileOnly("curse.maven:mca-quests-1579993:9650433") { isTransitive = false }
@@ -845,7 +863,9 @@ val vanillaEquipmentModelTest =
     classpath = policy.runtimeClasspath + files(minecraftResources) + files(equipmentAssets)
     classpath += sourceSets.main.get().runtimeClasspath
     mainClass = "dev.aeroscapes.aquatic.VanillaEquipmentModelTest"
+    dependsOn(extractStandaloneAssets)
     args(layout.projectDirectory.dir("../..").asFile.absolutePath)
+    args(standaloneAssets.get().dir("models/assets").asFile.absolutePath)
   }
 
 tasks.register<JavaExec>("modelPreview") {
@@ -968,7 +988,8 @@ val skyWhaleArtworkTest =
     dependsOn(tasks.named(policy.classesTaskName))
     classpath = policy.runtimeClasspath
     mainClass = "dev.aeroscapes.sky.SkyWhaleArtworkTest"
-    args(layout.projectDirectory.dir("../..").asFile.absolutePath)
+    dependsOn(extractStandaloneAssets)
+    args(standaloneAssets.get().dir("assets/sky_fauna").asFile.absolutePath)
   }
 
 val skyLifeContractTest =

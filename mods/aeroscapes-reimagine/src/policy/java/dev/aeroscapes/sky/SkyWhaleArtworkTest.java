@@ -18,7 +18,7 @@ public final class SkyWhaleArtworkTest {
   private SkyWhaleArtworkTest() {}
 
   public static void main(String[] args) throws IOException {
-    var assets = Path.of(args[0], "mods/sky-fauna/src/main/resources/assets/sky_fauna");
+    var assets = Path.of(args[0]);
     var layouts = read(assets.resolve("whales/material_layout.json"));
     var surfaces = new HashMap<String, Pixels>();
     var variantTextures = new HashSet<Integer>();

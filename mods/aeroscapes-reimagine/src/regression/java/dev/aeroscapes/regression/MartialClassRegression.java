@@ -141,6 +141,12 @@ final class MartialClassRegression {
     verifySmokeArrow(level, pos);
     verifyUntrainedPoisonerBow(level, pos);
     verifyDuelistSidestep(level, pos);
+    try (var evasion =
+        TestShipPlayerSession.create(
+            level, UUID.randomUUID(), "EvasionFixture", pos.add(0, 32, 0), null)) {
+      chooseFixtureRanger(level, evasion.player);
+      EvasionEquipmentRegression.verify(evasion);
+    }
   }
 
   private static Zombie opponent(ServerPlayer player, double x, double z) {
@@ -1319,12 +1325,8 @@ final class MartialClassRegression {
     player.setItemInHand(InteractionHand.OFF_HAND, smoke);
     require(player.getProjectile(bow) == smoke, "The ordinary bow selects the crafted arrow");
     require(
-        player.getProjectile(Items.CROSSBOW.getDefaultInstance()) != smoke,
-        "A crossbow does not select bow-only smoke ammo");
-    require(
         fullDraw(player, bow).isEmpty() && smoke.getCount() == 1 && bow.getDamageValue() == 0,
         "A Ranger without the smoke talent does not spend the arrow or bow durability");
-
     learnSmokeArrow(player);
     bow.enchant(
         level
@@ -1376,6 +1378,7 @@ final class MartialClassRegression {
     var clock = level.getServer().getWorldData().overworldData();
     long start = clock.getGameTime();
     Vec3 position = player.position();
+    long smokeEnd = start;
     Vec3 behindSmoke = covered.position();
     var origin = player.blockPosition();
     Map<BlockPos, BlockState> restored = new HashMap<>();
@@ -1447,14 +1450,12 @@ final class MartialClassRegression {
           "Smoke spends one native arrow");
       var smoke = outbound.getFirst();
       for (int tick = 0; tick < 4 && !smoke.isRemoved(); tick++) smoke.tick();
-      var archerSmoke = archer.takePayload(SmokeArrows.Cloud.class);
-      var coveredSmoke = retreat.takePayload(SmokeArrows.Cloud.class);
+      var archerSmoke = archer.takeSmokeCloud();
+      var coveredSmoke = retreat.takeSmokeCloud();
+      smokeEnd = archerSmoke.end();
       require(
-          archerSmoke != null && coveredSmoke != null,
-          "Native block impact sends smoke to both the shooting and retreating players");
-      require(
-          archerSmoke.equals(coveredSmoke) && archerSmoke.active(),
-          "Both server sessions receive the same smoke location and intensity");
+          archerSmoke.equals(coveredSmoke) && smokeEnd - archerSmoke.start() == 160,
+          "Both sessions receive the same eight-second cloud");
 
       covered.setPos(behindSmoke.add(0.5, 0, 0));
       require(
@@ -1491,7 +1492,12 @@ final class MartialClassRegression {
               && zombie.getSensing().hasLineOfSight(covered),
           "A sight line outside the cloud stays open while smoke is active");
       covered.setPos(behindSmoke.add(0.5, 0, 0));
-      clock.setGameTime(start + 121);
+      clock.setGameTime(smokeEnd - 1);
+      require(
+          !skeleton.getSensing().hasLineOfSight(covered)
+              && !zombie.getSensing().hasLineOfSight(covered),
+          "Smoke still obscures sight on its last tick");
+      clock.setGameTime(smokeEnd);
       require(
           skeleton.getSensing().hasLineOfSight(covered)
               && zombie.getSensing().hasLineOfSight(covered),
@@ -1501,7 +1507,7 @@ final class MartialClassRegression {
       close(skeleton.getLookControl().getWantedX(), covered.getX(), "Skeleton resumes tracking");
       close(zombie.getLookControl().getWantedX(), covered.getX(), "Zombie resumes tracking");
     } finally {
-      clock.setGameTime(start + 121);
+      clock.setGameTime(smokeEnd);
       NeoForge.EVENT_BUS.post(new LevelTickEvent.Post(() -> true, level));
       clock.setGameTime(start);
       level

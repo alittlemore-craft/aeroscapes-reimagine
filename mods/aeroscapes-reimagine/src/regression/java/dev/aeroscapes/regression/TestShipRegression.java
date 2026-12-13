@@ -61,6 +61,10 @@ public final class TestShipRegression {
   }
 
   public static void start(ServerLevel level, String mode) {
+    if (mode.equals("evasion")) {
+      EvasionTestShipRegression.start(level);
+      return;
+    }
     require(mode.equals("prepare") || mode.equals("reload"), "unknown ship mode");
     TestShipRegression fixture = new TestShipRegression(level, mode.equals("reload"));
     for (int x = -4; x <= 5; x++)

@@ -31,6 +31,7 @@ public final class TestShipController implements SubLevelObserver {
   private final List<ServerSubLevel> pending = new ArrayList<>();
   private final Map<UUID, Fixture> fixtures = new HashMap<>();
   private final TestShipBoarding boarding;
+  private final EvasionTestShip.Controls evasion = new EvasionTestShip.Controls();
 
   public TestShipController(ServerSubLevelContainer container) {
     this.container = container;
@@ -45,6 +46,7 @@ public final class TestShipController implements SubLevelObserver {
   @Override
   public void onSubLevelRemoved(SubLevel ship, SubLevelRemovalReason reason) {
     pending.remove(ship);
+    if (ship instanceof ServerSubLevel server) evasion.removed(server);
     Fixture fixture = fixtures.remove(ship.getUniqueId());
     if (fixture != null) fixture.release();
     if (reason == SubLevelRemovalReason.REMOVED && ship instanceof ServerSubLevel server)
@@ -60,7 +62,10 @@ public final class TestShipController implements SubLevelObserver {
       if (ship.isRemoved() || data == null || !data.contains(MARKER, CompoundTag.TAG_COMPOUND))
         continue;
       CompoundTag marker = data.getCompound(MARKER);
-      if (marker.getInt("schema") == 2) continue;
+      if (marker.getInt("schema") == 2) {
+        evasion.loaded(ship);
+        continue;
+      }
       if (marker.getInt("schema") != 1
           || !marker.hasUUID("owner")
           || !marker.hasUUID("ship")
@@ -79,6 +84,7 @@ public final class TestShipController implements SubLevelObserver {
             .error("Cannot restore weather test ship hold {}", ship.getUniqueId(), failure);
       }
     }
+    evasion.tick();
     for (Fixture fixture : List.copyOf(fixtures.values())) {
       try {
         fixture.ensureHold();
@@ -108,6 +114,10 @@ public final class TestShipController implements SubLevelObserver {
 
   public Fixture get(UUID id) {
     return fixtures.get(id);
+  }
+
+  EvasionTestShip.Controls evasion() {
+    return evasion;
   }
 
   public TestShipBoarding boarding() {

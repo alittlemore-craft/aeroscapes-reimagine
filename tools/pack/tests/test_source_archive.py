@@ -13,7 +13,6 @@ from aeroscapes_pack.cli import main
 from aeroscapes_pack.data import PackError
 from aeroscapes_pack.models import Project
 from aeroscapes_pack.source_archive import (
-    LOCAL_MODS,
     SOURCE_ARCHIVE,
     check_source_archive,
     write_source_archive,
@@ -76,26 +75,6 @@ def source_project(tmp_path: Path) -> Project:
         "metadata/runtime_data_patches.json": b'{"patches":[]}',
         "metadata/native_template_upgrades.json": b'{"templates":[]}',
     }
-    for mod, jar in LOCAL_MODS.items():
-        mod_id = mod.replace("-", "_")
-        module = f"mods/{mod}"
-        for name in (
-            "README.md",
-            "LICENSE",
-            "build.gradle.kts",
-            "settings.gradle.kts",
-            "gradlew",
-            "gradle/wrapper/gradle-wrapper.jar",
-            "gradle/wrapper/gradle-wrapper.properties",
-            "gradle/verification-metadata.xml",
-            "src/main/java/Owned.java",
-            "src/main/resources/META-INF/NOTICE.txt",
-        ):
-            files[f"{module}/{name}"] = files[f"mods/aeroscapes-reimagine/{name}"]
-        files[f"{module}/gradle.properties"] = (
-            f"mod_id={mod_id}\nminecraft_version=1.21.1\nmod_version=0.1.0\n".encode()
-        )
-        files[f"pack/mods/{jar}"] = mod.encode()
     for name, content in files.items():
         path = tmp_path / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -140,15 +119,27 @@ def test_source_archive_is_deterministic_and_contains_editable_build_inputs(
             zipfile.ZIP_DEFLATED
         )
         manifest = json.loads(archive.read("SOURCE-MANIFEST.json"))
-        for mod, jar in LOCAL_MODS.items():
-            path = f"pack/mods/{jar}"
-            assert manifest["module_sha256"][path] == hashlib.sha256(mod.encode()).hexdigest()
-            assert archive.read(f"mods/{mod}/src/main/java/Owned.java") == b"class Owned {}"
         assert manifest["binary"] == {
             "path": "pack/mods/owned.jar",
             "sha256": hashlib.sha256(b"binary").hexdigest(),
         }
     check_source_archive(source_project, {SOURCE_ARCHIVE: first, "mods/owned.jar": b"binary"})
+
+
+def test_source_archive_includes_both_companion_changelogs(
+    source_project: Project,
+) -> None:
+    changelogs = {
+        f"mods/aeroscapes-reimagine/{filename}": content.encode()
+        for filename, content in (
+            ("CHANGELOG.md", "# Release history\n"),
+            ("CHANGELOG.ru.md", "# История изменений\n"),
+        )
+    }
+    for name, content in changelogs.items():
+        (source_project.root / name).write_bytes(content)
+    with zipfile.ZipFile(write_source_archive(source_project)) as archive:
+        assert {name: archive.read(name) for name in changelogs} == changelogs
 
 
 def test_extracted_sources_preserve_pack_inputs_at_the_build_relative_paths(

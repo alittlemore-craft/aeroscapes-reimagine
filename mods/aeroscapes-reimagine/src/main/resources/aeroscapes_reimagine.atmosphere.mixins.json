@@ -8,6 +8,7 @@
   "client": [
     "SoundCaptionMixin",
     "JadeHarvestToolsMixin",
+    "JadeShipRayTraceMixin",
     "NativeSoundSampleRepairMixin",
     "AuroraShaderOwnershipMixin",
     "AuroraDistantDepthMixin",

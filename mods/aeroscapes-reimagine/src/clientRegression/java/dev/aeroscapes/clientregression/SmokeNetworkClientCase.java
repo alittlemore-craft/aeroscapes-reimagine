@@ -1,6 +1,6 @@
 package dev.aeroscapes.clientregression;
 
-import io.github.alittlemorecraft.smoke_screens.SmokeArrows;
+import io.github.alittlemorecraft.smoke_screens.SmokeCloudSync;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandlerAdapter;
 import java.io.IOException;
@@ -148,11 +148,12 @@ final class SmokeNetworkClientCase {
               @Override
               public void channelRead(ChannelHandlerContext context, Object message) {
                 if (message instanceof ClientboundCustomPayloadPacket packet
-                    && packet.payload() instanceof SmokeArrows.Cloud cloud
-                    && cloud.active()) {
-                  updates.incrementAndGet();
-                  ClientRegression.LOG.info(
-                      "Smoke fixture cloud {} at {}", cloud.id(), cloud.center());
+                    && packet.payload() instanceof SmokeCloudSync.Batch batch) {
+                  for (var cloud : batch.updates()) {
+                    updates.incrementAndGet();
+                    ClientRegression.LOG.info(
+                        "Smoke fixture cloud {} at {}", cloud.id(), cloud.center());
+                  }
                 }
                 context.fireChannelRead(message);
               }

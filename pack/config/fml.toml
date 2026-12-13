@@ -1,6 +1,9 @@
 # Use the branded Minecraft loading overlay with its own background and progress bar.
 earlyWindowControl = false
 
+# Create's bundled Registrate can register the same client extension twice during parallel mod loading.
+maxThreads = 1
+
 # The owned Sable lighting adapter handles this exact ScalableLux incompatibility.
 [dependencyOverrides]
 sable = ["-scalablelux"]

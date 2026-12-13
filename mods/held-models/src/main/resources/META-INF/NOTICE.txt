@@ -1,4 +1,0 @@
-The bundled vanilla overrides and renderer adapters come from Aeroscapes
-Reimagine. Models resolve native Minecraft artwork by resource ID.
-Refined Tools and optional provider archives are not redistributed.
-See META-INF/LICENSE for the GPL-3.0-or-later license text.

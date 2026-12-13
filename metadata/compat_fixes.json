@@ -1561,10 +1561,12 @@
       "owned:aeroscapes_reimagine": "0.1.0"
     },
     "files": [
+      "data/aeroscapes_reimagine/recipe/sky_fauna/intact_whale_bone_dust_from_crushing.json",
+      "data/aeroscapes_reimagine/recipe/sky_fauna/intact_whale_bone_dust_from_milling.json",
       "data/aeroscapes_reimagine/recipe/sky_fauna/whale_bone_dust_from_crushing.json",
       "data/aeroscapes_reimagine/recipe/sky_fauna/whale_bone_dust_from_milling.json"
     ],
-    "reason": "Use Sky Fauna cracked whale bones in the existing Create crushing and milling routes."
+    "reason": "Process both Sky Fauna whale bone blocks in Create. Intact blocks yield four dust and cracked blocks yield two, with one bonus dust at 50% for either."
   },
   {
     "targets": {
@@ -1573,10 +1575,9 @@
       "owned:aeroscapes_reimagine": "0.1.0"
     },
     "files": [
-      "data/aeroscapes_reimagine/recipe/sky_fauna/end_stone_powder_from_whale_bone_dust.json",
       "data/aeroscapes_reimagine/recipe/sky_fauna/levitite_blend_from_whale_bone_dust.json"
     ],
-    "reason": "Preserve the existing use of whale bone dust for end stone powder and levitite blend after its registry ID changed."
+    "reason": "Use Sky Fauna whale bone dust in place of end stone powder when mixing levitite blend."
   },
   {
     "targets": {

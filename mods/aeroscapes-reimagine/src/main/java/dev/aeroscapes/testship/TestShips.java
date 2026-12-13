@@ -42,6 +42,19 @@ public final class TestShips {
 
   public static ServerSubLevel spawn(ServerPlayer player, boolean freight)
       throws CommandSyntaxException {
+    return spawn(
+        player,
+        freight ? TestAirshipBlueprint.Layout.FREIGHT : TestAirshipBlueprint.Layout.STANDARD);
+  }
+
+  static ServerSubLevel spawnEvasion(ServerPlayer player) throws CommandSyntaxException {
+    require(EvasionTestShip.available(), "evasion_unavailable");
+    return spawn(player, TestAirshipBlueprint.Layout.EVASION);
+  }
+
+  private static ServerSubLevel spawn(ServerPlayer player, TestAirshipBlueprint.Layout layout)
+      throws CommandSyntaxException {
+    boolean evasion = layout == TestAirshipBlueprint.Layout.EVASION;
     ServerLevel level = player.serverLevel();
     require(level.dimension() == Level.OVERWORLD, "overworld");
     clearRemovedReference(player);
@@ -51,17 +64,19 @@ public final class TestShips {
     BlockPos anchor =
         player.blockPosition().offset(direction.getStepX() * 20, 24, direction.getStepZ() * 20);
     AABB clearance =
-        new AABB(
-            anchor.getX() - 7,
-            anchor.getY() - 3,
-            anchor.getZ() - 13,
-            anchor.getX() + 8,
-            anchor.getY() + 15,
-            anchor.getZ() + 11);
+        evasion
+            ? EvasionAirshipHull.clearance(anchor)
+            : new AABB(
+                anchor.getX() - 7,
+                anchor.getY() - 3,
+                anchor.getZ() - 13,
+                anchor.getX() + 8,
+                anchor.getY() + 15,
+                anchor.getZ() + 11);
     preflight(level, clearance);
     TestAirshipBlueprint blueprint;
     try {
-      blueprint = TestAirshipBlueprint.load(level, freight);
+      blueprint = TestAirshipBlueprint.load(level, layout);
     } catch (IOException failure) {
       LogUtils.getLogger().error("Cannot load downloaded test-airship schematic", failure);
       throw ERROR.create(
@@ -81,6 +96,10 @@ public final class TestShips {
       marker.putInt("schema", 2);
       marker.putUUID("owner", player.getUUID());
       marker.putUUID("ship", ship.getUniqueId());
+      if (evasion) {
+        marker.putBoolean(EvasionTestShip.MARKER, true);
+        marker.putBoolean(EvasionTestShip.MACHINERY_GALLERY, true);
+      }
       tag.put(MARKER, marker);
       ship.setUserDataTag(tag);
       BlockPos local = ship.getPlot().getCenterBlock();
@@ -97,7 +116,8 @@ public final class TestShips {
       ship.updateLastPose();
       ship.updateBoundingBox();
       ship.forceUpdateGlobalBounds();
-      TestAirshipBlueprint.initialize(ship, allocated, freight);
+      TestAirshipBlueprint.initialize(ship, allocated, layout);
+      if (evasion) EvasionTestShip.stock(ship);
       CompoundTag saved = new CompoundTag();
       saved.putUUID("ship", ship.getUniqueId());
       saved.putDouble("homeX", home.x);
@@ -210,8 +230,14 @@ public final class TestShips {
         SubLevelContainer.getContainer(player.serverLevel()).getSubLevel(saved.getUUID("ship"));
     if (candidate instanceof ServerSubLevel ship && isFixture(ship)) {
       CompoundTag marker = ship.getUserDataTag().getCompound(MARKER);
-      if (marker.getInt("schema") == 2 && player.getUUID().equals(marker.getUUID("owner")))
+      if (marker.getInt("schema") == 2 && player.getUUID().equals(marker.getUUID("owner"))) {
         TestAirshipBlueprint.stop(ship);
+        if (EvasionTestShip.isEvasion(ship))
+          ((TestShipContainer) SubLevelContainer.getContainer(player.serverLevel()))
+              .aeroscapes$testShips()
+              .evasion()
+              .stop(ship);
+      }
     }
   }
 
@@ -449,7 +475,7 @@ public final class TestShips {
     player.getPersistentData().put(Player.PERSISTED_NBT_TAG, persisted);
   }
 
-  private static void require(boolean condition, String key) throws CommandSyntaxException {
+  static void require(boolean condition, String key) throws CommandSyntaxException {
     if (!condition)
       throw ERROR.create(Component.translatable("message.aeroscapes_reimagine.test_ship." + key));
   }

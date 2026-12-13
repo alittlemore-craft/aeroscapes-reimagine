@@ -246,21 +246,6 @@ public final class SkyArtRegression {
               .is(TagKey.create(Registries.ITEM, ResourceLocation.parse("c:nutrients/proteins"))),
           "Whale meat belongs to the existing protein nutrition group");
     }
-    var dustInput =
-        CraftingInput.of(
-            1,
-            1,
-            List.of(
-                new ItemStack(
-                    BuiltInRegistries.ITEM.get(
-                        ResourceLocation.parse("sky_fauna:whale_bone_dust")))));
-    var dust =
-        level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, dustInput, level).orElseThrow();
-    require(
-        dust.value()
-            .assemble(dustInput, level.registryAccess())
-            .is(BuiltInRegistries.ITEM.get(ResourceLocation.parse("aeronautics:end_stone_powder"))),
-        "Whale dust retains the native alternative lift-material route");
   }
 
   private static ItemStack painting(xerca.xercapaint.item.ItemCanvas item) {

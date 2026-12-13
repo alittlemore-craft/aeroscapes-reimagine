@@ -1,3 +1,0 @@
-Smoke arrow code, cloud effects and art come from Aeroscapes Reimagine.
-The original namespace is retained for saved items and packet compatibility.
-See META-INF/LICENSE for the GPL-3.0-or-later license text.

@@ -1,1 +1,0 @@
-{"loader":"neoforge:obj","model":"aeroscapes_reimagine:models/item/engineering_buckets/fill.obj","automatic_culling":false,"flip_v":false,"ambientocclusion":false,"render_type":"minecraft:cutout","textures":{"particle":"minecraft:item/bucket","fluid":"minecraft:block/water_still"}}

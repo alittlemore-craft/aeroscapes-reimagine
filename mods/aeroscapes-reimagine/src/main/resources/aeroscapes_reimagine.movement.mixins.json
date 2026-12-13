@@ -2,8 +2,9 @@
   "required": true,
   "minVersion": "0.8",
   "package": "dev.aeroscapes.mixin.movement",
+  "plugin": "dev.aeroscapes.atmosphere.AtmosphereMixinPlugin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [],
+  "mixins": ["SableLadderContactMixin"],
   "client": [
     "EnduranceKeyMigrationMixin"
   ],

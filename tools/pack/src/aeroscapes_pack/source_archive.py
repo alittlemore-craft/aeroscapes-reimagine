@@ -27,12 +27,6 @@ REQUIRED_INPUTS = (
     "config/pmd.xml",
     "src/main/resources/META-INF/NOTICE.txt",
 )
-LOCAL_MODS = {
-    "smoke-screens": "smoke_screens-neoforge-1.21.1-0.1.0.alpha.3.jar",
-    "sky-fauna": "sky_fauna-neoforge-1.21.1-0.2.0.jar",
-    "held-models": "held_models-neoforge-1.21.1-0.1.0.alpha.3.jar",
-}
-LOCAL_MOD_INPUTS = tuple(name for name in REQUIRED_INPUTS if name != "config/pmd.xml")
 PACK_INPUTS = (
     "pack/config/simplebackups-common.toml",
     "pack/licenses/THIRD-PARTY-NOTICES.txt",
@@ -60,11 +54,10 @@ def source_inputs(project: Project) -> dict[str, bytes]:
     inputs: dict[str, bytes] = {}
     required = (
         *(f"{MOD_PROJECT}/{name}" for name in REQUIRED_INPUTS),
-        *(f"mods/{mod}/{name}" for mod in LOCAL_MODS for name in LOCAL_MOD_INPUTS),
         *(
-            f"mods/{mod}/CHANGELOG.md"
-            for mod in LOCAL_MODS
-            if _source_path(project, f"mods/{mod}/CHANGELOG.md").is_file()
+            f"{MOD_PROJECT}/{filename}"
+            for filename in ("CHANGELOG.md", "CHANGELOG.ru.md")
+            if _source_path(project, f"{MOD_PROJECT}/{filename}").is_file()
         ),
         "metadata/worldgen_adoption.json",
         "metadata/runtime_data_patches.json",
@@ -78,12 +71,6 @@ def source_inputs(project: Project) -> dict[str, bytes]:
         inputs[name] = path.read_bytes()
     for name in (
         *(f"{MOD_PROJECT}/{name}" for name in ("src", "config", "gradle")),
-        *(f"mods/{mod}/{name}" for mod in LOCAL_MODS for name in ("src", "gradle")),
-        *(
-            f"mods/{mod}/docs"
-            for mod in LOCAL_MODS
-            if _source_path(project, f"mods/{mod}/docs").exists()
-        ),
         *PACK_INPUT_TREES,
     ):
         subtree = _source_path(project, name)
@@ -102,16 +89,9 @@ def source_archive_bytes(project: Project) -> bytes:
     jar_name = field(inventory, "jar", "adoption")
     binary = safe_path(project.pack, jar_name).read_bytes()
     inputs = source_inputs(project)
-    module_hashes = {
-        f"pack/mods/{name}": hashlib.sha256(
-            safe_path(project.pack, f"mods/{name}").read_bytes()
-        ).hexdigest()
-        for name in LOCAL_MODS.values()
-    }
     manifest = {
         "format": 1,
         "binary": {"path": f"pack/{jar_name}", "sha256": hashlib.sha256(binary).hexdigest()},
-        "module_sha256": module_hashes,
         "build_instructions": f"{MOD_PROJECT}/README.md",
         "files": {
             name: hashlib.sha256(content).hexdigest() for name, content in sorted(inputs.items())

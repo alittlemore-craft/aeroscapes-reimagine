@@ -14,14 +14,19 @@ working directory; outside the checkout, pass `--root /path/to/repository`.
 Development commands and verification scope are documented in
 [development guide](../../CONTRIBUTING.md).
 
-Dependency metafiles use `[update.modrinth]`, `[update.curseforge]` with positive
-integer `project-id` and `file-id`, or, for a pinned official Maven download,
-`[source.maven]` with `group`, `artifact` and exact `version`.
-The CurseForge metadata identity is `curseforge:<project-id>` with the file ID
-as its exact version identity.
-The Maven form has no automatic updater. Its metadata identity is
-`maven:<group>:<artifact>`; download hashes, installation sides and exported
-files are checked by the same artifact audit as Modrinth dependencies.
+Each dependency metafile declares one source identity. The artifact audit checks
+its download hashes, installation side and exported file.
+
+- `[update.modrinth]` uses the project ID and version ID.
+- `[update.curseforge]` uses positive integers `project-id` and `file-id`.
+  The metadata identity is `curseforge:<project-id>` with the file ID as its version.
+- `[source.maven]` pins the official download by `group`, `artifact` and `version`.
+  The metadata identity is `maven:<group>:<artifact>`.
+- `[source.github]` pins a GitHub release by `repository` (`owner/repo`) and `tag`.
+  The metadata identity is `github:<owner>/<repo>` with the tag as its version.
+  The download URL must match that release and the named file.
+
+Maven and GitHub source pins have no automatic updater.
 
 GitHub releases from 0.13.0 reference original publisher downloads in the local
 `.mrpack` import. The manifest option `aeroscapes-restrict-export-domains` selects
@@ -252,7 +257,11 @@ offline name `AeroscapesProbe`, access token `0`, and the template directory for
 folder names with `<fixture>.world` entries in `fixtures.properties`. Scenario
 classes own the remaining properties and their expectations. Use a bootstrapped
 character with survival inventory and command permission in each save. Keep a
-pristine template for repeat runs.
+pristine template for repeat runs. In a fresh template, set
+`onboardAccessibility:false` in `options.txt` so the client reaches the title
+screen, where the scripted checks start. When WorldWeaver is installed, also
+set `internal.did_present_welcome_screen` to `true` in
+`config/wover/client.json` in the disposable template.
 
 Use a disposable copy of the NeoForge launcher libraries for tests if Modrinth
 App can be installing or repairing the same loader. It can replace the remapped

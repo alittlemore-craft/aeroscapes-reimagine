@@ -4,21 +4,7 @@
 UV ?= uv
 PACK_TOOLS := tools/pack
 MOD_PROJECT := mods/aeroscapes-reimagine
-LOCAL_MODS := smoke-screens sky-fauna held-models
 GRADLE ?= ./gradlew --no-daemon
-
-local_mod_version = $(shell sed -n 's/^mod_version=//p' mods/$(1)/gradle.properties)
-local_mod_jar = $(subst -,_,$(1))-neoforge-1.21.1-$(call local_mod_version,$(1)).jar
-
-.PHONY: local-mods local-mods-install local-mods-check
-local-mods:
-	@set -e; $(foreach mod,$(LOCAL_MODS),(cd mods/$(mod) && $(GRADLE) check jar);)
-
-local-mods-install: local-mods
-	@set -e; $(foreach mod,$(LOCAL_MODS),cp mods/$(mod)/build/libs/$(call local_mod_jar,$(mod)) pack/mods/$(call local_mod_jar,$(mod));)
-
-local-mods-check: local-mods
-	@set -e; $(foreach mod,$(LOCAL_MODS),cmp mods/$(mod)/build/libs/$(call local_mod_jar,$(mod)) pack/mods/$(call local_mod_jar,$(mod));)
 UV_RUN := $(UV) run --locked --project $(PACK_TOOLS)
 export UV_CACHE_DIR := $(CURDIR)/.cache/uv
 export UV_PYTHON_INSTALL_DIR := $(CURDIR)/.cache/uv/python
@@ -47,7 +33,6 @@ lint:
 format:
 	cd $(PACK_TOOLS) && $(UV) run --locked ruff format src tests
 	cd $(MOD_PROJECT) && $(GRADLE) spotlessApply
-	@set -e; $(foreach mod,$(LOCAL_MODS),(cd mods/$(mod) && $(GRADLE) spotlessApply);)
 
 smoke-ship: companion-check
 	tools/pack/scripts/ship-smoke.sh "$(JAVA_BINARY)" "$(EULA_FILE)"
@@ -66,7 +51,7 @@ PREVIEW_ASSETS ?= $(CURDIR)/pack/resourcepacks/aeroscapes-reimagine-refined-comp
 model-preview:
 	cd $(MOD_PROJECT) && ./gradlew --console plain modelPreview "-PpreviewSubject=$(SUBJECT)" "-PpreviewOutput=$(abspath $(PREVIEW_OUT))" "-PpreviewSize=$(PREVIEW_SIZE)" "-PpreviewFov=$(PREVIEW_FOV)" "-PpreviewTick=$(PREVIEW_TICK)" "-PpreviewTint=$(PREVIEW_TINT)" "-PpreviewKind=$(PREVIEW_KIND)" "-PpreviewRefined=$(PREVIEW_REFINED)" "-PpreviewArm=$(PREVIEW_ARM)" "-PpreviewAssets=$(abspath $(PREVIEW_ASSETS))"
 
-companion: local-mods-install
+companion:
 	cd $(MOD_PROJECT) && $(GRADLE) check jar simulatedAdditionsLocatorJar
 	cp $(MOD_PROJECT)/build/libs/aeroscapes-reimagine-0.1.0.jar pack/mods/aeroscapes-reimagine-0.1.0.jar
 	cp $(MOD_PROJECT)/build/libs/aeroscapes-simulated-additions-locator-0.1.0.jar pack/mods/aeroscapes-simulated-additions-locator-0.1.0.jar
@@ -75,7 +60,7 @@ companion: local-mods-install
 source-archive:
 	$(UV_RUN) aeroscapes-pack source-archive
 
-companion-check: local-mods-check
+companion-check:
 	cd $(MOD_PROJECT) && $(GRADLE) check jar simulatedAdditionsLocatorJar
 	cmp $(MOD_PROJECT)/build/libs/aeroscapes-reimagine-0.1.0.jar pack/mods/aeroscapes-reimagine-0.1.0.jar
 	cmp $(MOD_PROJECT)/build/libs/aeroscapes-simulated-additions-locator-0.1.0.jar pack/mods/aeroscapes-simulated-additions-locator-0.1.0.jar

@@ -31,10 +31,10 @@
     }
   ],
   "sky_fauna": {
-    "artifact": "mods/sky-fauna",
+    "artifact": "pack/mods/sky-fauna.pw.toml",
     "entity": "sky_fauna:sky_whale",
     "provenance": {
-      "creature": "Sky Fauna restores the fifteen Aeroscapes 1.4.2 ecological meshes, material layouts and three passive swim clips adapted under BSD-3-Clause. Its own renderer composes installed block sprites at resource reload. Ambient, hurt and death calls use synthesized oscillators and seeded noise.",
+      "creature": "Sky Fauna restores the fifteen Aeroscapes 1.4.2 ecological meshes, material layouts and three passive swim clips adapted under BSD-3-Clause. Its own renderer composes installed block sprites at resource reload. Ambient, hurt and death calls use edited excerpts from Frank Watlington’s Solo Whale recording. See META-INF/NOTICE.txt in the Sky Fauna JAR.",
       "fresh_remains": "Fresh remains reuse the established skull, ribs and tail layout, with six meat and three blubber blocks across the ribs. They follow the whale's heading. With Sable they settle within a bounded suspension, and without Sable they remain fixed at the nearest block-aligned heading.",
       "ancient_fossils": "Standalone Sky Fauna has an independently authored fixed fossil. Aeroscapes retains the existing surface and underside layout in SkyWhaleFallShape and uses Sky Fauna bone blocks for newly generated fossils. Attribution for the retained layout is in pack/licenses/Sky-Whales-NOTICE.txt.",
       "legacy_provider": {

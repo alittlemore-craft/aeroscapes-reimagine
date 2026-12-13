@@ -44,13 +44,13 @@ public final class VanillaEquipmentModelTest {
   private VanillaEquipmentModelTest() {}
 
   public static void main(String[] arguments) throws IOException {
-    if (arguments.length < 1 || arguments.length > 2)
-      throw new IllegalArgumentException("Expected repository and optional preview output");
+    if (arguments.length < 2 || arguments.length > 3)
+      throw new IllegalArgumentException("Expected root, held assets and optional output");
     Path root = Path.of(arguments[0]);
     Path assets = root.resolve("pack/resourcepacks/aeroscapes-reimagine-refined-compat/assets");
     JsonObject previews = new JsonObject();
     resizeAnchors();
-    brushGrip(assets, arguments.length == 2 ? previews : null);
+    brushGrip(assets, arguments.length == 3 ? previews : null);
     int tested = 0;
     for (var entry : NativeEquipmentModels.models().entrySet()) {
       String id = entry.getKey();
@@ -97,8 +97,8 @@ public final class VanillaEquipmentModelTest {
       }
       tested++;
     }
-    if (arguments.length == 2) Files.writeString(Path.of(arguments[1]), previews.toString());
-    Path standalone = root.resolve("mods/held-models/src/main/resources/models/assets");
+    if (arguments.length == 3) Files.writeString(Path.of(arguments[2]), previews.toString());
+    Path standalone = Path.of(arguments[1]);
     bucketGrip(assets);
     bucketGrip(standalone);
     standaloneModelGeometry(standalone);

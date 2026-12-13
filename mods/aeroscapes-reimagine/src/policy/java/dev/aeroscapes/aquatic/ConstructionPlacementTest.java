@@ -73,6 +73,12 @@ public final class ConstructionPlacementTest {
     for (String id :
         List.of(
             "minecraft:iron_sword",
+            "minecraft:wooden_axe",
+            "minecraft:wooden_pickaxe",
+            "minecraft:wooden_shovel",
+            "minecraft:wooden_hoe",
+            "minecraft:wooden_sword",
+            "minecraft:stone_axe",
             "littletiles:saw",
             "littletiles:wrench",
             "littletiles:measure_tape",

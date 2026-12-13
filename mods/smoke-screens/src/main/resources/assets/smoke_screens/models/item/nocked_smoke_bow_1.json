@@ -1,4 +1,0 @@
-{
-  "parent": "minecraft:item/bow",
-  "textures": { "layer0": "smoke_screens:item/nocked_smoke_bow_1" }
-}

@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.WeakHashMap;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -26,6 +27,7 @@ import net.minecraft.world.item.ArrowItem;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ChargedProjectiles;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
@@ -249,9 +251,16 @@ public final class MartialArchery {
   }
 
   private static void draw(ArrowLooseEvent event) {
-    if (!(event.getEntity() instanceof ServerPlayer player)
-        || !event.getBow().is(Items.BOW)
-        || event.getCharge() <= 0) return;
+    if (!(event.getEntity() instanceof ServerPlayer player) || event.getCharge() <= 0) return;
+    var weapon = event.getBow();
+    if (weapon.is(Items.CROSSBOW)) {
+      var loaded =
+          weapon.getOrDefault(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY);
+      if (loaded.getItems().stream().anyMatch(SmokeArrows::isSmoke)
+          && !MarksmanSmoke.mayUse(player)) event.setCanceled(true);
+      return;
+    }
+    if (!weapon.is(Items.BOW)) return;
     ItemStack ammo = player.getProjectile(event.getBow());
     if (SmokeArrows.isCraftedSmoke(ammo)) {
       if (!MarksmanSmoke.mayUse(player)) event.setCanceled(true);

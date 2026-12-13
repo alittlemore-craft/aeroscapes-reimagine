@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "sky_fauna:block/cracked_whale_bone_block"
-  }
-}

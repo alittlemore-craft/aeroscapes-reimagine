@@ -6,6 +6,7 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -44,6 +45,7 @@ public final class ItemModelResourcesTest {
       resources(enabled, true);
     }
     resources(false, false);
+    woodenEquipment();
     verifyPreferences();
     System.out.println("Held Models resource layering, category exceptions and lifecycle passed");
   }
@@ -98,6 +100,48 @@ public final class ItemModelResourcesTest {
     }
     require(provider.closes == 1 && builtIn.closes == 1, "Close original packs exactly once");
     require(refined.closes == (withRefinedTools ? 1 : 0), "Close the upstream pack exactly once");
+  }
+
+  private static void woodenEquipment() throws IOException {
+    var tools =
+        List.of("wooden_axe", "wooden_hoe", "wooden_pickaxe", "wooden_shovel", "wooden_sword");
+    var models = new HashMap<String, String>();
+    var definitions = new HashMap<String, String>();
+    definitions.put(REFINED_PICKAXE, "refined");
+    definitions.put(REFINED_TOTEM, "refined");
+    for (String tool : tools) {
+      models.put("minecraft:models/item/" + tool + ".json", "held");
+      definitions.put("minecraft:items/" + tool + ".json", "refined");
+    }
+    for (boolean enabled : List.of(true, false)) {
+      HeldModelsMod.registerPackItems(packs -> Map.of(), () -> enabled);
+      var selected =
+          ItemModelResources.prepare(
+              PackType.CLIENT_RESOURCES,
+              List.of(
+                  new MemoryPack("file/Refined Tools 3.0.zip", definitions),
+                  new MemoryPack("mod/held_models:models", models)));
+      try (var manager = new MultiPackResourceManager(PackType.CLIENT_RESOURCES, selected)) {
+        var listed = manager.listResources("items", id -> true);
+        for (String tool : tools) {
+          var definition = ResourceLocation.withDefaultNamespace("items/" + tool + ".json");
+          var model = ResourceLocation.withDefaultNamespace("models/item/" + tool + ".json");
+          require(
+              manager.getResource(definition).isEmpty() && !listed.containsKey(definition),
+              "A Refined Tools definition would override the hand model for " + tool);
+          require(manager.getResource(model).isPresent() == enabled, "Toggle " + tool);
+          require(
+              HeldModelsConfig.supportedItems().get(ResourceLocation.withDefaultNamespace(tool))
+                  == (tool.equals("wooden_sword")
+                      ? Category.WEAPONS_AND_AMMUNITION
+                      : Category.TOOLS),
+              "Keep the original setting for " + tool);
+        }
+        require(
+            listed.containsKey(ResourceLocation.parse(REFINED_PICKAXE)) == enabled,
+            "Keep the iron pickaxe on Refined Tools");
+      }
+    }
   }
 
   private static void verifyPreferences() {

@@ -39,6 +39,8 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -67,6 +69,7 @@ public final class RecipeCompatibilityRegression {
     filteredAlternatives(level);
     drinkRoundTrips(level);
     engineeringPatterns(level);
+    verifySmokeShell(level);
     System.out.println(
         "Recipe compatibility regression passed: physical eggs, kitchens, native basin"
             + " conservation, processing and selectors");
@@ -109,25 +112,15 @@ public final class RecipeCompatibilityRegression {
           "Soap returns one empty bucket");
     }
 
-    var bone = new SingleRecipeInput(stack("sky_fauna:cracked_whale_bone_block"));
-    var milling = (MillingRecipe) recipe(level, group + "whale_bone_dust_from_milling");
-    var crushing = (CrushingRecipe) recipe(level, group + "whale_bone_dust_from_crushing");
-    require(
-        milling.matches(bone, level) && crushing.matches(bone, level),
-        "Both machines accept cracked whale bones");
-    require(
-        milling
-                .assemble(bone, level.registryAccess())
-                .is(stack("sky_fauna:whale_bone_dust").getItem())
-            && crushing
-                .assemble(bone, level.registryAccess())
-                .is(stack("sky_fauna:whale_bone_dust").getItem()),
-        "Both machines yield Sky Fauna bone dust");
+    checkWhaleBone(level, group, "whale_bone_block", "intact_whale_bone", 2, 4);
+    checkWhaleBone(level, group, "cracked_whale_bone_block", "whale_bone", 1, 2);
     var dust = stack("sky_fauna:whale_bone_dust");
-    var powder = crafting(level, group + "end_stone_powder_from_whale_bone_dust");
-    var powderInput = CraftingInput.of(1, 1, List.of(dust));
-    require(powder.matches(powderInput, level), "Bone dust remains a source of end stone powder");
-    result(powder.assemble(powderInput, level.registryAccess()), "aeronautics:end_stone_powder", 1);
+    require(
+        level
+            .getRecipeManager()
+            .getRecipeFor(RecipeType.CRAFTING, CraftingInput.of(1, 1, List.of(dust)), level)
+            .isEmpty(),
+        "One whale bone dust cannot be directly crafted into bone meal or end stone powder");
     try (var basin = new BasinFixture(level, true)) {
       var zinc = stack("create:zinc_nugget");
       basin.load(
@@ -140,6 +133,36 @@ public final class RecipeCompatibilityRegression {
       require(
           basin.fluidQuantity("aeronautics:levitite_blend") == 500,
           "The whale-bone route yields 500 mB levitite blend");
+    }
+  }
+
+  private static void checkWhaleBone(
+      ServerLevel level, String group, String blockName, String recipeStem, int bones, int dust) {
+    String blockId = "sky_fauna:" + blockName;
+    var state = BuiltInRegistries.BLOCK.get(id(blockId)).defaultBlockState();
+    var pickaxe = new ItemStack(Items.IRON_PICKAXE);
+    var drops = Block.getDrops(state, level, BlockPos.ZERO, null, null, pickaxe);
+    require(drops.size() == 1, "An ordinary pickaxe drops only bones from " + blockId);
+    result(drops.getFirst(), "minecraft:bone", bones);
+    var enchantments = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+    pickaxe.enchant(enchantments.getOrThrow(Enchantments.SILK_TOUCH), 1);
+    var silken = Block.getDrops(state, level, BlockPos.ZERO, null, null, pickaxe);
+    require(silken.size() == 1, "Silk Touch preserves " + blockId);
+    result(silken.getFirst(), blockId, 1);
+
+    var input = new SingleRecipeInput(stack(blockId));
+    var milling = (MillingRecipe) recipe(level, group + recipeStem + "_dust_from_milling");
+    var crushing = (CrushingRecipe) recipe(level, group + recipeStem + "_dust_from_crushing");
+    for (var machine : List.of(milling, crushing)) {
+      require(machine.matches(input, level), "Both machines accept " + blockId);
+      var outputs = machine.getRollableResults();
+      require(
+          outputs.size() == 2
+              && outputs.getFirst().getChance() == 1
+              && outputs.get(1).getChance() == 0.5F,
+          "Both machines yield guaranteed dust and one 50% bonus");
+      result(outputs.getFirst().getStack(), "sky_fauna:whale_bone_dust", dust);
+      result(outputs.get(1).getStack(), "sky_fauna:whale_bone_dust", 1);
     }
   }
 
@@ -1063,6 +1086,31 @@ public final class RecipeCompatibilityRegression {
         1,
         List.of(
             stack("create:iron_sheet"), new ItemStack(Items.BARREL), stack("create:iron_sheet")));
+  }
+
+  static void verifySmokeShell(ServerLevel level) {
+    var plate = stack("create:iron_sheet");
+    var charge = stack("smoke_screens:smoke_charge");
+    var ingredients =
+        List.of(
+            plate,
+            charge,
+            plate,
+            plate,
+            charge,
+            plate,
+            plate,
+            new ItemStack(Items.IRON_INGOT),
+            plate);
+    uniqueCraft(level, "createbigcannons:smoke_shell", 3, 3, ingredients);
+    var hay = new ItemStack(Items.HAY_BLOCK);
+    var previous = new ArrayList<>(ingredients);
+    previous.set(1, hay);
+    previous.set(4, hay);
+    require(
+        !crafting(level, "createbigcannons:smoke_shell")
+            .matches(CraftingInput.of(3, 3, previous), level),
+        "Hay no longer fills a smoke shell");
   }
 
   private static void uniqueCraft(

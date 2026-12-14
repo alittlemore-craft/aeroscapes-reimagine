@@ -3601,14 +3601,14 @@
     {
       "slug": "endurance",
       "primary_project_id": "curseforge:1863088",
-      "primary_sha512": "9f6aee0a0a99f0fee1919c19d2d161376f8093e823d6b43d2b24c187dfa66288e063b17a651885b24e1cacf8be41c91c0749a1f80425ebc71abade7dac705b73",
+      "primary_sha512": "c15188f085b2c53697e7755557f41b7baf368e2ba4f94cb8cb8e19ef6dfc6de9c744cf60cb53e7dc19663ec46f9137c480bd030e9b81edc9a1e4c3e778054b01",
       "status": "hosted",
       "project_id": 1863088,
-      "file_id": 10163889,
-      "filename": "endurance-neoforge-1.21.1-0.1.1.jar",
-      "sha512": "9f6aee0a0a99f0fee1919c19d2d161376f8093e823d6b43d2b24c187dfa66288e063b17a651885b24e1cacf8be41c91c0749a1f80425ebc71abade7dac705b73",
-      "sha1": "cece8feaa66f01fa0d17d92e9860a9fbda370346",
-      "file_size": 308296,
+      "file_id": 10299241,
+      "filename": "endurance-neoforge-1.21.1-0.1.2.jar",
+      "sha512": "c15188f085b2c53697e7755557f41b7baf368e2ba4f94cb8cb8e19ef6dfc6de9c744cf60cb53e7dc19663ec46f9137c480bd030e9b81edc9a1e4c3e778054b01",
+      "sha1": "336596a8d693b05036adb587ba4438285a418b2d",
+      "file_size": 316649,
       "parity": "exact",
       "review": {},
       "verification": "The official CurseForge CDN file matches the GitHub release JAR byte for byte."
@@ -3623,9 +3623,9 @@
     {
       "slug": "held-models",
       "primary_project_id": "github:alittlemore-craft/held-models",
-      "primary_sha512": "77445841a635e72ad2bb22f4bea2a5a0cc20e01b362d2a6a83523e4b73ebba1728ead87d7ab60e5488cc956183dfdc1481b1bcf7ac81af53aa7ee8e8a8e41311",
+      "primary_sha512": "2039d1493a44ae7d1af483f0404478d20ad2dfe8dd85d81bb45ccc92f9df044ec25ac029e0abe4d6a2823fcbef64c222d994a270c69ed37276e675c3024a7022",
       "status": "blocked",
-      "reason": "Held Models 0.1.0.alpha.4 is available only on GitHub. No CurseForge project or file ID exists."
+      "reason": "Held Models 0.1.0.alpha.5 is available only on GitHub. No CurseForge project or file ID exists."
     },
     {
       "slug": "sky-fauna",

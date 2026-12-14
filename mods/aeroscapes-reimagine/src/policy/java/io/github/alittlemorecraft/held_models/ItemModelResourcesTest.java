@@ -33,6 +33,7 @@ public final class ItemModelResourcesTest {
   private static final String COMPASS_FRAME = "minecraft:models/item/compass_18.json";
   private static final String UNRELATED = "minecraft:sounds.json";
   private static final String REFINED_PICKAXE = "minecraft:items/iron_pickaxe.json";
+  private static final String TOTEM_DEFINITION = "minecraft:items/totem_of_undying.json";
   private static final String REFINED_TOTEM = "minecraft:models/item/held_totem.json";
 
   private ItemModelResourcesTest() {}
@@ -45,14 +46,15 @@ public final class ItemModelResourcesTest {
       resources(enabled, true);
     }
     resources(false, false);
-    woodenEquipment();
+    replacementModels();
     verifyPreferences();
     System.out.println("Held Models resource layering, category exceptions and lifecycle passed");
   }
 
   public static PackResources refinedToolsFixture() {
     return new MemoryPack(
-        "file/Refined Tools 3.0.zip", Map.of(REFINED_PICKAXE, "refined", REFINED_TOTEM, "refined"));
+        "file/Refined Tools 3.0.zip",
+        Map.of(REFINED_PICKAXE, "refined", REFINED_TOTEM, "refined", TOTEM_DEFINITION, "refined"));
   }
 
   private static void resources(boolean enabled, boolean withRefinedTools) throws IOException {
@@ -85,7 +87,7 @@ public final class ItemModelResourcesTest {
           "Preserve pack order");
       var frame = ResourceLocation.parse(COMPASS_FRAME);
       require(
-          manager.getResource(ResourceLocation.parse(REFINED_PICKAXE)).isPresent() == enabled,
+          manager.getResource(ResourceLocation.parse(TOTEM_DEFINITION)).isPresent() == enabled,
           "Expose the upstream model definition only when models are active");
       require(
           read(manager, frame).equals(enabled ? "held" : "native"),
@@ -102,17 +104,42 @@ public final class ItemModelResourcesTest {
     require(refined.closes == (withRefinedTools ? 1 : 0), "Close the upstream pack exactly once");
   }
 
-  private static void woodenEquipment() throws IOException {
-    var tools =
-        List.of("wooden_axe", "wooden_hoe", "wooden_pickaxe", "wooden_shovel", "wooden_sword");
+  private static void replacementModels() throws IOException {
+    var categories = new HashMap<String, Category>();
+    for (String material : List.of("wooden", "stone", "iron", "golden", "diamond", "netherite")) {
+      for (String tool : List.of("axe", "hoe", "pickaxe", "shovel"))
+        categories.put(material + "_" + tool, Category.TOOLS);
+      categories.put(material + "_sword", Category.WEAPONS_AND_AMMUNITION);
+    }
+    for (String tool : List.of("brush", "shears", "flint_and_steel", "fishing_rod"))
+      categories.put(tool, Category.TOOLS);
+    for (String item :
+        List.of("flint", "name_tag", "carrot_on_a_stick", "warped_fungus_on_a_stick"))
+      categories.put(item, Category.INSTRUMENTS_AND_OTHER_ITEMS);
+    categories.put("firework_rocket", Category.WEAPONS_AND_AMMUNITION);
     var models = new HashMap<String, String>();
     var definitions = new HashMap<String, String>();
-    definitions.put(REFINED_PICKAXE, "refined");
     definitions.put(REFINED_TOTEM, "refined");
-    for (String tool : tools) {
-      models.put("minecraft:models/item/" + tool + ".json", "held");
-      definitions.put("minecraft:items/" + tool + ".json", "refined");
+    definitions.put(TOTEM_DEFINITION, "refined");
+    for (String item : categories.keySet()) {
+      definitions.put("minecraft:items/" + item + ".json", "refined");
+      boolean found = false;
+      for (String folder : List.of("models/item/", "items/")) {
+        String path = folder + item + ".json";
+        if (HeldModelsMod.class.getResource("/models/assets/minecraft/" + path) != null) {
+          models.put("minecraft:" + path, "held");
+          found = true;
+        }
+      }
+      require(found, "Packaged hand model for " + item);
     }
+    definitions.put("minecraft:items/alt/netherite_axe.json", "refined");
+    definitions.put("minecraft:items/netherite_axe.json.rpo", "refined");
+    definitions.put("minecraft:items/alt/netherite_axe.json.rpo", "refined");
+    definitions.put(
+        "minecraft:punchy/model_parts_items/definitions/held_flint_steel.json", "refined");
+    var paths = new HashSet<>(definitions.keySet());
+    paths.addAll(models.keySet());
     for (boolean enabled : List.of(true, false)) {
       HeldModelsMod.registerPackItems(packs -> Map.of(), () -> enabled);
       var selected =
@@ -122,24 +149,28 @@ public final class ItemModelResourcesTest {
                   new MemoryPack("file/Refined Tools 3.0.zip", definitions),
                   new MemoryPack("mod/held_models:models", models)));
       try (var manager = new MultiPackResourceManager(PackType.CLIENT_RESOURCES, selected)) {
-        var listed = manager.listResources("items", id -> true);
-        for (String tool : tools) {
-          var definition = ResourceLocation.withDefaultNamespace("items/" + tool + ".json");
-          var model = ResourceLocation.withDefaultNamespace("models/item/" + tool + ".json");
+        for (var entry : categories.entrySet()) {
+          var item = ResourceLocation.withDefaultNamespace(entry.getKey());
           require(
-              manager.getResource(definition).isEmpty() && !listed.containsKey(definition),
-              "A Refined Tools definition would override the hand model for " + tool);
-          require(manager.getResource(model).isPresent() == enabled, "Toggle " + tool);
-          require(
-              HeldModelsConfig.supportedItems().get(ResourceLocation.withDefaultNamespace(tool))
-                  == (tool.equals("wooden_sword")
-                      ? Category.WEAPONS_AND_AMMUNITION
-                      : Category.TOOLS),
-              "Keep the original setting for " + tool);
+              HeldModelsConfig.supportedItems().get(item) == entry.getValue(),
+              "Keep the original setting for " + item);
         }
-        require(
-            listed.containsKey(ResourceLocation.parse(REFINED_PICKAXE)) == enabled,
-            "Keep the iron pickaxe on Refined Tools");
+        for (String folder : List.of("items", "models", "punchy")) {
+          var listed = manager.listResourceStacks(folder, id -> true);
+          for (String path : paths) {
+            var id = ResourceLocation.parse(path);
+            if (!id.getPath().startsWith(folder + "/")) continue;
+            boolean replacement = models.containsKey(path);
+            boolean visible =
+                enabled
+                    && (replacement || path.equals(REFINED_TOTEM) || path.equals(TOTEM_DEFINITION));
+            require(manager.getResource(id).isPresent() == visible, "Lookup " + id);
+            require(
+                listed.getOrDefault(id, List.of()).size() == (visible ? 1 : 0), "Discover " + id);
+            if (visible)
+              require(read(manager, id).equals(replacement ? "held" : "refined"), "Source " + id);
+          }
+        }
       }
     }
   }

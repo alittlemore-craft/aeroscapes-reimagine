@@ -2,6 +2,10 @@
 
 [Русский](CHANGELOG.ru.md)
 
+## Pack 1.4.6
+
+- Require Endurance `0.1.2` on both sides and Held Models `0.1.0.alpha.5` on the client.
+
 ## Pack 1.4.5
 
 - Preserve Punchy's first-person toss and catch when stripping a log with the wooden axe in either hand.

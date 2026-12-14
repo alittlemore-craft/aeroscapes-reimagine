@@ -6,6 +6,11 @@ status: available
 
 ## 1.5.0
 
+### 1.4.6
+
+- Endurance `0.1.2` keeps the hook head and chain bends aligned with moving Sable ships. Reeling in and paying out chain now account for the moving anchor. Update both client and server because the hook network protocol changed.
+- Held Models `0.1.0.alpha.5` adds hand models for tools and swords from stone through netherite, the three vanilla rods, brushes, shears, name tags, firework rockets, flint and the flint and steel tool. With Punchy, name tags swing from your grip and you strike the steel with flint in your other hand.
+
 ### 1.4.5
 
 - Held Models now supplies its own wooden tools and sword in hand. The wooden axe keeps Punchy's toss and catch after stripping a log.

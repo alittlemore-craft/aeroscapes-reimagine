@@ -9023,7 +9023,7 @@ hash = "9e057af1fa175a5977d4496ff578a2063c78fe644c982f742829383250296a50"
 
 [[files]]
 file = "licenses/aeroscapes-reimagine-source.zip"
-hash = "dcbb9624d74eafd9090af682a81bdbaccfcfe9d1184cfc7dba1d256f997bf3de"
+hash = "30e1a2a2e594b2e4b41f582a4ee7c192aef2bb55f7397354c2ebada6f50859d5"
 
 [[files]]
 file = "licenses/fluidlogistics-1.3.2-corresponding-source.zip"
@@ -9087,7 +9087,7 @@ metafile = true
 
 [[files]]
 file = "mods/aeroscapes-reimagine-0.1.0.jar"
-hash = "7cce918ff37ded9336b31f769ee8c7704058d9e48d11488ef1b38b774897dcb7"
+hash = "6acecaa1c42ab45d76f67b8fb497a6f40446d1d90045644676411f6d9bc0e6c4"
 
 [[files]]
 file = "mods/aeroscapes-simulated-additions-locator-0.1.0.jar"
@@ -9720,7 +9720,7 @@ metafile = true
 
 [[files]]
 file = "mods/endurance.pw.toml"
-hash = "b092aa4b92ddd6401b6d585e3c50a10541622f8924f654b163775010fbe8a410"
+hash = "c04df57266a6c64ac2ddc651aa56d111277853b86140596292128be5eb8c1176"
 metafile = true
 
 [[files]]
@@ -9880,7 +9880,7 @@ metafile = true
 
 [[files]]
 file = "mods/held-models.pw.toml"
-hash = "e02dfcace1a307897b6b817f06ca2637ec1b9b29dad97323ff46ea95b0249fca"
+hash = "8fe4cbeec32049f6e297502e23018b1a95b0fa3226d8c06a1cbacc62c2393448"
 metafile = true
 
 [[files]]

@@ -32,9 +32,6 @@ public final class ItemModelResourcesTest {
       ResourceLocation.parse("provider:bronze_bucket");
   private static final String COMPASS_FRAME = "minecraft:models/item/compass_18.json";
   private static final String UNRELATED = "minecraft:sounds.json";
-  private static final String REFINED_PICKAXE = "minecraft:items/iron_pickaxe.json";
-  private static final String TOTEM_DEFINITION = "minecraft:items/totem_of_undying.json";
-  private static final String REFINED_TOTEM = "minecraft:models/item/held_totem.json";
 
   private ItemModelResourcesTest() {}
 
@@ -43,35 +40,23 @@ public final class ItemModelResourcesTest {
     HeldModelsMod.registerPackItems(packs -> Map.of(COPPER_BUCKET, Category.BUCKETS), master::get);
     for (boolean enabled : new boolean[] {true, false, true}) {
       master.set(enabled);
-      resources(enabled, true);
+      resources(enabled);
     }
-    resources(false, false);
     replacementModels();
     verifyPreferences();
     System.out.println("Held Models resource layering, category exceptions and lifecycle passed");
   }
 
-  public static PackResources refinedToolsFixture() {
-    return new MemoryPack(
-        "file/Refined Tools 3.0.zip",
-        Map.of(REFINED_PICKAXE, "refined", REFINED_TOTEM, "refined", TOTEM_DEFINITION, "refined"));
-  }
-
-  private static void resources(boolean enabled, boolean withRefinedTools) throws IOException {
+  private static void resources(boolean enabled) throws IOException {
     var builtIn =
         new MemoryPack(
             "mod/held_models:models", Map.of(COMPASS_FRAME, "held", UNRELATED, "untouched"));
     var provider = new MemoryPack("provider", Map.of(COMPASS_FRAME, "native"));
-    var refined = (MemoryPack) refinedToolsFixture();
-    List<PackResources> packs =
-        withRefinedTools ? List.of(provider, refined, builtIn) : List.of(provider, builtIn);
+    List<PackResources> packs = List.of(provider, builtIn);
     require(
         ItemModelResources.prepare(PackType.SERVER_DATA, packs) == packs,
         "Server data remains untouched");
     var selected = ItemModelResources.prepare(PackType.CLIENT_RESOURCES, packs);
-    require(
-        ItemModelResources.refinedToolsActive() == withRefinedTools,
-        "Recognize the active upstream resource pack");
     require(ItemModelResources.enabled() == enabled, "Apply master on a full client reload");
     require(ItemModelResources.active(COMPASS) == enabled, "Compass geometry follows master");
     require(ItemModelResources.active(COPPER_BUCKET) == enabled, "Pack geometry follows master");
@@ -87,9 +72,6 @@ public final class ItemModelResourcesTest {
           "Preserve pack order");
       var frame = ResourceLocation.parse(COMPASS_FRAME);
       require(
-          manager.getResource(ResourceLocation.parse(TOTEM_DEFINITION)).isPresent() == enabled,
-          "Expose the upstream model definition only when models are active");
-      require(
           read(manager, frame).equals(enabled ? "held" : "native"),
           "Resolve compass state from the underlying pack when disabled");
       require(
@@ -101,7 +83,6 @@ public final class ItemModelResourcesTest {
           "Preserve unrelated assets");
     }
     require(provider.closes == 1 && builtIn.closes == 1, "Close original packs exactly once");
-    require(refined.closes == (withRefinedTools ? 1 : 0), "Close the upstream pack exactly once");
   }
 
   private static void replacementModels() throws IOException {
@@ -114,15 +95,24 @@ public final class ItemModelResourcesTest {
     for (String tool : List.of("brush", "shears", "flint_and_steel", "fishing_rod"))
       categories.put(tool, Category.TOOLS);
     for (String item :
-        List.of("flint", "name_tag", "carrot_on_a_stick", "warped_fungus_on_a_stick"))
-      categories.put(item, Category.INSTRUMENTS_AND_OTHER_ITEMS);
-    categories.put("firework_rocket", Category.WEAPONS_AND_AMMUNITION);
+        List.of(
+            "flint",
+            "name_tag",
+            "carrot_on_a_stick",
+            "warped_fungus_on_a_stick",
+            "totem_of_undying")) categories.put(item, Category.INSTRUMENTS_AND_OTHER_ITEMS);
+    for (String item :
+        List.of(
+            "bow",
+            "crossbow",
+            "arrow",
+            "tipped_arrow",
+            "spectral_arrow",
+            "mace",
+            "trident",
+            "firework_rocket")) categories.put(item, Category.WEAPONS_AND_AMMUNITION);
     var models = new HashMap<String, String>();
-    var definitions = new HashMap<String, String>();
-    definitions.put(REFINED_TOTEM, "refined");
-    definitions.put(TOTEM_DEFINITION, "refined");
     for (String item : categories.keySet()) {
-      definitions.put("minecraft:items/" + item + ".json", "refined");
       boolean found = false;
       for (String folder : List.of("models/item/", "items/")) {
         String path = folder + item + ".json";
@@ -133,20 +123,15 @@ public final class ItemModelResourcesTest {
       }
       require(found, "Packaged hand model for " + item);
     }
-    definitions.put("minecraft:items/alt/netherite_axe.json", "refined");
-    definitions.put("minecraft:items/netherite_axe.json.rpo", "refined");
-    definitions.put("minecraft:items/alt/netherite_axe.json.rpo", "refined");
-    definitions.put(
-        "minecraft:punchy/model_parts_items/definitions/held_flint_steel.json", "refined");
-    var paths = new HashSet<>(definitions.keySet());
-    paths.addAll(models.keySet());
+    var fallback = new HashMap<String, String>();
+    models.keySet().forEach(path -> fallback.put(path, "native"));
     for (boolean enabled : List.of(true, false)) {
       HeldModelsMod.registerPackItems(packs -> Map.of(), () -> enabled);
       var selected =
           ItemModelResources.prepare(
               PackType.CLIENT_RESOURCES,
               List.of(
-                  new MemoryPack("file/Refined Tools 3.0.zip", definitions),
+                  new MemoryPack("provider", fallback),
                   new MemoryPack("mod/held_models:models", models)));
       try (var manager = new MultiPackResourceManager(PackType.CLIENT_RESOURCES, selected)) {
         for (var entry : categories.entrySet()) {
@@ -155,20 +140,14 @@ public final class ItemModelResourcesTest {
               HeldModelsConfig.supportedItems().get(item) == entry.getValue(),
               "Keep the original setting for " + item);
         }
-        for (String folder : List.of("items", "models", "punchy")) {
+        for (String folder : List.of("items", "models")) {
           var listed = manager.listResourceStacks(folder, id -> true);
-          for (String path : paths) {
+          for (String path : models.keySet()) {
             var id = ResourceLocation.parse(path);
             if (!id.getPath().startsWith(folder + "/")) continue;
-            boolean replacement = models.containsKey(path);
-            boolean visible =
-                enabled
-                    && (replacement || path.equals(REFINED_TOTEM) || path.equals(TOTEM_DEFINITION));
-            require(manager.getResource(id).isPresent() == visible, "Lookup " + id);
+            require(read(manager, id).equals(enabled ? "held" : "native"), "Source " + id);
             require(
-                listed.getOrDefault(id, List.of()).size() == (visible ? 1 : 0), "Discover " + id);
-            if (visible)
-              require(read(manager, id).equals(replacement ? "held" : "refined"), "Source " + id);
+                listed.getOrDefault(id, List.of()).size() == (enabled ? 2 : 1), "Discover " + id);
           }
         }
       }

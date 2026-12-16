@@ -193,9 +193,9 @@ without accessing a private repository or an external source-hosting account.
 
 `./gradlew generateEquipmentModels` regenerates
 the original equipment meshes/materials in the two existing owned resource packs.
-`equipmentModelsCheck` checks these outputs as part of `check`. Independent rod
-geometry retains the pinned Refined Tools display transforms through parent
-references; the generator does not copy provider assets. `rodModelContractTest`
+`equipmentModelsCheck` checks these outputs as part of `check`. Rod models include
+their own hand poses for each camera. Better Archeology brushes use Held Models
+geometry with a palette for each tier. `rodModelContractTest`
 checks cast/idle meshes, mirrored reels, atlas coordinates and Punchy's actual
 tip detector; `hookCompatibilityTest` checks selective binding migration and
 the animated handle projection.

@@ -1,8 +1,12 @@
 {
-  "parent": "minecraft:item/equipment/held_brush",
+  "parent": "held_models:item/utility/brush",
+  "loader": "neoforge:obj",
+  "model": "held_models:models/item/utility/brush.obj",
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "flip_v": false,
+  "mtl_override": "aeroscapes_reimagine:models/item/brush/diamond.mtl",
   "textures": {
-    "1": "minecraft:item/held_brush_aeroscapes_diamond",
-    "5": "minecraft:item/stick_held__aeroscapes_diamond",
-    "particle": "#1"
+    "particle": "held_models:item/utility_aeroscapes_diamond"
   }
 }

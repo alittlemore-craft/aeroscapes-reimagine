@@ -1,12 +1,12 @@
 name = "A Little More: Endurance"
-filename = "endurance-neoforge-1.21.1-0.1.2.jar"
+filename = "endurance-neoforge-1.21.1-0.2.0.jar"
 side = "both"
 
 [download]
-url = "https://github.com/alittlemore-craft/endurance/releases/download/v0.1.2/endurance-neoforge-1.21.1-0.1.2.jar"
+url = "https://github.com/alittlemore-craft/endurance/releases/download/v0.2.0/endurance-neoforge-1.21.1-0.2.0.jar"
 hash-format = "sha512"
-hash = "c15188f085b2c53697e7755557f41b7baf368e2ba4f94cb8cb8e19ef6dfc6de9c744cf60cb53e7dc19663ec46f9137c480bd030e9b81edc9a1e4c3e778054b01"
+hash = "cfcc8fcc89ee57e11ab8c0de8efb835b69d09daddb5dfd295a7dfa60a53bc80e63efcee20784100e2b07eaa7930497828c8780a55dfe8cacf8a598cd53a1cd86"
 
-[update.curseforge]
-project-id = 1863088
-file-id = 10299241
+[source.github]
+repository = "alittlemore-craft/endurance"
+tag = "v0.2.0"

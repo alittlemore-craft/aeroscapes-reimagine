@@ -143,7 +143,7 @@ public final class AtmosphereMixinPlugin implements IMixinConfigPlugin {
         return false;
       versions = Map.of("exposure", "1.9.19", "neoforge", "21.1.248");
     } else if (mixinClassName.startsWith("dev.aeroscapes.mixin.sky.")) {
-      versions = Map.of("sky_fauna", "0.1.0.alpha.3", "sable", "2.0.6", "neoforge", "21.1.248");
+      versions = Map.of("sky_fauna", "0.1.0.alpha.4", "sable", "2.0.6", "neoforge", "21.1.248");
     } else if (mixinClassName.endsWith("TooltipScrollBoundaryMixin")) {
       versions = Map.of("smart_tooltip_scroll", "1.1.1+1.21.1", "neoforge", "21.1.248");
     } else if (mixinClassName.endsWith("MiscTranslationFallbackMixin")) {

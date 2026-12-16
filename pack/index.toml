@@ -5937,6 +5937,14 @@ file = "global_packs/required_data/aeroscapes_reimagine_forging/data/endurance/r
 hash = "da61f55efea9c7a8006029287a00741ae11485512c42cde07551de62e154d2cf"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/endurance/recipe/netherite_grappling_hook_with_soft_grip.json"
+hash = "f0809dc9b846234ce124d3a78695763354ceaedf57d0756389263a50986f9eba"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/endurance/recipe/netherite_grappling_hook_with_stabilizing_grip.json"
+hash = "a25f9a56870240e89e5aa44cd017d420e04d00e66568191b9131daeac3f10385"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_forging/data/endurance/recipe/netherite_hook_head.json"
 hash = "1f619fb81100fe8cbc27c6c793a8e172284369f2abe2aa0c62773a4909f8aaa4"
 
@@ -9023,7 +9031,7 @@ hash = "9e057af1fa175a5977d4496ff578a2063c78fe644c982f742829383250296a50"
 
 [[files]]
 file = "licenses/aeroscapes-reimagine-source.zip"
-hash = "30e1a2a2e594b2e4b41f582a4ee7c192aef2bb55f7397354c2ebada6f50859d5"
+hash = "abcd6ea62ae419f4c125933ca1d4919068080fa4c536b9e9f9a28525740917c6"
 
 [[files]]
 file = "licenses/fluidlogistics-1.3.2-corresponding-source.zip"
@@ -9087,7 +9095,7 @@ metafile = true
 
 [[files]]
 file = "mods/aeroscapes-reimagine-0.1.0.jar"
-hash = "6acecaa1c42ab45d76f67b8fb497a6f40446d1d90045644676411f6d9bc0e6c4"
+hash = "2251a65c44e517e2c762dbe9c23e2b8ee1ad80a5e9cb85499668a36619ab08ec"
 
 [[files]]
 file = "mods/aeroscapes-simulated-additions-locator-0.1.0.jar"
@@ -9720,7 +9728,7 @@ metafile = true
 
 [[files]]
 file = "mods/endurance.pw.toml"
-hash = "c04df57266a6c64ac2ddc651aa56d111277853b86140596292128be5eb8c1176"
+hash = "205105127b8bee0ba47fc4a84b98abb569bfc952b7913988557d8606774d0452"
 metafile = true
 
 [[files]]
@@ -9880,7 +9888,7 @@ metafile = true
 
 [[files]]
 file = "mods/held-models.pw.toml"
-hash = "8fe4cbeec32049f6e297502e23018b1a95b0fa3226d8c06a1cbacc62c2393448"
+hash = "47d506c6170e5fbd8ed9a1ef44538ba260d6e5e254d82e8a8c717e829d92aaf1"
 metafile = true
 
 [[files]]
@@ -10400,7 +10408,7 @@ metafile = true
 
 [[files]]
 file = "mods/sky-fauna.pw.toml"
-hash = "719402771b6bc9fec3eecb8fd271accffa798da0cb47774067ef5371e998f973"
+hash = "1a577cb14ec5f8fa080963360c4778956f3294804fa0d924877d4c3f78dd2209"
 metafile = true
 
 [[files]]
@@ -10685,7 +10693,7 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "8b625ba6a60c8b66aac33dc05fc97f833b7b187c7f5b1f15c648cd0111368ad0"
+hash = "38633cf476e0d9136be2f6eb6fc60cae796d92f101a93c02819a25898e5ee703"
 
 [[files]]
 file = "polytone_options.json"
@@ -12593,7 +12601,7 @@ hash = "5a92896116bc4795d47cefb4fab0ed3331d25a98491a5017f61a0e320f4c9b09"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/artwork/ecliptic-seasons.md"
-hash = "06f227496cadc4f64577983a5f818313810bed0ea262a700573837066d592e20"
+hash = "c93786f47bb422572679b1d266d5bac7046d0b73a1a00877c55e8641b7258f56"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/artwork/handheld_materials.svg"
@@ -12601,7 +12609,7 @@ hash = "dbf0dba10aa7ae53030d6bd9de013fbcb34e1171842e9629418bb85e0a1dfed5"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/artwork/overgeared.md"
-hash = "82dd75c1c5f1a42f151e70dd2fb6f91669be1a196fb4d878196ee0782481d8c0"
+hash = "ae758b17769557c91b7aab83ac4eacaa5e7b73881b4a447abba11918bff627a9"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/modefite_items_override/field_repair_kit.json"
@@ -12650,6 +12658,18 @@ hash = "d711b6a92a3a00d43de65055f33b8ee1b4bfa4cc1ffc9d0285709579f2ddc62f"
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/models/item/aquatic_tools/seashell_spear.obj"
 hash = "6850ba4ef2b4b71250e3f0ae4b0ac5582726843389591ce5563762f56cfb32a6"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/models/item/brush/diamond.mtl"
+hash = "5ef176b8be5bc9a058c6240f87d40227ba120671e8de7634ff880b9201b80f3d"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/models/item/brush/iron.mtl"
+hash = "cd7bd7111ae4fa216bf45a5a1b490b076e6bde3f98b1099a0b5cae95a9dfa316"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/models/item/brush/netherite.mtl"
+hash = "edfbd03fb81d3c81cefbab026e016b8fdaf028680dcc9e81165f489aa782ecac"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/models/item/bucket_body.json"
@@ -14128,36 +14148,20 @@ file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reim
 hash = "f0643235387f1d0a1c411d18777e12732b3f2e86d4f6b190b1aca3a19cac0ba7"
 
 [[files]]
-file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/textures/item/brush_palettes/ferrule_diamond.png"
-hash = "df290e82a3175cd209b8769c57446f1eabc73733236113b81256c8630a6dfd4c"
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/textures/item/brush_palettes/diamond.png"
+hash = "6c96d4a566f0a1eee3f029bcbf60039f33248414fcb77eb5ffd37de742c55e29"
 
 [[files]]
-file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/textures/item/brush_palettes/ferrule_iron.png"
-hash = "22e78c53bbf63869f9a3d566f073b5852e1a245a96fefa18e7e933c0ba6ee638"
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/textures/item/brush_palettes/iron.png"
+hash = "e7257ae5d42862e33553b15ced75965aa217daf8ca6ac86c28352c7f857b9798"
 
 [[files]]
-file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/textures/item/brush_palettes/ferrule_key.png"
-hash = "81b893155e26dc487d508f879f681f3083189e4ab2bd9bf0eadd017ac629fdda"
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/textures/item/brush_palettes/key.png"
+hash = "3dabb49dd0162850c24de514bf5587145d97bc635f3e522830e150cea11233f0"
 
 [[files]]
-file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/textures/item/brush_palettes/ferrule_netherite.png"
-hash = "536476a7e0aecb67ba10aecf00e8f55b9c64cd841c68a9db1d702a8632d928d9"
-
-[[files]]
-file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/textures/item/brush_palettes/grip_diamond.png"
-hash = "86d8cf4e78e7d4117b3365cea22040f61e2c05170819c0623112ca5ccd6d733c"
-
-[[files]]
-file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/textures/item/brush_palettes/grip_iron.png"
-hash = "dcb50cbc8e86b77600811373255bde60ee719753583a4e33298c870cf81cfac7"
-
-[[files]]
-file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/textures/item/brush_palettes/grip_key.png"
-hash = "eaa5f370cca6ab8d977b68892a51884f0a13ec9dd8e9c20855705f42f8c60066"
-
-[[files]]
-file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/textures/item/brush_palettes/grip_netherite.png"
-hash = "ddfe6be2ae48527eb79341f4aea5852dcbc3bd1469767a08f0aa0f44db377807"
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/textures/item/brush_palettes/netherite.png"
+hash = "2ce0f236e78f60eef0c423a7fea115b40c0e6282395846aaaaf30a0c9beaced7"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/textures/item/bucket_highlight.png"
@@ -14849,51 +14853,51 @@ hash = "426088210e09d3d293ab0cdbc38e62fbb60510ac1ed89cac239f8002de7fa9db"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/betterarcheology/models/item/equipment/held/diamond_brush.json"
-hash = "92d091e3553dd34069288e7b2ac1cdb5bf2019655c01558c52758b0be80eccbc"
+hash = "3ab6bf27d0f80f2faecc4f134aacbba746911622eafbc826d4b21751ca23296b"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/betterarcheology/models/item/equipment/held/diamond_brush_brushing_0.json"
-hash = "1b9a7cdb5c5a2cfbc74a74dced381fe45cf6c39f0e526f6a29456b571eab2256"
+hash = "a0baf5c42e242bf6c62d66fe537adf7291f77da2a5d86270dbc09561e1aa15ad"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/betterarcheology/models/item/equipment/held/diamond_brush_brushing_1.json"
-hash = "4091a6632b615acccc77de7cc4f8f6fe0c9d98697b8defcee35d6f8aa2b4daf3"
+hash = "9f18ff3a179b3ade0fcf36adc35e57f55268646ea2f3aebde31cfd5af35ebc7f"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/betterarcheology/models/item/equipment/held/diamond_brush_brushing_2.json"
-hash = "2971962c668073249276306da5a8288a0d8eb57b1af6bc1e3d5e7274529949bc"
+hash = "08fab47ec8636589ea70fed5209d9f0cd7463283d951fbca26777f4e9073df73"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/betterarcheology/models/item/equipment/held/iron_brush.json"
-hash = "a38a4580e2eba7491eda795a0f5017dc8ac50a320e4bf8cb88ee6e5ea6a0bc27"
+hash = "41fa33341716ca9717ca7cb1525437e6fe00275bfaac53e7d3396b1b4e31a8c3"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/betterarcheology/models/item/equipment/held/iron_brush_brushing_0.json"
-hash = "90bd9b529410a45467e03ca41d535c977ffea4cc6446179add713f1b341cc7b0"
+hash = "d4eb5208ee0211e2a6b8918b3fbbfe24edd5a9aea011a2f15ef3ab872aff2f0e"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/betterarcheology/models/item/equipment/held/iron_brush_brushing_1.json"
-hash = "ecf4d1474e737b48d72945f07e88f7469df4db1c3c94e398b7aa62ccb0382a4a"
+hash = "9982d9de6e12d0f2590fb9446342f397a941815ccf733027f179d2f97b8af59d"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/betterarcheology/models/item/equipment/held/iron_brush_brushing_2.json"
-hash = "4012348dcdf18d56fa66d73d8e449b7868f1735ab48fa645198c0b9993c3e9ef"
+hash = "9078db23d67cf66a836b1d7338d70a8c906c962b731babc84015846027a1aa36"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/betterarcheology/models/item/equipment/held/netherite_brush.json"
-hash = "71eeb4ed61610a0c671a21a3a7f445a1a655379b827b7455f0b7c9225bfd6ace"
+hash = "4af28f8f236c2fbd39f5b07c714230e9dfb75c8c1f5d3b4ac8b1609ab38481f1"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/betterarcheology/models/item/equipment/held/netherite_brush_brushing_0.json"
-hash = "a918fc9493331025aa62148136e0f39af5cfb984505a9fb873a1cc646d67387b"
+hash = "46778577f18207395ed78faa7b4200a9923bc68e5cce7b148fd29b0cba11c7b7"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/betterarcheology/models/item/equipment/held/netherite_brush_brushing_1.json"
-hash = "ce826b92000e007c9fb91d0ae964c980294b605893272e9b3306f4980c11935a"
+hash = "aa5db895711bd75ef5e6f385595a20ac310f0654856c747e3b2ea0eeefc3b586"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/betterarcheology/models/item/equipment/held/netherite_brush_brushing_2.json"
-hash = "4be86969b3fb37c3833b865ee7f5a309c7599d3f489c77eae4afa462dc4e364a"
+hash = "3b3a86b3d037f0c725788c015b54b01e399dd84a5875d68466924a7c7b6b88ac"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/betterarcheology/models/item/equipment/held/soul_totem.json"
@@ -22321,19 +22325,11 @@ hash = "7510d0765ceb3244bcab3179f521bc6be047610514b4fcbccc504d5eccc12a9a"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/atlases/blocks.json"
-hash = "15be6cf052837899df48035134f1dcf4a46b3f3ba357b49a7d41f3757d81d253"
-
-[[files]]
-file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/modefite_items_override/brush.json"
-hash = "0b9fccdbd334bcafde32ca53da0993b4fee76ab978d6309c3c9617e6531a1d8c"
+hash = "7ed376b9dedf5fdd21734e9d35e124621428288c8d677d39bc6974418946b9ef"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/modefite_items_override/fishing_rod.json"
 hash = "7cafe1318d782c5eb62e5b4b012b310cd3a7386908725896151f1ebf750d0a95"
-
-[[files]]
-file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/modefite_items_override/trident.json"
-hash = "400531f2bc007c55a20d62d5b7deebedb2cb045eae96096c0d55f916c61fae7b"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/models/item/bucket.json"
@@ -22749,35 +22745,35 @@ hash = "f21e3fd24aea7bc50348f7f04e8d823166b3d640adf5b7d970aaa393f82c886b"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/models/item/equipment/fishing_rod_cast_held.json"
-hash = "c314fc981021fe5d1859f27c3f385be7508d7206bba89fd104f011358dc6cf75"
+hash = "7e710569fb37f4232193a7a8b7cd28ec2284da7d398d5679593369e94b51a2b3"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/models/item/equipment/fishing_rod_cast_held_fp.json"
-hash = "7a2989fa969a2bcf02bfb9f654dc8db37a7794701cd74beaaaf73e395f624133"
+hash = "7e710569fb37f4232193a7a8b7cd28ec2284da7d398d5679593369e94b51a2b3"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/models/item/equipment/fishing_rod_cast_held_fp_left.json"
-hash = "efb63b697f2cd7222c13ccd05faea49543ff0b7babb7652a680abd455fc0a1a6"
+hash = "378b2a415772a335d3bf9f772ae838c5b438ac47286a6ade5cd35526cebd3667"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/models/item/equipment/fishing_rod_cast_held_left.json"
-hash = "b734f527ba2d0795f3bf7d920647db1a7352e912bed0ad04f274d4ecb71c92e2"
+hash = "378b2a415772a335d3bf9f772ae838c5b438ac47286a6ade5cd35526cebd3667"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/models/item/equipment/fishing_rod_held.json"
-hash = "9b3e72c3569e8783694071274248ef2e99ae6982c1baf00ece84bc1618e5611e"
+hash = "59b408b446f9c7f2565d54eb6ca605f63bd64db3f8218c016ec1263d1c2ed84b"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/models/item/equipment/fishing_rod_held_fp.json"
-hash = "2fd123ff9b36e64c7bc34beebd60e86a3b25733e6cf433c96b60ac4116f9166b"
+hash = "59b408b446f9c7f2565d54eb6ca605f63bd64db3f8218c016ec1263d1c2ed84b"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/models/item/equipment/fishing_rod_held_fp_left.json"
-hash = "548abcbf87341e61812166098e3caeed77c2e421e479456cce0d8558111ac43f"
+hash = "2185115af75cd6b4964bd305eaaea2b81cea0c507901cbf091a77a8205a36622"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/models/item/equipment/fishing_rod_held_left.json"
-hash = "079029669eaaa05fc2ebfb3f4e7dc738fb063576a46ee53c763ab09f27f3f4b6"
+hash = "2185115af75cd6b4964bd305eaaea2b81cea0c507901cbf091a77a8205a36622"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/models/item/equipment/held/bucket.json"
@@ -23316,28 +23312,8 @@ file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/model
 hash = "85017b78c4570a2fe07c09e99c247ffbc20aa2739f7678984562dc0fa493d4d7"
 
 [[files]]
-file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/models/item/equipment/held_brush.json"
-hash = "3988168f1684da9b01e184810c11241afa1c4fe67b30d646e6e39c2d1d6718c5"
-
-[[files]]
-file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/models/item/equipment/held_brush_0.json"
-hash = "0f3160db760c5e51781cc8049737d13664c43474be08fa2bcac55eb628c88b85"
-
-[[files]]
-file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/models/item/equipment/held_brush_1.json"
-hash = "f96073b657b07c8204d75efd256e4d5bfa9d11a978888d9329dad88758864565"
-
-[[files]]
-file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/models/item/equipment/held_brush_2.json"
-hash = "f5ecb03dc5ae9d97350e4d46ea4e7966dcc1fdb61575a35663140b5334b2f8ef"
-
-[[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/models/item/goat_horn.json"
 hash = "601d8fcd190c7273f14648db5da0710a9d60eb451bfe9cb053cdeb30b10b85d8"
-
-[[files]]
-file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/models/item/item.json"
-hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/models/item/lava_bucket.json"
@@ -23346,10 +23322,6 @@ hash = "71f5353e61023bb56e5db294db091393cff2a7328f0ebfc4690d197795ef5c2f"
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/models/item/lead.json"
 hash = "469a84ee0d5765d84f0ed7d95b51189a6359b88daad57aa8dbf24be8afb8e475"
-
-[[files]]
-file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/models/item/position_pickaxe.json"
-hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/models/item/recovery_compass.json"
@@ -23478,14 +23450,6 @@ hash = "95e02f413a447e9fffe1e8e66a0b203ecc5c35f641791e9d6cc66338333054d1"
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/models/item/recovery_compass_31.json"
 hash = "e81b70d6739d0f9019bbf1192be3ecd8c0308e885dd74d591f8c977545a907d9"
-
-[[files]]
-file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/models/item/tool.json"
-hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
-
-[[files]]
-file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/models/item/tool_shovel.json"
-hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecraft/models/item/tooting_goat_horn.json"
@@ -25593,131 +25557,131 @@ hash = "bcb03cd03e7c34cbd551079221d78d42d2256f7320637afa961d66980645d505"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/blazing_fishing_rod_cast_held.json"
-hash = "c97c94961c66a6a0942ce443b1b99205aeab10660b63bfaaba71aad0164359f2"
+hash = "a6db9ac77bfdfba85dbe3dbd4d26c65ddcfdd2c800b6155f772fcc6868bda39a"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/blazing_fishing_rod_cast_held_fp.json"
-hash = "ce53175dd4b734cee770a3987bcb08b5a66fae1ce74bc4b09f881bf5a9838c43"
+hash = "a6db9ac77bfdfba85dbe3dbd4d26c65ddcfdd2c800b6155f772fcc6868bda39a"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/blazing_fishing_rod_cast_held_fp_left.json"
-hash = "caa20dc9ad2896188e841a7c6f62b7386841eb6d43182d04a5a7686fec8c2e96"
+hash = "89895b589a369bbbf53fc78d8240ec0a0a98c38e182eca6bc8420d3b5920ca9e"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/blazing_fishing_rod_cast_held_left.json"
-hash = "f075007f3433a0f87c01c8e96561f6fbddba106aea09f51a329eeb333d8f8dc1"
+hash = "89895b589a369bbbf53fc78d8240ec0a0a98c38e182eca6bc8420d3b5920ca9e"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/blazing_fishing_rod_held.json"
-hash = "d4e5555c8592c78aeae6e065452935a3abb7509c63bb83d55400c4e342f40a05"
+hash = "f82be94e668b631190cece2171e0cf2e789c5ea64e0166cf5ab92f967d90eff3"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/blazing_fishing_rod_held_fp.json"
-hash = "1e4ad844f33c331c564351007ef438af8f1e28c57b1432e200cc036bffdaf911"
+hash = "f82be94e668b631190cece2171e0cf2e789c5ea64e0166cf5ab92f967d90eff3"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/blazing_fishing_rod_held_fp_left.json"
-hash = "357c52b3a06bddeffa7394fd89290d5c78ec23da4500e4f380dd9fd3f7b84335"
+hash = "3950727e20ebdfc0a68eb9aebd583367fe823e4163d542c54b357d80d936da0c"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/blazing_fishing_rod_held_left.json"
-hash = "0cb2cb2958dfde11051df43d21f030496a36c2994ed13d536f7220b7c3961b00"
+hash = "3950727e20ebdfc0a68eb9aebd583367fe823e4163d542c54b357d80d936da0c"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/crystal_fishing_rod_cast_held.json"
-hash = "508dbbc3ae6a15fe601612ea5e13e7ecbab1aa9757d9c95c599c1806794eaaf2"
+hash = "edd86b93404ad7b33b63369dc982b57d24f6c85639631a5bcb03cbd35de2d13b"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/crystal_fishing_rod_cast_held_fp.json"
-hash = "6badc54217a2034cea1013600cfe330b8866d819c952c4b42f0b8b2ea1c13cf7"
+hash = "edd86b93404ad7b33b63369dc982b57d24f6c85639631a5bcb03cbd35de2d13b"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/crystal_fishing_rod_cast_held_fp_left.json"
-hash = "51a2a1fa8c566e0079a60fa5583835e064c5430ddeff25d513d0c3556e1d3a8e"
+hash = "e772e126bfa4a66fb60c48d3f602ec32af757ffa1cfd0f821a23e9fcc13a33e3"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/crystal_fishing_rod_cast_held_left.json"
-hash = "c55cf411b9cdf50993d26511e7100de4c9353c2d0a943f3a590fdd9b9d61ccda"
+hash = "e772e126bfa4a66fb60c48d3f602ec32af757ffa1cfd0f821a23e9fcc13a33e3"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/crystal_fishing_rod_held.json"
-hash = "ce0ff413a75e3c16f862cbcd25dbcf5a29dbcf9e2464a670ec91373a6494d27c"
+hash = "68d7bf65df8dbff32f77fd617eb53dd7be82642e0f20ca794526d574833bcdb3"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/crystal_fishing_rod_held_fp.json"
-hash = "772e81c73ca8ba34559c1309ed488f630d090163da674599b5dc951a38076aad"
+hash = "68d7bf65df8dbff32f77fd617eb53dd7be82642e0f20ca794526d574833bcdb3"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/crystal_fishing_rod_held_fp_left.json"
-hash = "d0bb2dee51cf04c45375b8dab43eeeaa261d524fe072a2599733d5e2793fb0f2"
+hash = "7a3fe192015bc1f62f1d9b61905bd6d14e74d0fc4648bc917d2fc7641e17d157"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/crystal_fishing_rod_held_left.json"
-hash = "e78e8ae796082b921ad1bbcf6f81bd1948fdc53fb142f1778df1b20b96b30cd1"
+hash = "7a3fe192015bc1f62f1d9b61905bd6d14e74d0fc4648bc917d2fc7641e17d157"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/diamond_fishing_rod_cast_held.json"
-hash = "60cd52755fa8a8400266d677e4369e205f345ef6d895e6990570e67d652c68ad"
+hash = "d4253778eaeeaef97048130b0ac87808e3972439c8009c3714bfba197ac285fa"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/diamond_fishing_rod_cast_held_fp.json"
-hash = "334dd62b5fb4f7e231dfb6adc21bae880a25a84d642fe5bd9e34d0066018df81"
+hash = "d4253778eaeeaef97048130b0ac87808e3972439c8009c3714bfba197ac285fa"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/diamond_fishing_rod_cast_held_fp_left.json"
-hash = "0c78d708d64e78b54cde1cc1716122b9ffedec32ec258e697695fcf08d66ef75"
+hash = "b1512124a4579199cf563774de1084dd214016674a829106c73e027ce49d12cc"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/diamond_fishing_rod_cast_held_left.json"
-hash = "8edc1c508254a7729fd5b7a9c99620307c87634e3989545ade992203701c7e7f"
+hash = "b1512124a4579199cf563774de1084dd214016674a829106c73e027ce49d12cc"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/diamond_fishing_rod_held.json"
-hash = "32c7d9fcbd423ef10cfa67a04f167856e01fb4cf60dc30711f73d987e3ec2bdb"
+hash = "ba7909e8b90877e124f4edec7b5072fa9b3268b30980762b98b65735cf3f723c"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/diamond_fishing_rod_held_fp.json"
-hash = "6c9c640a83cb6ca133703205c7d7bc763c7e5b80dc75389e9bf7a6acc49eb0d3"
+hash = "ba7909e8b90877e124f4edec7b5072fa9b3268b30980762b98b65735cf3f723c"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/diamond_fishing_rod_held_fp_left.json"
-hash = "95a07983a6ced7b32bf2fc940526db44587b4006605581e2cdda741cd812f30b"
+hash = "d72275af80d3435fd0c370e3b408160ee8cd4d99039eb27ea249a536feedb460"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/diamond_fishing_rod_held_left.json"
-hash = "ed64ee2a776ef319d6b9f17858d7fe11d0f600fb8b4ef259837d0b4e639bda7c"
+hash = "d72275af80d3435fd0c370e3b408160ee8cd4d99039eb27ea249a536feedb460"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/echo_fishing_rod_cast_held.json"
-hash = "4cd41c7a78c511acd4d0c3fd420ae706b6d3a2a549562fdb7517ef3b2e5de608"
+hash = "c1f603f7025656961099e9e95372d763d6e8475c89ed3878efc822c7b054c71f"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/echo_fishing_rod_cast_held_fp.json"
-hash = "a758bbf6b8927178111161005de2dbca6428d861b9c601bee8fcecc223cdd90b"
+hash = "c1f603f7025656961099e9e95372d763d6e8475c89ed3878efc822c7b054c71f"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/echo_fishing_rod_cast_held_fp_left.json"
-hash = "b4131ee524c9992f4f7718a0e2bc02d004f7c591be745d60d54b36cd7c3cf792"
+hash = "36f1fa8bf3f99c9965e56092ad872c6a311ff3ce74161dcd68c53d954d7e80e7"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/echo_fishing_rod_cast_held_left.json"
-hash = "80c6731f0ea3925ebeae43451dadcc2a63a94c21c1a145c2958b7a9d992fea1f"
+hash = "36f1fa8bf3f99c9965e56092ad872c6a311ff3ce74161dcd68c53d954d7e80e7"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/echo_fishing_rod_held.json"
-hash = "d00d87592bfd5c21c2c8af93177bde0f554287a1e6e6db31744008a31adfa4b4"
+hash = "d251ffdb76c65ce3c03cb1d939743a75862990a11fbd244b7cd63a50fb1db266"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/echo_fishing_rod_held_fp.json"
-hash = "ce5c1060dec8612b12159cb5af86efc195ab1cee1098394e05e611f5c6142d01"
+hash = "d251ffdb76c65ce3c03cb1d939743a75862990a11fbd244b7cd63a50fb1db266"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/echo_fishing_rod_held_fp_left.json"
-hash = "93fbf6e5dbeef243c727c35b9961ebf1cc5ca1ee99c50a53f155148b2150cd20"
+hash = "a64dc120746ea549af589c64c5f7aae07da6ae9836159aa63a325bbafac199e6"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/echo_fishing_rod_held_left.json"
-hash = "470422b5d1b10c197ff73615aa14901f4e0f8dbcf94d150767f2fc15005ed19b"
+hash = "a64dc120746ea549af589c64c5f7aae07da6ae9836159aa63a325bbafac199e6"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/field/fishing_journal/body.obj"
@@ -25729,35 +25693,35 @@ hash = "a32629a0fe4db2b0d6ad0d86fabe1c5c4eb66970421e3cf38d26b63fb33cc9d1"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/golden_fishing_rod_cast_held.json"
-hash = "d7f9c1de7e60bf8e9583fdc348d3493a0b65a5b8aff33d6180e3dba4e5c1815b"
+hash = "602b6cbd0a60d2dacf4dcd0f84df7d94fd81301b790f0fb0cfbd015edb506bf4"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/golden_fishing_rod_cast_held_fp.json"
-hash = "b729335490974a7d86aa443c975f58e3d7e53c11d053ca7864d51df38a7a69f5"
+hash = "602b6cbd0a60d2dacf4dcd0f84df7d94fd81301b790f0fb0cfbd015edb506bf4"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/golden_fishing_rod_cast_held_fp_left.json"
-hash = "7b3e38b4807ab3685b1d74defe8e41fe1b74c291e9544c01aec8fc2ed7528341"
+hash = "e2ec8b62c981cdce6800838222b01a08e6e917817284375df7711e3e5d0c9f70"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/golden_fishing_rod_cast_held_left.json"
-hash = "33377f19293a0e07fe382c127cff5ed33849f5ffa7f5e4e31a5eb8e6fad30a21"
+hash = "e2ec8b62c981cdce6800838222b01a08e6e917817284375df7711e3e5d0c9f70"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/golden_fishing_rod_held.json"
-hash = "9a504c79a095aabeb0daf04ad2f10f9820df7abb82238ba49365e735635efb7f"
+hash = "f6193eca2fe9ad0d7f8836a59ce63d3d59baa05bbb031892fd773b3921472646"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/golden_fishing_rod_held_fp.json"
-hash = "4ff723cccf86c488f4ecd42a5f65050ea8f98b8e352128905a4545882523157f"
+hash = "f6193eca2fe9ad0d7f8836a59ce63d3d59baa05bbb031892fd773b3921472646"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/golden_fishing_rod_held_fp_left.json"
-hash = "b3889216e67aa0fb31f9ba552c6b04dbcb6a5f052b0764188f308311122a4b05"
+hash = "b0a25131f0aecd95afbca7e56c5632e57d3cca667b423a0acc3399c1b9ecc82f"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/golden_fishing_rod_held_left.json"
-hash = "4547fc7de83dae051b157a641ca8802787befb1b370d8607c1ce38a0524d3754"
+hash = "b0a25131f0aecd95afbca7e56c5632e57d3cca667b423a0acc3399c1b9ecc82f"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/held/blazing_swordfish.json"
@@ -25829,259 +25793,259 @@ hash = "6315cd4e7e283be3ab949b32ac0bc6b1179b664dbb3fc23a9df4c7f35fe62ac6"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/honeycomb_fishing_rod_cast_held.json"
-hash = "cb6c511237279055a8424468ec10bb6cc675df42f624e9404a4a480474e9b803"
+hash = "1ab0e5233776cfeb0b178098cb45401cad569fd2b095fad43ae8634d71e41c6f"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/honeycomb_fishing_rod_cast_held_fp.json"
-hash = "081a990ffd0e705c84a08427c91f48a5d5efe15144e87e94ea1166f4785a4d5a"
+hash = "1ab0e5233776cfeb0b178098cb45401cad569fd2b095fad43ae8634d71e41c6f"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/honeycomb_fishing_rod_cast_held_fp_left.json"
-hash = "bbc4198545474890b4d8f8b6a81653929d5c4738da36af51256bf885a63db0e0"
+hash = "1d73520f60e8e9ab177970a8d761e79150449cb1392fa7b26787bb044b0c2db5"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/honeycomb_fishing_rod_cast_held_left.json"
-hash = "bccb8896a6704356ff64edf2d5b9ba19f6871bc2fd6f61302f89b163debd80ef"
+hash = "1d73520f60e8e9ab177970a8d761e79150449cb1392fa7b26787bb044b0c2db5"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/honeycomb_fishing_rod_held.json"
-hash = "94fe8730d8a155cf8e4a2e816cea9fcef741d3b85a74d1def8101e426787ad62"
+hash = "29b0e35632bde0dacdf30f40406d1efc61c0bef11bed50e51ecb438071d95521"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/honeycomb_fishing_rod_held_fp.json"
-hash = "ad77629db8e1202cf3ca693c028791310911ad2d93da56a762164658266ac26a"
+hash = "29b0e35632bde0dacdf30f40406d1efc61c0bef11bed50e51ecb438071d95521"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/honeycomb_fishing_rod_held_fp_left.json"
-hash = "fd4281600ce4f1d4268c667f4195a4a3ad453aeb1252cb82416abccfc6bf3e94"
+hash = "71681d7590e6c6585b4e6bbcdea5fa7afd7401f6f508fcf510a05a44e5768c8a"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/honeycomb_fishing_rod_held_left.json"
-hash = "ac33570e6a7c629b152480d2a437fe7c577df085323ce0fcd506e3944c54b318"
+hash = "71681d7590e6c6585b4e6bbcdea5fa7afd7401f6f508fcf510a05a44e5768c8a"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/iron_fishing_rod_cast_held.json"
-hash = "52a0f9413456b1dc1059cf0e2c7e3858135d4a95a86d89622047f82b4b127b8a"
+hash = "ca2e427fe86b5d2db0f513ee94d6712fc1935bfd87bf77b5ada594a100a8172a"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/iron_fishing_rod_cast_held_fp.json"
-hash = "311eab7b27e4d40e84ae527c404d0c6865d90f4f6a4b77e408c13a07e90c7fb2"
+hash = "ca2e427fe86b5d2db0f513ee94d6712fc1935bfd87bf77b5ada594a100a8172a"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/iron_fishing_rod_cast_held_fp_left.json"
-hash = "4bb63a3253d625b4369ae71b80aaa43e537ab6f22d8b292ab8a90fe697bb7a92"
+hash = "7ac86a22b30d2892be26361aff17d681871b068b36ccbe0ab22cae3e1b7d5562"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/iron_fishing_rod_cast_held_left.json"
-hash = "3e835a7ab64dcf422bcd08206e268033b9535cfb7db7ec88d6aaa0086ac0738b"
+hash = "7ac86a22b30d2892be26361aff17d681871b068b36ccbe0ab22cae3e1b7d5562"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/iron_fishing_rod_held.json"
-hash = "7eef4751439dad7c66a8c2c0ec6f2f8a16a7a9371253bd203d4d404e61d5b0e6"
+hash = "70e1579eaadb26e06eaa4c6adef2d6a46d9d7c509079a70fc542e9fcbafd0ac8"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/iron_fishing_rod_held_fp.json"
-hash = "964f4e78c8e3fafe8a7fea6d5ccc6f682a4b8f9c6fa736be5a5c24dfd868e3c6"
+hash = "70e1579eaadb26e06eaa4c6adef2d6a46d9d7c509079a70fc542e9fcbafd0ac8"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/iron_fishing_rod_held_fp_left.json"
-hash = "6d92949d6185360671ef159818113964aaa4d661ca9a2b246f71b9779e2b79f5"
+hash = "7b6a6b46dc1f74c3ba6d5ff98dd8b2f8d8e880929edabe925c9d8317a8250254"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/iron_fishing_rod_held_left.json"
-hash = "9ed627143b182ce5649d2743a30b5504f4a9eb93f78bfde04f79c83842490a41"
+hash = "7b6a6b46dc1f74c3ba6d5ff98dd8b2f8d8e880929edabe925c9d8317a8250254"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/midas_fishing_rod_cast_held.json"
-hash = "07267c0bc1a3caeec1b2bf69fb597fcd3f2dbc7a0934eca8e3ab05a95ee4d358"
+hash = "adc3e94745ccee1b2794dd5cc4385ad39f69ff8522330aef872b744de27178ac"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/midas_fishing_rod_cast_held_fp.json"
-hash = "b7e454cf5b65983ae7378d85d01c96d64b4bbbc92105b6efad35527f5edd61b3"
+hash = "adc3e94745ccee1b2794dd5cc4385ad39f69ff8522330aef872b744de27178ac"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/midas_fishing_rod_cast_held_fp_left.json"
-hash = "dc7f47760d1f992c06f436dc2a81b919687170e1b211f741e8a7e23c6d391226"
+hash = "951f51d774d8fbfe389c75aa01a6eb2b6b65d0765588a465de6363ff19a5039e"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/midas_fishing_rod_cast_held_left.json"
-hash = "0841202abad3afda1188d7f1637982fc0ad6c23cce9ae33b1cd8a3fe367d2325"
+hash = "951f51d774d8fbfe389c75aa01a6eb2b6b65d0765588a465de6363ff19a5039e"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/midas_fishing_rod_held.json"
-hash = "fa3b964de0664c71a12d401337de87bf7e600fb292ac076b7ba58e737cf1437c"
+hash = "c46d3e9bd10ae82eddd00161a4d97a2afd57565d03033cd4595a55e99b1b95ac"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/midas_fishing_rod_held_fp.json"
-hash = "3d74d427d9c3c94ffa773997c8e2d21240f8e243fe46224315be077b76b5c786"
+hash = "c46d3e9bd10ae82eddd00161a4d97a2afd57565d03033cd4595a55e99b1b95ac"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/midas_fishing_rod_held_fp_left.json"
-hash = "c87faef87afce0a43ee1703a4e86755c60b660a580da36290428ff330ca37e79"
+hash = "37741c6a06abb2bc79163b2c3204b6e7742559ccc4a9c5e0e8da9f137245b77e"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/midas_fishing_rod_held_left.json"
-hash = "a616aa5d578462f5402eda2f1cb8b0fb739aebd903cbb80a17305493e39736aa"
+hash = "37741c6a06abb2bc79163b2c3204b6e7742559ccc4a9c5e0e8da9f137245b77e"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/netherite_fishing_rod_cast_held.json"
-hash = "fc108666c8a64a5a8ac5fe05ee9b1b63f5fd85e5e3d845b7ce8e1f6a411f6e37"
+hash = "735c9131ea07e94afbe119d6dc76b7ab016e692baa61e19daf5b2de0e4ca6312"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/netherite_fishing_rod_cast_held_fp.json"
-hash = "b55ca1d63a477dc7dd96135c8a551c5bfdd8e02097b1fc276359849193124d7d"
+hash = "735c9131ea07e94afbe119d6dc76b7ab016e692baa61e19daf5b2de0e4ca6312"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/netherite_fishing_rod_cast_held_fp_left.json"
-hash = "26a21c1ee4473b1a95b8d19b75b65a85037d012e295d483ab08e5433e9d95987"
+hash = "e0171eff327d70fad5d943d8f176722394f072468ca255c0a5d615cab2627728"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/netherite_fishing_rod_cast_held_left.json"
-hash = "70738312e548b9a7de3228c1d204114b500df33e3d74ba6994ef28b6f2188d31"
+hash = "e0171eff327d70fad5d943d8f176722394f072468ca255c0a5d615cab2627728"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/netherite_fishing_rod_held.json"
-hash = "0eaa31dead827525c91c0c9d825ce15014166d97f079012fcd0e8f4c4592d3e4"
+hash = "42c38c08eba16aa46f9981c0c41dfcda71d8b7ac5970a236c7751c8c0582a672"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/netherite_fishing_rod_held_fp.json"
-hash = "bafeda3314ca6e1744b7c550c3d5e64e453e5b2abe2cdf1753bce73e4e04053c"
+hash = "42c38c08eba16aa46f9981c0c41dfcda71d8b7ac5970a236c7751c8c0582a672"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/netherite_fishing_rod_held_fp_left.json"
-hash = "ea7c8c4c6c6679695a368f0b34b563e62a8f4484e12806dcf7b4e6b4f2d30c0e"
+hash = "c1d7ad3c7b011f80d3d9b71ec2de6517c55cde6c68a7aba6122f4addd665d1f5"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/netherite_fishing_rod_held_left.json"
-hash = "77603b48785997cab5a5d36d83a654f4333db510cedf0d9e69a3502c7e89be54"
+hash = "c1d7ad3c7b011f80d3d9b71ec2de6517c55cde6c68a7aba6122f4addd665d1f5"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/prismarine_fishing_rod_cast_held.json"
-hash = "f1d98f9b2df528f3bfde3d43666d3bd360db87b4b53e3047fadd9b00171ad140"
+hash = "3bb3ed8accf3959e260e5675702fc5f2cd1c15e776b0f76987bdc92e141d6df1"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/prismarine_fishing_rod_cast_held_fp.json"
-hash = "a5b3708ae725e96f16f6c0f9408e548dc954ff64692099a55b94e5aed15f8f32"
+hash = "3bb3ed8accf3959e260e5675702fc5f2cd1c15e776b0f76987bdc92e141d6df1"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/prismarine_fishing_rod_cast_held_fp_left.json"
-hash = "aabae7d220dc962268d6ccfebc66bc07953be1ea42099d44882d13f794a86805"
+hash = "03f5b2a9b86efb3f8c0c2cc9af0cba447a6998e43028d6d9c2d8e567cd67c78c"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/prismarine_fishing_rod_cast_held_left.json"
-hash = "ee065066ffce82ebd55945761f785e1075b94801a802070226ec37a3cad68a8f"
+hash = "03f5b2a9b86efb3f8c0c2cc9af0cba447a6998e43028d6d9c2d8e567cd67c78c"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/prismarine_fishing_rod_held.json"
-hash = "0ee24729dd078fc5eceb56cc2f7ed732d9b1a3222478d9f0e60c1f7f868c6b40"
+hash = "1ef2ad9a90981ed2902d6e0031416de9d4c1bc6a78ff9def27f82c4a966aac9b"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/prismarine_fishing_rod_held_fp.json"
-hash = "6b6d5b4c186a96aca77c63aa127d2e44220717d143be7151f78a55bdb6776df1"
+hash = "1ef2ad9a90981ed2902d6e0031416de9d4c1bc6a78ff9def27f82c4a966aac9b"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/prismarine_fishing_rod_held_fp_left.json"
-hash = "cc377799deb439803fb5402dcfb50785e4aa0344e69f8f2cb28e5c45ed436358"
+hash = "a6c088d64ec8b4ac0ea8b40b4fc7cc647cbe93e132b0fb95d8e5f08d8e1821dd"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/prismarine_fishing_rod_held_left.json"
-hash = "8fbc42fb224a1bb6404660bf7fb46d99cc2e949c9d526cadea85d4850064f2e1"
+hash = "a6c088d64ec8b4ac0ea8b40b4fc7cc647cbe93e132b0fb95d8e5f08d8e1821dd"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/stone_fishing_rod_cast_held.json"
-hash = "309eec4f1bb92d00534b5329216b8f03ebd220dad27bd79e5ac233d351c1ecd4"
+hash = "665e457b37fce42e24d05520e13168a4594e94f42400ff94d468c2fda217f421"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/stone_fishing_rod_cast_held_fp.json"
-hash = "e1a8e47445e307a746c1b4d4bba70d52c23fb583799c86ed17dc841c24f40133"
+hash = "665e457b37fce42e24d05520e13168a4594e94f42400ff94d468c2fda217f421"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/stone_fishing_rod_cast_held_fp_left.json"
-hash = "fc37b66f4520fbea69439fb68ab753c39f857a47242b836e5f7509e2b2f3bf3c"
+hash = "420e325115ea9f043688cd3758d03dd3cf4b830cf9fbe82b80b0ff0ccfa153f3"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/stone_fishing_rod_cast_held_left.json"
-hash = "5d9fdbc9cda2350d0e640ac2339974f8b3ac97c4fecd5b0f2b9617a97c45c9cb"
+hash = "420e325115ea9f043688cd3758d03dd3cf4b830cf9fbe82b80b0ff0ccfa153f3"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/stone_fishing_rod_held.json"
-hash = "64ac2337960d0e08c0b0fa2a9cbfa135dd003ea6f8665299b638ee393aa093ad"
+hash = "9385abc52ffaa7265751d13167cfa5867b3ee8bcc3e3367a7cb8dbcc05594f17"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/stone_fishing_rod_held_fp.json"
-hash = "e7b95f59c527e7f7a1856424cc979b2aa4092ff74b2881d4bfaa073492c1b85e"
+hash = "9385abc52ffaa7265751d13167cfa5867b3ee8bcc3e3367a7cb8dbcc05594f17"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/stone_fishing_rod_held_fp_left.json"
-hash = "e9dd85f684f8fbcc833c4df35d25ac707d521e2e83eaf72eb2dd0819f734df10"
+hash = "c43b6b6bc26afbe8671ed327ad270f18f01298dd269c563468740d0a413b360a"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/stone_fishing_rod_held_left.json"
-hash = "48eb6c30988f9ede8fb80b347de26873703b084b1939379128d6cd20ada75271"
+hash = "c43b6b6bc26afbe8671ed327ad270f18f01298dd269c563468740d0a413b360a"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/sunflower_fishing_rod_cast_held.json"
-hash = "f3d3af1535c9952d733f9b80e4af495e2be4b3fc2012e2325b2c10e6b3e8ebbc"
+hash = "19fbd6fd70fbd7374a091947f1c2286ebfc0239bce0717a70ced09b4b9cbdccb"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/sunflower_fishing_rod_cast_held_fp.json"
-hash = "bf5850694565b2b774a07d5099850fdd720ec4a9e744277bffb55c3c3fab96c9"
+hash = "19fbd6fd70fbd7374a091947f1c2286ebfc0239bce0717a70ced09b4b9cbdccb"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/sunflower_fishing_rod_cast_held_fp_left.json"
-hash = "2ca384d920a6cffb77786afbf0a4f6c30c6529f756b8c0b799d4143d7f91c96d"
+hash = "e22c772787ca17bbb7b90ead17f3f6b5164dbd01e2c64b4fb49e8879b63673a6"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/sunflower_fishing_rod_cast_held_left.json"
-hash = "1b6b233cab04c86e9a0f9b2195b1b72ab2e302c531454a31e11ef1fffcf94073"
+hash = "e22c772787ca17bbb7b90ead17f3f6b5164dbd01e2c64b4fb49e8879b63673a6"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/sunflower_fishing_rod_held.json"
-hash = "a75f291f1d7fa5d3f849bdc408d6780b9b19d65b9616cd73e2590b405015b6ff"
+hash = "9558b01253a383a557f40d0cac32004de2dd341ca3f7995714a17eb2b4b4f7c2"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/sunflower_fishing_rod_held_fp.json"
-hash = "a859700dd3f1f35bd0bd0df3d3d87c66b104ed7f82a62768020893a8a704b991"
+hash = "9558b01253a383a557f40d0cac32004de2dd341ca3f7995714a17eb2b4b4f7c2"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/sunflower_fishing_rod_held_fp_left.json"
-hash = "55b60e590f4ecdfec0c6187f68fd629191b7be7570a4a32b89f23484928e581c"
+hash = "59ea0385fefae1022997aad326bdde8e3013cb896833c39301e61cfcace19c48"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/sunflower_fishing_rod_held_left.json"
-hash = "75f5fa623801242dfe5dd4fa2423108b48b11a34b00e52a397988fe09f56700a"
+hash = "59ea0385fefae1022997aad326bdde8e3013cb896833c39301e61cfcace19c48"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/village_fishing_rod_cast_held.json"
-hash = "5ab539f4b4e42d3e48380eb5bb5987a2981bfbc4a91853e54f19ad4884af5072"
+hash = "a0b5f89cb4c92ee5d5c582a671879af3f9492f37386b2670f29b0dfa5466f08f"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/village_fishing_rod_cast_held_fp.json"
-hash = "f860f4955b114db9da925ab6361f60c7bf332a7767ac787de940dc905456e13d"
+hash = "a0b5f89cb4c92ee5d5c582a671879af3f9492f37386b2670f29b0dfa5466f08f"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/village_fishing_rod_cast_held_fp_left.json"
-hash = "7daee92caf99a8016538f9c0252c6b41311436bc865ae59b5822a17b0c844d8c"
+hash = "1a12a52dc25c6cba9e35b65f239731141c5c03708ab5835d58b7296561383af6"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/village_fishing_rod_cast_held_left.json"
-hash = "867ddb7e2d3f4aee4d6e6781507aef25caa157afe1117799b3a92d71e9844325"
+hash = "1a12a52dc25c6cba9e35b65f239731141c5c03708ab5835d58b7296561383af6"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/village_fishing_rod_held.json"
-hash = "62b22f4ec4afb2416c139f16730d71debac712d47c5e992d1f7d72f02f4348c7"
+hash = "c2b8de53d7c307db8d30ad1c0aa55a133daf2b90fa751b749aaa63f61fff640f"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/village_fishing_rod_held_fp.json"
-hash = "f98ba8dd0da0338f36f7d1fe117fa6724670a2271119f03841286f7bb1a08662"
+hash = "c2b8de53d7c307db8d30ad1c0aa55a133daf2b90fa751b749aaa63f61fff640f"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/village_fishing_rod_held_fp_left.json"
-hash = "26557908791a818db9ac1e030c7103183a3eea374f61541599ec7c743de4efd5"
+hash = "f963d4655ad908d1910637d1020304e6b00e6ca8af43c39d8e3a1bb56eb7c14c"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/equipment/village_fishing_rod_held_left.json"
-hash = "955e6dd4c59c001507dd72db7988d904135a8401d1046dfd5b2d7f85beae503e"
+hash = "f963d4655ad908d1910637d1020304e6b00e6ca8af43c39d8e3a1bb56eb7c14c"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/tide/models/item/fish_finder.json"
@@ -26553,7 +26517,7 @@ hash = "93fcd1e049801c64923c3fa61e64210f6695655491949c97a99cc3c9791b024b"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/pack.mcmeta"
-hash = "356a2f61a4599abbd9b250f9a34167881434b4baec755cb129f940ef21f6be34"
+hash = "5aace31ac453bdee3d8383eaf3aaa427f4f25af9447ef88f1fd4afe0b4cedb0f"
 
 [[files]]
 file = "resourcepacks/animal-husbandry-fresh-animations.pw.toml"
@@ -26638,11 +26602,6 @@ metafile = true
 [[files]]
 file = "resourcepacks/improved-cake.pw.toml"
 hash = "e7c0a3b6126b283bca9d5762c9ed332c01c71602c4cb5bcd0e0f352d0429a3c2"
-metafile = true
-
-[[files]]
-file = "resourcepacks/refined-tools.pw.toml"
-hash = "18a2da582cdf6b74d3340abda0c366194edd56a190d2eadd45bbe859ef83f95e"
 metafile = true
 
 [[files]]

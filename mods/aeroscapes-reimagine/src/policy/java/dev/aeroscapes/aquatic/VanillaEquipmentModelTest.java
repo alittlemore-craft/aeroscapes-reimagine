@@ -50,7 +50,7 @@ public final class VanillaEquipmentModelTest {
     Path assets = root.resolve("pack/resourcepacks/aeroscapes-reimagine-refined-compat/assets");
     JsonObject previews = new JsonObject();
     resizeAnchors();
-    brushGrip(assets, arguments.length == 3 ? previews : null);
+    brushGrip(assets, Path.of(arguments[1]), arguments.length == 3 ? previews : null);
     int tested = 0;
     for (var entry : NativeEquipmentModels.models().entrySet()) {
       String id = entry.getKey();
@@ -187,34 +187,42 @@ public final class VanillaEquipmentModelTest {
   }
 
   @SuppressWarnings("deprecation") // Verify the actual native hand transform application.
-  private static void brushGrip(Path assets, JsonObject previews) throws IOException {
+  private static void brushGrip(Path assets, Path standalone, JsonObject previews)
+      throws IOException {
     for (String state : List.of("", "_0", "_1", "_2")) {
-      var model =
-          BlockModel.fromString(
-              Files.readString(
-                  assets.resolve("minecraft/models/item/equipment/held_brush" + state + ".json")));
-      if (previews != null
-          && VanillaEquipmentModelTest.class.getResource(
-                  "/assets/minecraft/models/item/held_brush" + state + ".json")
-              != null) {
-        JsonObject provider = HeldItemModels.nativeModel("minecraft:held_brush" + state);
-        provider.add(
-            "display",
+      var source =
+          JsonParser.parseString(
+                  Files.readString(
+                      standalone.resolve(
+                          "held_models/models/item/utility/brush" + state + ".json")))
+              .getAsJsonObject();
+      var display = new JsonObject();
+      display.add("display", source.get("display"));
+      var model = BlockModel.fromString(display.toString());
+      var faces = bakeObj(source, standalone);
+      require(!faces.isEmpty(), "A brush has a visible mesh");
+      if (previews != null) previews.add("minecraft:brush" + state, preview(source, faces));
+      for (String tier : List.of("iron", "diamond", "netherite")) {
+        String name = tier + "_brush" + (state.isEmpty() ? "" : "_brushing" + state);
+        var child =
             JsonParser.parseString(
                     Files.readString(
                         assets.resolve(
-                            "minecraft/models/item/equipment/held_brush" + state + ".json")))
-                .getAsJsonObject()
-                .get("display"));
-        previews.add("minecraft:brush" + state, preview(provider, bakeCuboids(provider)));
+                            "betterarcheology/models/item/equipment/held/" + name + ".json")))
+                .getAsJsonObject();
+        require(
+            child.get("parent").getAsString().equals("held_models:item/utility/brush" + state),
+            "Brush animation selects the matching pose: " + name);
+        var brush = bakeObj(child, standalone, null, Function.identity(), assets);
+        require(
+            brush.size() == faces.size()
+                && brush.stream()
+                    .allMatch(
+                        face ->
+                            face.texture().equals("held_models:item/utility_aeroscapes_" + tier)),
+            "The complete brush uses the tier palette: " + name);
       }
-      palmGrip(
-          JsonParser.parseString(
-                  Files.readString(
-                      assets.resolve(
-                          "minecraft/models/item/equipment/held_brush" + state + ".json")))
-              .getAsJsonObject(),
-          new Vector3f(8, 1, 15.5f));
+      palmGrip(source, new Vector3f(8, .5f, 8));
       for (var context :
           List.of(
               net.minecraft.world.item.ItemDisplayContext.FIRST_PERSON_RIGHT_HAND,
@@ -227,7 +235,7 @@ public final class VanillaEquipmentModelTest {
         Vector3f handle =
             pose.last()
                 .pose()
-                .transformPosition(new Vector3f(0, -7, context.firstPerson() ? 7.5f : 5).div(16));
+                .transformPosition(new Vector3f(0, context.firstPerson() ? -7.5f : -5, 0).div(16));
         require(
             handle.length() < .000001,
             "The brush handle must meet the attachment origin in "
@@ -292,9 +300,9 @@ public final class VanillaEquipmentModelTest {
                   + " vs "
                   + palm);
           var inHand = new org.joml.Matrix4f(skin.last().pose()).invert().mul(held.last().pose());
-          for (float x : new float[] {6, 10})
-            for (float y : new float[] {-1, 3})
-              for (float z : new float[] {8, 10}) {
+          for (float x : new float[] {5.14f, 10.86f})
+            for (float y : new float[] {5.85f, 8.83f})
+              for (float z : new float[] {6.43f, 9.57f}) {
                 Vector3f ferrule =
                     inHand.transformPosition(new Vector3f(x, y, z).sub(8, 8, 8).div(16));
                 require(
@@ -433,8 +441,18 @@ public final class VanillaEquipmentModelTest {
       String component,
       Function<ResourceLocation, ResourceLocation> resolveSprite)
       throws IOException {
+    return bakeObj(source, assets, component, resolveSprite, assets);
+  }
+
+  private static List<Face> bakeObj(
+      JsonObject source,
+      Path assets,
+      String component,
+      Function<ResourceLocation, ResourceLocation> resolveSprite,
+      Path materials)
+      throws IOException {
     ResourceLocation location = ResourceLocation.parse(source.get("model").getAsString());
-    ObjModel parsed = objGeometry(source, assets);
+    ObjModel parsed = objGeometry(source, assets, materials);
     var definition = source.deepCopy();
     definition.remove("loader");
     var contextBuilder =
@@ -499,7 +517,8 @@ public final class VanillaEquipmentModelTest {
     }
   }
 
-  private static ObjModel objGeometry(JsonObject source, Path assets) throws IOException {
+  private static ObjModel objGeometry(JsonObject source, Path assets, Path materials)
+      throws IOException {
     ResourceLocation location = ResourceLocation.parse(source.get("model").getAsString());
     Path obj = assets.resolve(location.getNamespace()).resolve(location.getPath());
     var settings =
@@ -510,7 +529,12 @@ public final class VanillaEquipmentModelTest {
             false,
             source.has("emissive_ambient") && source.get("emissive_ambient").getAsBoolean(),
             null);
-    try (var material = Files.newInputStream(obj.resolveSibling("equipment.mtl"))) {
+    Path library = obj.resolveSibling("equipment.mtl");
+    if (source.has("mtl_override")) {
+      var id = ResourceLocation.parse(source.get("mtl_override").getAsString());
+      library = materials.resolve(id.getNamespace()).resolve(id.getPath());
+    }
+    try (var material = Files.newInputStream(library)) {
       return EquipmentObjFixture.parse(Files.readString(obj), material, settings);
     }
   }
@@ -533,7 +557,8 @@ public final class VanillaEquipmentModelTest {
                             loader.getAsString().equals("neoforge:obj"),
                             "Composite child uses the supported OBJ loader");
                         try {
-                          model.customData.setCustomGeometry(objGeometry(definition, assets));
+                          model.customData.setCustomGeometry(
+                              objGeometry(definition, assets, assets));
                         } catch (IOException failure) {
                           throw new com.google.gson.JsonParseException(
                               "Cannot load composite OBJ child", failure);

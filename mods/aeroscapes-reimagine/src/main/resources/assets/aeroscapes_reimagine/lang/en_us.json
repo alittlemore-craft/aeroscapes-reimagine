@@ -615,7 +615,7 @@
   "message.aeroscapes_reimagine.whale_preview.overworld": "Preview whales in the Overworld.",
   "message.aeroscapes_reimagine.whale_preview.unloaded": "Your preview is unloaded. Return near %s, %s, %s before switching or clearing it.",
   "message.aeroscapes_reimagine.whale_preview.owner": "That whale is not your preview.",
-  "message.aeroscapes_reimagine.whale_preview.variety": "Unknown variety. Press Tab to choose one of the thirteen forms.",
+  "message.aeroscapes_reimagine.whale_preview.variety": "Unknown variety. Press Tab to choose a form.",
   "message.aeroscapes_reimagine.whale_preview.failed": "Could not create the preview whale.",
   "message.aeroscapes_reimagine.whale_preview.blocked": "The whale needs more open, loaded sky. Clear your previous preview, fly away from islands and try again below the world ceiling.",
   "message.aeroscapes_reimagine.whale_preview.shown": "%s (%s/%s). Use /aeroscapes_whales next to switch, or clear to remove your preview. The whale stays here while its swimming animation plays.",

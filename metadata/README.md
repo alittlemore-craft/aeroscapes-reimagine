@@ -32,10 +32,9 @@ its advancement IDs and switches its predicates to the new entity and variant
 key. Existing saves should be backed up with their matching pack before opening
 the upgraded world.
 
-Held Models extends Refined Tools 3.0. The pack activates the original ZIP
-before its compatibility overlays. Modefite and Puzzle supply its model loaders.
-The companion keeps the pack's provider-specific equipment models and Punchy
-adapters. The artifact inventories pin all three dependencies.
+Held Models includes its vanilla hand models. The artifact inventories pin
+Modefite and Puzzle for item definitions and model loading. The companion
+keeps the pack's equipment models for other mods and its Punchy adapters.
 
 ## Island and workshop visuals in 1.3.0
 
@@ -349,7 +348,7 @@ The port requests three Edified tree features under the Minecraft namespace.
 The compatibility datapack supplies those keys for spell-grown trees and updates
 the quenched allay block's Silk Touch predicate for 1.21.1. The owned mod
 integrates the native casting VM, equipped scrying lens and four quenched
-block display models. With the refined compatibility models active, the
+block display models. With the pack’s hand models active, the
 Punchy adapter selects the staff's first-person transform for each hand while
 keeping Punchy's arm animation. The standard third-person renderer uses the
 staff's third-person transform. Review those adapters when changing the port.

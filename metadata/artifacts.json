@@ -11633,69 +11633,6 @@
     "file_size": 160721
   },
   {
-    "slug": "refined-tools",
-    "name": "Refined Tools",
-    "project_id": "6l1WUegn",
-    "version_id": "ndAFoNmO",
-    "version": "3.0",
-    "filename": "Refined Tools 3.0.zip",
-    "sha512": "0b874e634c89a2ebbf24f2658890b6d20d83974d5c0779ea3e9f655d58cb01922ff91bf374db1f872a77a3e359e3eb9184ce5107b6f3949947176715e0fe3d9b",
-    "sha1": "87c5d441c5f71cb231f008e49834f3578a56fe8e",
-    "file_size": 952724,
-    "release_type": "release",
-    "side": "client",
-    "kind": "resourcepack",
-    "loaders": [
-      "minecraft"
-    ],
-    "game_versions": [
-      "1.20.1",
-      "1.21.1",
-      "1.21.4",
-      "1.21.5",
-      "1.21.6",
-      "1.21.7",
-      "1.21.8",
-      "1.21.9",
-      "1.21.10",
-      "1.21.11",
-      "26.1",
-      "26.1.1",
-      "26.1.2",
-      "26.2"
-    ],
-    "license": {
-      "id": "LicenseRef-All-Rights-Reserved",
-      "name": "",
-      "url": null
-    },
-    "source_url": null,
-    "dependencies": [
-      {
-        "project_id": "qjlkcVfy",
-        "version_id": "cy8BkRZc",
-        "file_name": null,
-        "dependency_type": "required"
-      },
-      {
-        "project_id": "3IuO68q1",
-        "version_id": "bZNDTLHq",
-        "file_name": null,
-        "dependency_type": "required"
-      }
-    ],
-    "status": "included",
-    "origin": "Owner-approved Priority1 audiovisual integration for 0.1.4; unchanged official Modrinth file",
-    "provider_dependencies": [],
-    "dependency_note": "Author-linked native Modefite and Puzzle supply 1.21.1 item definitions and multi-axis rotations. The provider dependency array is empty; this curated dependency closure follows the actual active models.",
-    "artifact_license": "All Rights Reserved; original unchanged provider ZIP, with no extracted artwork. Four independent empty parent shims live in the owned atmosphere resourcepack.",
-    "distribution_review": {
-      "unchanged_file": "Unchanged official Modrinth download reference; no provider archive is modified, bundled or rehosted.",
-      "policy_url": "https://support.modrinth.com/en/articles/8797527-obtaining-modpack-permissions",
-      "integration_decision": "metadata/README.md"
-    }
-  },
-  {
     "slug": "reliable-gliders",
     "name": "Reliable Gliders",
     "project_id": "pVIWsXir",
@@ -15445,13 +15382,13 @@
   {
     "slug": "endurance",
     "name": "A Little More: Endurance",
-    "project_id": "curseforge:1863088",
-    "version_id": "10299241",
-    "version": "0.1.2",
-    "filename": "endurance-neoforge-1.21.1-0.1.2.jar",
-    "sha512": "c15188f085b2c53697e7755557f41b7baf368e2ba4f94cb8cb8e19ef6dfc6de9c744cf60cb53e7dc19663ec46f9137c480bd030e9b81edc9a1e4c3e778054b01",
-    "sha1": "336596a8d693b05036adb587ba4438285a418b2d",
-    "file_size": 316649,
+    "project_id": "github:alittlemore-craft/endurance",
+    "version_id": "v0.2.0",
+    "version": "0.2.0",
+    "filename": "endurance-neoforge-1.21.1-0.2.0.jar",
+    "sha512": "cfcc8fcc89ee57e11ab8c0de8efb835b69d09daddb5dfd295a7dfa60a53bc80e63efcee20784100e2b07eaa7930497828c8780a55dfe8cacf8a598cd53a1cd86",
+    "sha1": "3be45c45e90dfb4844b9e9a61ff2aaffd59ae4cf",
+    "file_size": 337395,
     "release_type": "release",
     "side": "both",
     "kind": "mod",
@@ -15464,16 +15401,16 @@
     "license": {
       "id": "GPL-3.0-or-later",
       "name": "GNU General Public License v3.0 or later",
-      "url": "https://github.com/alittlemore-craft/endurance/blob/v0.1.2/LICENSE"
+      "url": "https://github.com/alittlemore-craft/endurance/blob/v0.2.0/LICENSE"
     },
-    "source_url": "https://github.com/alittlemore-craft/endurance/tree/v0.1.2",
+    "source_url": "https://github.com/alittlemore-craft/endurance/tree/v0.2.0",
     "dependencies": [],
     "status": "included",
     "origin": "Standalone Endurance release on GitHub",
     "distribution": "download",
     "source": {
       "type": "github",
-      "url": "https://github.com/alittlemore-craft/endurance/releases/download/v0.1.2/endurance-neoforge-1.21.1-0.1.2.jar"
+      "url": "https://github.com/alittlemore-craft/endurance/releases/download/v0.2.0/endurance-neoforge-1.21.1-0.2.0.jar"
     }
   },
   {
@@ -15515,12 +15452,12 @@
     "slug": "held-models",
     "name": "A Little More: Held Models",
     "project_id": "github:alittlemore-craft/held-models",
-    "version_id": "v0.1.0.alpha.5",
-    "version": "0.1.0.alpha.5",
-    "filename": "held_models-neoforge-1.21.1-0.1.0.alpha.5.jar",
-    "sha512": "2039d1493a44ae7d1af483f0404478d20ad2dfe8dd85d81bb45ccc92f9df044ec25ac029e0abe4d6a2823fcbef64c222d994a270c69ed37276e675c3024a7022",
-    "sha1": "87facd89a8ee29d6001ee66a090a20eb6bb7fc96",
-    "file_size": 2785466,
+    "version_id": "v0.1.0.alpha.6",
+    "version": "0.1.0.alpha.6",
+    "filename": "held_models-neoforge-1.21.1-0.1.0.alpha.6.jar",
+    "sha512": "75376cae8a7c7bcb5355cd0a31e28fd71b4e64e30da13c9925d6767f3692f57f076b9919aba813de4f96d1380933c697ad2cc7f2395a41da400d56755a3f7429",
+    "sha1": "4ce199daf4ea8a26b673dc18d463535587d274c8",
+    "file_size": 3007788,
     "release_type": "alpha",
     "side": "client",
     "kind": "mod",
@@ -15533,15 +15470,10 @@
     "license": {
       "id": "GPL-3.0-or-later",
       "name": "GNU General Public License v3.0 or later",
-      "url": "https://github.com/alittlemore-craft/held-models/blob/v0.1.0.alpha.5/LICENSE"
+      "url": "https://github.com/alittlemore-craft/held-models/blob/v0.1.0.alpha.6/LICENSE"
     },
-    "source_url": "https://github.com/alittlemore-craft/held-models/tree/v0.1.0.alpha.5",
+    "source_url": "https://github.com/alittlemore-craft/held-models/tree/v0.1.0.alpha.6",
     "dependencies": [
-      {
-        "project_id": "6l1WUegn",
-        "version_id": "ndAFoNmO",
-        "dependency_type": "required"
-      },
       {
         "project_id": "qjlkcVfy",
         "version_id": "cy8BkRZc",
@@ -15558,7 +15490,7 @@
     "distribution": "download",
     "source": {
       "type": "github",
-      "url": "https://github.com/alittlemore-craft/held-models/releases/download/v0.1.0.alpha.5/held_models-neoforge-1.21.1-0.1.0.alpha.5.jar"
+      "url": "https://github.com/alittlemore-craft/held-models/releases/download/v0.1.0.alpha.6/held_models-neoforge-1.21.1-0.1.0.alpha.6.jar"
     },
     "exception": "The pack uses the standalone Held Models alpha for its original hand models and support for Punchy and Tide."
   },
@@ -15566,12 +15498,12 @@
     "slug": "sky-fauna",
     "name": "A Little More: Sky Fauna",
     "project_id": "github:alittlemore-craft/sky-fauna",
-    "version_id": "v0.1.0.alpha.3",
-    "version": "0.1.0.alpha.3",
-    "filename": "sky_fauna-neoforge-1.21.1-0.1.0.alpha.3.jar",
-    "sha512": "7b377b16978989ff4896fa687200dbbe4cd0eda0a01c7c94acdf79274a6833e3315f075d2f391f055d31852511a0d9950f8dc7ba7070d69f3f391894b7c7256f",
-    "sha1": "16e4c7dd9340ce66840b6609aeeff713e5fa2dad",
-    "file_size": 1866180,
+    "version_id": "v0.1.0.alpha.4",
+    "version": "0.1.0.alpha.4",
+    "filename": "sky_fauna-neoforge-1.21.1-0.1.0.alpha.4.jar",
+    "sha512": "9eb33e938cede2b89c98cfacb0e231ad7ecfab161c509927ba2774b4b35a3c2e413287722bd14c0648d56ec35bdf37731e3829c80f13577cf47e262d53bd48f0",
+    "sha1": "699f01f2683ee464c8e7b28a9f4da698920ce260",
+    "file_size": 1900496,
     "release_type": "alpha",
     "side": "both",
     "kind": "mod",
@@ -15584,17 +15516,17 @@
     "license": {
       "id": "GPL-3.0-or-later",
       "name": "GNU General Public License v3.0 or later",
-      "url": "https://github.com/alittlemore-craft/sky-fauna/blob/v0.1.0.alpha.3/LICENSE"
+      "url": "https://github.com/alittlemore-craft/sky-fauna/blob/v0.1.0.alpha.4/LICENSE"
     },
-    "source_url": "https://github.com/alittlemore-craft/sky-fauna/tree/v0.1.0.alpha.3",
+    "source_url": "https://github.com/alittlemore-craft/sky-fauna/tree/v0.1.0.alpha.4",
     "dependencies": [],
     "status": "included",
     "origin": "Standalone Sky Fauna prerelease on GitHub",
     "distribution": "download",
     "source": {
       "type": "github",
-      "url": "https://github.com/alittlemore-craft/sky-fauna/releases/download/v0.1.0.alpha.3/sky_fauna-neoforge-1.21.1-0.1.0.alpha.3.jar"
+      "url": "https://github.com/alittlemore-craft/sky-fauna/releases/download/v0.1.0.alpha.4/sky_fauna-neoforge-1.21.1-0.1.0.alpha.4.jar"
     },
-    "exception": "Aeroscapes Reimagine 1.4.5 uses the existing Sky Fauna alpha from its first standalone GitHub build."
+    "exception": "The Sky Fauna alpha provides the pack’s sky animals, including whales that respond to music."
   }
 ]

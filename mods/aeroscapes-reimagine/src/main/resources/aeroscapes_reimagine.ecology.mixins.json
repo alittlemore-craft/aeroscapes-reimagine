@@ -44,6 +44,11 @@
     "ecology.HybridBirdSkyMixin",
     "ecology.HybridAquaticBirdMixin"
   ],
-  "client": ["ecology.SpawnClientTintMixin", "ecology.SpawnPackDescriptionMixin"],
+  "client": [
+    "ecology.FowlDuckTextureMixin",
+    "ecology.FungiCowModelMixin",
+    "ecology.SpawnClientTintMixin",
+    "ecology.SpawnPackDescriptionMixin"
+  ],
   "injectors": { "defaultRequire": 1 }
 }

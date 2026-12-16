@@ -4,7 +4,6 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.List;
 import java.util.Map;
 import org.joml.Vector3f;
 
@@ -60,7 +59,6 @@ final class ToolModels {
     PhotographyHeldModels.addResources(assets, output);
     McaHeldModels.addResources(assets, output);
     McaUtilityHeldModels.addResources(assets.resolve("mca"), output);
-    brushScale(assets, output);
     ArchaeologyBrushModels.addPalettes(assets, output, generated.textures());
     EquipmentModels.text(
         output, assets.resolve("simulated/models/item/rope_connector.json"), ROPE_CONNECTOR);
@@ -106,50 +104,6 @@ final class ToolModels {
             "fallback": {"type": "minecraft:model", "model": "hapi:item/creature_net"}
           }
         }
-        """);
-  }
-
-  private static void brushScale(Path assets, Map<Path, byte[]> output) {
-    // Refined Tools 3.0 supplies the mesh; these children change only the four hand slots.
-    for (int state = -1; state < 3; state++) {
-      String name = "held_brush" + (state < 0 ? "" : "_" + state);
-      JsonObject model = new JsonObject();
-      model.addProperty("parent", "minecraft:item/" + name);
-      JsonObject display = new JsonObject();
-      for (String hand : List.of("righthand", "lefthand")) {
-        float yaw =
-            state == 0
-                ? (hand.equals("righthand") ? -162 : 162)
-                : state == 2 ? (hand.equals("righthand") ? 162 : -162) : -180;
-        JsonObject transform =
-            JsonParser.parseString("{\"rotation\":[-90," + yaw + ",0],\"scale\":[0.5,0.5,0.5]}")
-                .getAsJsonObject();
-        display.add("thirdperson_" + hand, transform);
-        display.add("firstperson_" + hand, transform.deepCopy());
-      }
-      HeldItemModels.anchorHeld(display, new Vector3f(8, 1, 13));
-      JsonObject firstPerson = new JsonObject();
-      for (String hand : List.of("righthand", "lefthand"))
-        firstPerson.add("firstperson_" + hand, display.get("firstperson_" + hand));
-      HeldItemModels.anchorHeld(firstPerson, new Vector3f(8, 1, 15.5f));
-      model.add("display", display);
-      EquipmentModels.text(
-          output,
-          assets.resolve("minecraft/models/item/equipment/" + name + ".json"),
-          model.toString());
-    }
-    EquipmentModels.text(
-        output,
-        assets.resolve("minecraft/modefite_items_override/brush.json"),
-        """
-        {"model":{"type":"minecraft:select","property":"minecraft:display_context",
-          "cases":[{"when":["gui","fixed","ground"],"model":{"type":"minecraft:model","model":"minecraft:item/brush"}}],
-          "fallback":{"type":"minecraft:range_dispatch","property":"minecraft:use_cycle","scale":0.1,"period":10.0,
-            "entries":[
-              {"threshold":0.25,"model":{"type":"minecraft:model","model":"minecraft:item/equipment/held_brush_0"}},
-              {"threshold":0.5,"model":{"type":"minecraft:model","model":"minecraft:item/equipment/held_brush_1"}},
-              {"threshold":0.75,"model":{"type":"minecraft:model","model":"minecraft:item/equipment/held_brush_2"}}],
-            "fallback":{"type":"minecraft:model","model":"minecraft:item/equipment/held_brush"}}}}
         """);
   }
 

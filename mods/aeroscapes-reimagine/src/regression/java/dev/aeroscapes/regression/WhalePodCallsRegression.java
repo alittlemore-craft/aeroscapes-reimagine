@@ -10,7 +10,9 @@ import java.util.Objects;
 import java.util.UUID;
 import java.util.function.Consumer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.PlayLevelSoundEvent;
@@ -41,6 +43,8 @@ final class WhalePodCallsRegression {
           };
       NeoForge.EVENT_BUS.addListener(PlayLevelSoundEvent.AtPosition.class, capture);
       try {
+        verifyMusic(level, leader, session.player, played);
+        played.clear();
         verifySequence(level, leader, nearer, farther, played);
         leader.playAmbientSound();
         played.clear();
@@ -49,15 +53,42 @@ final class WhalePodCallsRegression {
         setTime(level, originalTime + 2000);
         leader.playAmbientSound();
         played.clear();
-        leader.setTarget(session.player);
+        require(
+            leader.hurt(level.damageSources().playerAttack(session.player), 1F)
+                && leader.isRetreating(),
+            "The injured leader did not retreat");
         tickAt(level, leader, level.getGameTime() + 240);
-        require(played.isEmpty(), "An active target did not interrupt the exchange");
+        require(played.isEmpty(), "Retreat did not interrupt the exchange");
       } finally {
         NeoForge.EVENT_BUS.unregister(capture);
       }
     } finally {
       setTime(level, originalTime);
       for (var whale : List.of(leader, nearer, farther, unrelated)) whale.discard();
+    }
+  }
+
+  private static void verifyMusic(
+      ServerLevel level,
+      SkyWhale leader,
+      ServerPlayer player,
+      List<PlayLevelSoundEvent.AtPosition> played) {
+    var position = leader.blockPosition().below(10);
+    var previous = level.getBlockState(position);
+    long start = level.getGameTime();
+    try {
+      level.setBlockAndUpdate(position, Blocks.NOTE_BLOCK.defaultBlockState());
+      for (int offset : List.of(0, 5, 10)) {
+        setTime(level, start + offset);
+        level.getBlockState(position).attack(level, position, player);
+      }
+      tickAt(level, leader, start + 35);
+      require(played.size() == 1 && from(played.getFirst(), leader), "Missing musical answer");
+      tickAt(level, leader, start + 135);
+      tickAt(level, leader, start + 235);
+      require(played.size() == 1, "A musical answer started a pod exchange");
+    } finally {
+      level.setBlockAndUpdate(position, previous);
     }
   }
 

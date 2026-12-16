@@ -3,7 +3,7 @@
 The held meshes and material atlas use original deterministic composition with
 AI assistance. Model elements are editable in the resource pack. The cool
 glass, violet case and green collector preserve the appearance of the
-corresponding sprites in Ecliptic Seasons 0.15.5.1. Refined Tools 3.0 supplies
+corresponding sprites in Ecliptic Seasons 0.15.5.1. Refined Tools 3.0 supplied
 the visual reference for flat facets, square tool handles and pixel scale.
 The compatibility files reference native Ecliptic Seasons sprites at runtime
 for inventory, ground and item frames.

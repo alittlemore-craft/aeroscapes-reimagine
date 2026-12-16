@@ -662,7 +662,7 @@
   "message.aeroscapes_reimagine.whale_preview.overworld": "Просматривайте китов в обычном мире.",
   "message.aeroscapes_reimagine.whale_preview.unloaded": "Тестовый кит выгружен. Вернитесь к %s, %s, %s, чтобы переключить или убрать его.",
   "message.aeroscapes_reimagine.whale_preview.owner": "Этот кит не относится к вашему просмотру.",
-  "message.aeroscapes_reimagine.whale_preview.variety": "Неизвестный вид. Нажмите Tab, чтобы выбрать один из тринадцати вариантов.",
+  "message.aeroscapes_reimagine.whale_preview.variety": "Неизвестный вид. Нажмите Tab, чтобы выбрать вид.",
   "message.aeroscapes_reimagine.whale_preview.failed": "Не удалось создать тестового кита.",
   "message.aeroscapes_reimagine.whale_preview.blocked": "Киту нужно больше свободного загруженного пространства. Уберите прежнего тестового кита, отлетите от островов и повторите ниже верхней границы мира.",
   "message.aeroscapes_reimagine.whale_preview.shown": "%s (%s/%s). Следующий: /aeroscapes_whales next; убрать: /aeroscapes_whales clear. Кит остаётся на месте, а анимация плавания продолжает работать.",

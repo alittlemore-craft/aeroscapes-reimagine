@@ -17,16 +17,21 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
@@ -45,6 +50,10 @@ final class VisualCompatibilityCase {
 
   static void add(ClientTest test) {
     test.fixture("rescue");
+    test.step(
+        "Raiders keep their skin layout with custom armor", () -> checkRaiderSkins(test.game));
+    test.step("Pirate hats keep their own armor layout", () -> checkPirateHat(test.game));
+    test.step("Bred ducks have a coat", () -> checkDuckSkin(test.game));
     test.step(
         "Prepare the scene",
         () -> {
@@ -94,6 +103,95 @@ final class VisualCompatibilityCase {
           () -> checkArmorCatalog(test, race));
     }
     addRack(test);
+  }
+
+  private static void checkRaiderSkins(Minecraft game) {
+    var invalid = new ArrayList<ResourceLocation>();
+    for (String camp : List.of("", "camp")) {
+      for (String role :
+          List.of(
+              "barbarian",
+              "archerbarbarian",
+              "chiefbarbarian",
+              "pirate",
+              "archerpirate",
+              "chiefpirate",
+              "drownedpirate",
+              "drownedarcherpirate",
+              "drownedchiefpirate")) {
+        var id = ResourceLocation.fromNamespaceAndPath("minecolonies", camp + role);
+        var mob = BuiltInRegistries.ENTITY_TYPE.getOptional(id).orElseThrow().create(game.level);
+        var renderer = game.getEntityRenderDispatcher().getRenderer(mob);
+        if (!(renderer instanceof LivingEntityRenderer<?, ?> living)
+            || !(living.getModel() instanceof HumanoidModel<?> model)
+            || game.getResourceManager().getResource(renderer.getTextureLocation(mob)).isEmpty()) {
+          invalid.add(id);
+          continue;
+        }
+        var vertices = new ArmorVertices();
+        model.body.render(new PoseStack(), vertices, LightTexture.FULL_BRIGHT, 0);
+        // The torso occupies rows 16 through 31 of the native 64x32 skin.
+        // An inflated body clips through both the inner and outer equipment layers.
+        if (vertices.minV != 0.5F || vertices.maxV != 1F || vertices.halfWidth != 4F / 16F)
+          invalid.add(id);
+      }
+    }
+    ClientTest.require(invalid.isEmpty(), "Invalid raider skins: " + invalid);
+  }
+
+  private static void checkPirateHat(Minecraft game) {
+    var captain =
+        (Mob)
+            BuiltInRegistries.ENTITY_TYPE
+                .getOptional(ResourceLocation.parse("minecolonies:chiefpirate"))
+                .orElseThrow()
+                .create(game.level);
+    var helmet = captain.getItemBySlot(EquipmentSlot.HEAD);
+    var armor = (ArmorItem) helmet.getItem();
+    var texture =
+        ClientHooks.getArmorTexture(
+            captain,
+            helmet,
+            armor.getMaterial().value().layers().getFirst(),
+            false,
+            EquipmentSlot.HEAD);
+    captain.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
+    captain.setItemSlot(EquipmentSlot.FEET, ItemStack.EMPTY);
+    var buffers = new HashMap<RenderType, ArmorVertices>();
+    game.getEntityRenderDispatcher()
+        .render(
+            captain,
+            0,
+            0,
+            0,
+            0,
+            0,
+            new PoseStack(),
+            type -> buffers.computeIfAbsent(type, ignored -> new ArmorVertices()),
+            LightTexture.FULL_BRIGHT);
+    var hat = buffers.get(RenderType.armorCutoutNoCull(texture));
+    ClientTest.require(
+        hat != null && hat.rendered && hat.maxV == 0.5F,
+        "Invalid pirate hat layout for "
+            + texture
+            + ": "
+            + (hat == null ? "no vertices" : hat.maxV));
+  }
+
+  private static void checkDuckSkin(Minecraft game) {
+    var type =
+        BuiltInRegistries.ENTITY_TYPE
+            .getOptional(ResourceLocation.parse("fowlplay:duck"))
+            .orElseThrow();
+    var duck = (Mob) type.create(game.level);
+    var data = new CompoundTag();
+    duck.addAdditionalSaveData(data);
+    data.putBoolean("domestic", true);
+    duck.readAdditionalSaveData(data);
+    var texture = game.getEntityRenderDispatcher().getRenderer(duck).getTextureLocation(duck);
+    ClientTest.require(
+        game.getResourceManager().getResource(texture).isPresent(),
+        "Missing domestic duck texture: " + texture);
   }
 
   private static void selectRace(ClientTest test, Race race) {
@@ -311,10 +409,14 @@ final class VisualCompatibilityCase {
 
   private static final class ArmorVertices implements VertexConsumer {
     private boolean rendered;
+    private float halfWidth;
+    private float minV = 1F;
+    private float maxV;
 
     @Override
     public VertexConsumer addVertex(float x, float y, float z) {
       rendered = true;
+      halfWidth = Math.max(halfWidth, Math.abs(x));
       return this;
     }
 
@@ -325,6 +427,8 @@ final class VisualCompatibilityCase {
 
     @Override
     public VertexConsumer setUv(float u, float v) {
+      minV = Math.min(minV, v);
+      maxV = Math.max(maxV, v);
       return this;
     }
 

@@ -117,7 +117,6 @@ public final class ToolModelContractTest {
   }
 
   private static void geometry(String id, JsonObject model) {
-    if (ArchaeologyBrushModels.supports(id)) return; // The existing provider owns the cuboids.
     if (model.has("loader") && model.get("loader").getAsString().equals("neoforge:composite")) {
       require(
           id.equals("create_aeronautics_throwable_rope_connector:throwable_rope_connector")
@@ -127,7 +126,8 @@ public final class ToolModelContractTest {
     }
     if (model.has("loader") && model.get("loader").getAsString().equals("neoforge:obj")) {
       require(
-          AquaticToolModels.supports(id)
+          ArchaeologyBrushModels.supports(id)
+              || AquaticToolModels.supports(id)
               || VanillaEquipmentMesh.supports(id)
               || KnifeEquipmentModels.supports(id)
               || ReviewedEquipmentModels.supports(id)

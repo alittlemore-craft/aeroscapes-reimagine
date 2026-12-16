@@ -2,7 +2,7 @@
 
 The models and pixel materials are original deterministic composition with AI
 assistance. They follow the silhouettes of the Overgeared 1.7.1 item icons and
-the scale and rectangular shaft construction of the installed Refined Tools
+the scale and rectangular shaft construction of the reference Refined Tools
 3.0 iron tools. No Refined Tools geometry or artwork is copied. The resource
 pack references the native Overgeared sprites for inventory, ground and frame
 views. It applies the new meshes to first- and third-person held views.

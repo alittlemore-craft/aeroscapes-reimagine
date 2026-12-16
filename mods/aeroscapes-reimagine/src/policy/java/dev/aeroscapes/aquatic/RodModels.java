@@ -161,10 +161,20 @@ final class RodModels {
     if (!cast) addHangingTackle(parts, style, left);
     if (!cast && style.equals("vanilla"))
       part(parts, "stowed_clip", 7.15, 13.2, 11.15, 8.85, 13.7, 13.65, "grip", left);
-    return "{\n  \"parent\": \"minecraft:item/rods/held_fishing_"
-        + (cast ? "cast" : "rod")
-        + suffix
-        + "\",\n  \"ambientocclusion\": false,\n  \"textures\": {\"particle\": \""
+    // Punchy uses the third-person pose during first-person casts.
+    String display =
+        """
+          "display": {
+            "thirdperson_righthand": {"translation": [0, 3.75, -3.75], "scale": [0.85, 0.85, 0.85]},
+            "thirdperson_lefthand": {"translation": [0, 3.75, %s], "scale": [0.85, 0.85, 0.85]},
+            "firstperson_righthand": {"rotation": [-46.5, -6, -5.5], "translation": [0.75, 2.5, 0], "scale": [0.5, 0.5, 0.5]},
+            "firstperson_lefthand": {"rotation": [-46.5, -6, -5.5], "translation": [0.75, 2.5, 0], "scale": [0.5, 0.5, 0.5]}
+          },
+        """
+            .formatted(cast ? "-3.5" : "-3.75");
+    return "{\n"
+        + display
+        + "  \"ambientocclusion\": false,\n  \"textures\": {\"particle\": \""
         + (style.equals("vanilla")
             ? "minecraft:item/equipment/fishing_rod"
             : "tide:item/equipment/" + style + "_fishing_rod")

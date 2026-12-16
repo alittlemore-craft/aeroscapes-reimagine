@@ -2,16 +2,23 @@
 
 [Русский](CHANGELOG.ru.md)
 
+## Pack 1.4.7
+
+- The client and server now require Endurance `0.2.0` and Sky Fauna `0.1.0.alpha.4`. The client also requires Held Models `0.1.0.alpha.6`.
+- Hook reforges remain active with the stabilizing grip. EMI now explains grip replacement. A forged netherite head fits any grip without a second smithing template.
+- Better Archeology brushes now use Held Models. Tide fishing rods retain their poses without Refined Tools.
+- Fixed scrambled skins on MineColonies barbarians, pirates and drowned pirates with Armory Conglomery. Raiders’ bodies no longer show through armor as they turn, and pirate captains’ hats no longer cover their faces. Fungi Delight cows use their own skin layout. Domestic ducks from Fowl Play now show their inherited plumage.
+
 ## Pack 1.4.6
 
-- Require Endurance `0.1.2` on both sides and Held Models `0.1.0.alpha.5` on the client.
+- The client and server now require Endurance `0.1.2`. The client also requires Held Models `0.1.0.alpha.5`.
 
 ## Pack 1.4.5
 
-- Preserve Punchy's first-person toss and catch when stripping a log with the wooden axe in either hand.
-- Align Jade's block targeting with the crosshair on Sable ships.
-- Add a test tender with a glazed wheelhouse, three smoke feeds, powered steering, and stairs to the machinery deck.
-- Restore ladder contact when players climb aboard a moving Sable ship.
-- Match the test tender's turn direction to the movement of the steering wheel.
-- Show the Slipstep Phial's dungeon chest sources in EMI.
-- In Create, mill or crush intact whale bone for four dust and a 50% chance of a fifth. Use the dust directly in the levitite blend recipe. Remove the separate end stone powder conversion.
+- Preserved Punchy’s first-person toss and catch animation when stripping a log with the wooden axe in either hand.
+- Aligned Jade's block targeting with the crosshair on Sable ships.
+- Added a test tender with a glazed wheelhouse, three smoke feeds, powered steering, and stairs to the machinery deck.
+- Restored ladder contact when players climb aboard a moving Sable ship.
+- Matched the test tender's turn direction to the movement of the steering wheel.
+- EMI now lists the dungeon chests that can contain the Slipstep Phial.
+- Milling or crushing an intact whale bone block in Create now yields four units of dust with a 50% chance of a fifth. The levitite blend recipe uses the dust directly. Removed the separate recipe for converting it to end stone powder.

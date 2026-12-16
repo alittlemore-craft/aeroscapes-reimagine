@@ -612,25 +612,7 @@ public final class ShipProgressionRegression {
         level,
         "endurance:netherite_hook_head",
         craftingInput(3, "minecraft:flint", "minecraft:netherite_ingot", "minecraft:flint"));
-    for (String material : List.of("iron", "gold", "diamond", "netherite"))
-      craft(
-          level,
-          2,
-          "endurance:" + material + "_grappling_hook",
-          1,
-          "endurance:" + material + "_hook_head",
-          "endurance:grappling_hook_handle");
-    if (level
-        .getRecipeManager()
-        .getRecipeFor(
-            RecipeType.SMITHING,
-            new SmithingRecipeInput(
-                stack("minecraft:netherite_upgrade_smithing_template"),
-                stack("endurance:grappling_hook_handle"),
-                stack("endurance:netherite_hook_head")),
-            level)
-        .isPresent())
-      throw new IllegalStateException("Netherite assembly must not consume a second template");
+    verifyHookGrips(level);
     for (String part : List.of("hook_head", "grappling_hook")) {
       var input =
           new SmithingRecipeInput(
@@ -644,6 +626,39 @@ public final class ShipProgressionRegression {
       if (!output.is(item(netherite)) || output.getCount() != 1)
         throw new IllegalStateException("Unexpected smithing result for " + netherite);
     }
+  }
+
+  private static void verifyHookGrips(ServerLevel level) {
+    String standard = "endurance:grappling_hook_handle";
+    String soft = "endurance:soft_grappling_hook_handle";
+    String stabilizing = "endurance:stabilizing_grappling_hook_handle";
+    craft(level, 2, soft, 1, standard, "minecraft:leather");
+    craft(level, 2, stabilizing, 1, standard, "minecraft:iron_ingot");
+    var recipes = level.getRecipeManager();
+    for (String handle : List.of(standard, soft, stabilizing)) {
+      var duplicate =
+          new SmithingRecipeInput(
+              stack("minecraft:netherite_upgrade_smithing_template"),
+              stack(handle),
+              stack("endurance:netherite_hook_head"));
+      if (recipes.getRecipeFor(RecipeType.SMITHING, duplicate, level).isPresent())
+        throw new IllegalStateException("Netherite assembly consumes a second template: " + handle);
+      for (String material : List.of("copper", "iron", "gold", "diamond", "netherite")) {
+        String hook = "endurance:" + material + "_grappling_hook";
+        var assembled = craft(level, 2, hook, 1, "endurance:" + material + "_hook_head", handle);
+        var same = new SmithingRecipeInput(ItemStack.EMPTY, assembled, stack(handle));
+        if (recipes.getRecipeFor(RecipeType.SMITHING, same, level).isPresent())
+          throw new IllegalStateException("Identical grip accepted: " + hook + " " + handle);
+        if (handle.equals(standard)) continue;
+        var input = new SmithingRecipeInput(ItemStack.EMPTY, stack(hook), stack(handle));
+        var refit = recipes.getRecipeFor(RecipeType.SMITHING, input, level).orElseThrow();
+        var replaced = refit.value().assemble(input, level.registryAccess());
+        if (!ItemStack.matches(assembled, replaced))
+          throw new IllegalStateException(
+              "Crafted and refitted hooks differ: " + hook + " " + handle);
+      }
+    }
+    LogUtils.getLogger().info("Hook assembly and refit regression passed");
   }
 
   private static CraftingInput craftingInput(int width, String... slots) {

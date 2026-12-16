@@ -27,6 +27,8 @@ public final class EcologyMixinPlugin implements IMixinConfigPlugin {
           && available("neoforge", "21.1.248");
     if (mixin.contains("Fowl"))
       return available("fowlplay", "1.2.3") && available("neoforge", "21.1.248");
+    if (mixin.endsWith(".FungiCowModelMixin"))
+      return available("fungidelight", "1.3") && available("neoforge", "21.1.248");
     if (mixin.contains("Hybrid"))
       return available("hybrid_birds", "1.3.3")
           && available("hapi", "1.1.3")

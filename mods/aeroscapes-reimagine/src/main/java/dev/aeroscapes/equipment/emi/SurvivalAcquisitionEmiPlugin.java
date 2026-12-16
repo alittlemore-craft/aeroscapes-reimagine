@@ -7,6 +7,8 @@ import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.recipe.EmiInfoRecipe;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
+import io.github.alittlemorecraft.endurance.hook.HookItems;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -20,6 +22,7 @@ import net.minecraft.world.item.Item;
 public final class SurvivalAcquisitionEmiPlugin implements EmiPlugin {
   @Override
   public void register(EmiRegistry registry) {
+    hookRefitting(registry);
     weaversSource(registry, "surface_plants", "wild_cotton", "starbloom", "chroma_flower");
     weaversSource(registry, "cotton_crop", "cotton_seeds", "cotton_boll");
     weaversSource(registry, "cave_bloom", "chromatic_bloom");
@@ -49,6 +52,26 @@ public final class SurvivalAcquisitionEmiPlugin implements EmiPlugin {
                         List.of(
                             Component.translatable("tooltip.aeroscapes_reimagine.waystone_sigil")),
                         id("/info/waystone_sigil"))));
+  }
+
+  private static void hookRefitting(EmiRegistry registry) {
+    var gear = new ArrayList<EmiIngredient>();
+    for (String handle :
+        List.of(
+            "grappling_hook_handle",
+            "soft_grappling_hook_handle",
+            "stabilizing_grappling_hook_handle")) {
+      var id = ResourceLocation.fromNamespaceAndPath("endurance", handle);
+      gear.add(EmiStack.of(BuiltInRegistries.ITEM.get(id)));
+    }
+    HookItems.hooks().forEach(hook -> gear.add(EmiStack.of(hook)));
+    registry.addRecipe(
+        new EmiInfoRecipe(
+            gear,
+            List.of(
+                Component.translatable("item.endurance.grip.refit"),
+                Component.translatable("item.endurance.grip.replace")),
+            id("/info/endurance/refit_grip")));
   }
 
   private static void weaversSource(EmiRegistry registry, String source, String... paths) {

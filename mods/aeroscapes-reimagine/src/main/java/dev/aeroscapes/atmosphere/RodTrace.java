@@ -79,14 +79,18 @@ public final class RodTrace {
     var manager = Minecraft.getInstance().getModelManager();
     for (String name :
         new String[] {
-          "held_fishing_cast_fp",
-          "held_fishing_cast_fp_left",
-          "held_fishing_rod_fp",
-          "held_fishing_rod_fp_left"
+          "fishing_rod_cast_held",
+          "fishing_rod_cast_held_left",
+          "fishing_rod_held",
+          "fishing_rod_held_left",
+          "fishing_rod_cast_held_fp",
+          "fishing_rod_cast_held_fp_left",
+          "fishing_rod_held_fp",
+          "fishing_rod_held_fp_left"
         }) {
       if (manager.getModel(
               ModelResourceLocation.standalone(
-                  ResourceLocation.parse("minecraft:item/rods/" + name)))
+                  ResourceLocation.parse("minecraft:item/equipment/" + name)))
           == baked) {
         model = name;
         break;

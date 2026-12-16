@@ -43,8 +43,8 @@ MODRINTH_DOWNLOAD_HOSTS = frozenset(
 RELEASE_EXCEPTIONS = frozenset(
     {
         ("github:alittlemore-craft/evasion", "v0.1.0.alpha.4", "alpha"),
-        ("github:alittlemore-craft/held-models", "v0.1.0.alpha.5", "alpha"),
-        ("github:alittlemore-craft/sky-fauna", "v0.1.0.alpha.3", "alpha"),
+        ("github:alittlemore-craft/held-models", "v0.1.0.alpha.6", "alpha"),
+        ("github:alittlemore-craft/sky-fauna", "v0.1.0.alpha.4", "alpha"),
         ("67iT29W2", "cweMFXSb", "beta"),
         ("kkmrDlKT", "6e8GCrLb", "beta"),
         ("YL57xq9U", "KduFYu4t", "beta"),

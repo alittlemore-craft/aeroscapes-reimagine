@@ -165,7 +165,7 @@ config = "aeroscapes_reimagine.betterend.mixins.json"
 [[dependencies.aeroscapes_reimagine]]
 modId = "endurance"
 type = "required"
-versionRange = "[0.1.2]"
+versionRange = "[0.2.0]"
 ordering = "AFTER"
 side = "BOTH"
 
@@ -244,14 +244,14 @@ side = "BOTH"
 [[dependencies.aeroscapes_reimagine]]
 modId = "sky_fauna"
 type = "required"
-versionRange = "[0.1.0.alpha.3]"
+versionRange = "[0.1.0.alpha.4]"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.aeroscapes_reimagine]]
 modId = "held_models"
 type = "required"
-versionRange = "[0.1.0.alpha.5]"
+versionRange = "[0.1.0.alpha.6]"
 ordering = "AFTER"
 side = "CLIENT"
 

@@ -3,7 +3,6 @@ package dev.aeroscapes.equipment.held;
 import io.github.alittlemorecraft.held_models.HeldModelsConfig.Category;
 import io.github.alittlemorecraft.held_models.HeldModelsMod;
 import io.github.alittlemorecraft.held_models.ItemModelResources;
-import io.github.alittlemorecraft.held_models.ItemModelResourcesTest;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
@@ -41,9 +40,6 @@ final class HeldAdapterTestSelection {
         new PackLocationInfo(
             "mod/held_models:models", Component.empty(), PackSource.BUILT_IN, Optional.empty());
     ItemModelResources.prepare(
-        PackType.CLIENT_RESOURCES,
-        List.of(
-            ItemModelResourcesTest.refinedToolsFixture(),
-            new PathPackResources(location, Path.of("."))));
+        PackType.CLIENT_RESOURCES, List.of(new PathPackResources(location, Path.of("."))));
   }
 }

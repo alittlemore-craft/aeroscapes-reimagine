@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "endurance:netherite_hook_head"
+    },
+    {
+      "item": "endurance:soft_grappling_hook_handle"
+    }
+  ],
+  "result": {
+    "id": "endurance:netherite_grappling_hook",
+    "count": 1,
+    "components": {
+      "endurance:grip": "soft"
+    }
+  }
+}

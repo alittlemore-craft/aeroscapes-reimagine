@@ -113,7 +113,7 @@ abstract class EnduranceHookServerMixin {
           @At(
               value = "INVOKE",
               target =
-                  "Lio/github/alittlemorecraft/endurance/hook/HookSwing;prepareTravel(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;DDZ)Lnet/minecraft/world/phys/Vec3;"))
+                  "Lio/github/alittlemorecraft/endurance/hook/HookSwing;prepareTravel(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;DDZZ)Lnet/minecraft/world/phys/Vec3;"))
   @SuppressWarnings("PMD.UnusedPrivateMethod")
   private static Vec3 aeroscapes$stabilize(
       Vec3 incoming,
@@ -121,10 +121,11 @@ abstract class EnduranceHookServerMixin {
       double radius,
       double reelStep,
       boolean airborne,
+      boolean stabilize,
       Operation<Vec3> original,
       @Local(argsOnly = true) Player player,
       @Local(argsOnly = true, ordinal = 0) double length) {
-    Vec3 adjusted = original.call(incoming, playerFromPivot, radius, reelStep, airborne);
+    Vec3 adjusted = original.call(incoming, playerFromPivot, radius, reelStep, airborne, stabilize);
     return EnduranceHookReforge.stabilize(
         player, adjusted, incoming, playerFromPivot, radius, length);
   }

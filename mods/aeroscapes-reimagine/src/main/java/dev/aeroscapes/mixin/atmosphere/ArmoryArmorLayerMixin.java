@@ -9,7 +9,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidArmorModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.Model;
-import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -45,8 +44,8 @@ abstract class ArmoryArmorLayerMixin {
       EquipmentSlot slot,
       HumanoidModel<?> selected,
       Operation<Model> original) {
-    if (!(entity instanceof AbstractClientPlayer)
-        || !(stack.getItem() instanceof ArmorItem item)
+    // Mob renderers can also bake the player layers, including MineColonies pirate hats.
+    if (!(stack.getItem() instanceof ArmorItem item)
         || !(selected instanceof IEMFModel emf)
         || !emf.emf$isEMFModel()) {
       return original.call(renderer, entity, stack, slot, selected);

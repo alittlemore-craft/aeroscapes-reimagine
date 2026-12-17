@@ -62,6 +62,7 @@ repositories {
       includeModule("maven.modrinth", "playeranimator")
       includeModule("maven.modrinth", "irons-spells-n-spellbooks")
       includeModule("maven.modrinth", "ecliptic-seasons")
+      includeModule("maven.modrinth", "jade")
       includeModule("maven.modrinth", "project-mmo")
       includeModule("maven.modrinth", "neo-origins")
       includeModule("maven.modrinth", "pehkui-rebuilt")
@@ -257,8 +258,8 @@ val extractStandaloneAssets =
   }
 
 dependencies {
-  compileOnly("io.github.alittlemorecraft:evasion-neoforge-1.21.1:0.1.0.alpha.4@jar")
-  standaloneModels("io.github.alittlemorecraft:sky_fauna-neoforge-1.21.1:0.1.0.alpha.4@jar")
+  compileOnly("io.github.alittlemorecraft:evasion-neoforge-1.21.1:0.1.0.alpha.5@jar")
+  standaloneModels("io.github.alittlemorecraft:sky_fauna-neoforge-1.21.1:0.1.0.alpha.5@jar")
   standaloneModels("io.github.alittlemorecraft:held_models-neoforge-1.21.1:0.1.0.alpha.6@jar")
   compileOnly(files(standaloneModels))
   compileOnly("maven.modrinth:modonomicon:OKyLanIn") { isTransitive = false }
@@ -275,6 +276,7 @@ dependencies {
   compileOnly("maven.modrinth:animalhusbandry:Evazn2xm") { isTransitive = false }
   compileOnly("curse.maven:agricraft-rereloaded-1616052:9559254") { isTransitive = false }
   compileOnly("maven.modrinth:ecliptic-seasons:ReqQpW6c") { isTransitive = false }
+  compileOnly("maven.modrinth:jade:yd8FKCmx") { isTransitive = false }
   compileOnly("maven.modrinth:project-mmo:9lu4zNd1") { isTransitive = false }
   compileOnly("maven.modrinth:corpse:SElnDbg1") { isTransitive = false }
   compileOnly("maven.modrinth:better-combat:VhIOvcXP") { isTransitive = false }
@@ -339,7 +341,7 @@ dependencies {
   explorationApi("curse.maven:legendary-survival-overhaul-840254:8597620")
   explorationApi("curse.maven:nutritional-balance-448222:7980604")
   compileOnly(files(explorationApi))
-  compileOnly("io.github.alittlemorecraft:endurance-neoforge-1.21.1:0.2.0@jar")
+  compileOnly("io.github.alittlemorecraft:endurance-neoforge-1.21.1:0.3.0@jar")
   compileOnly("org.jetbrains.kotlin:kotlin-stdlib:2.3.0") { isTransitive = false }
   // Compile-only API: classes match the pinned Modrinth runtime; only MANIFEST.MF differs.
   compileOnly("com.github.glitchfiend:TerraBlender-neoforge:1.21.1-4.1.0.8") {

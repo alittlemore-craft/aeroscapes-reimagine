@@ -1647,9 +1647,9 @@
       "source": "net/isabel/aeroscapes/mixin/AeroscapesMineshaftStructureMixin.class",
       "source_sha256": "0c5779a034c26d542356951a0651097afead8170db8398c0bedaeec511fe825b",
       "output": "mods/aeroscapes-reimagine/src/main/java/dev/aeroscapes/mixin/IslandMineshaftMixin.java",
-      "sha256": "ebd2b0969072ab846cd704398b5db9a664ad7cdd5564d1f0650f38a4952bf383",
+      "sha256": "f272b185328b96f73ea8c8b3c6529f66922d97d9698d27ab7686237a7f6bb7e6",
       "mode": "reference",
-      "reason": "Behavior comparison with the pinned original class; the current Java was reimplemented using Aero Islands as reference. Hashes do not establish copying. Named owned Mixin hooks; retain first-assembly surface height, original two assemblies, state lifetime and RNG ordering"
+      "reason": "Behavior comparison with the pinned original class; the current Java was reimplemented using Aero Islands as reference. Hashes do not establish copying. Named owned Mixin hooks; retain first-assembly surface height, original two assemblies, state lifetime and RNG ordering. Remove detached floor planks after assembly on islands."
     },
     {
       "source": "net/isabel/aeroscapes/world/level/levelgen/cluster/BasaltClusterFeature$Helper.class",

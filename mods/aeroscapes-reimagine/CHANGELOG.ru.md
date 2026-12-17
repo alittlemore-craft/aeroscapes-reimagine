@@ -2,6 +2,10 @@
 
 [English](CHANGELOG.md)
 
+## Сборка 1.4.8
+
+- Для клиента и сервера требуются Endurance `0.3.0` и Sky Fauna `0.1.0.alpha.5`.
+
 ## Сборка 1.4.7
 
 - Для клиента и сервера требуются Endurance `0.2.0` и Sky Fauna `0.1.0.alpha.4`. Для клиента также требуется Held Models `0.1.0.alpha.6`.

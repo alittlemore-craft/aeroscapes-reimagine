@@ -36,6 +36,14 @@ final class KnifeEquipmentModels {
     JsonObject display = EquipmentSculpture.transforms(id, EquipmentStyle.KNIFE, original);
     Vector3f grip = new Vector3f(8, 2.75f, 8);
     HeldItemModels.resizeHeld(display, .68f, .7f, grip);
+    for (var entry : display.entrySet()) {
+      if (!entry.getKey().startsWith("firstperson")) continue;
+      int side = entry.getKey().endsWith("lefthand") ? -1 : 1;
+      entry
+          .getValue()
+          .getAsJsonObject()
+          .add("rotation", IronHeldMesh.vector(0, -90 * side, 20 * side));
+    }
     HeldItemModels.anchorHeld(display, grip);
     // ItemInHandLayer's attachment sits two pixels below and in front of the palm.
     for (var entry : display.entrySet()) {

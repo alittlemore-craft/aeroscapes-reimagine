@@ -3,11 +3,20 @@
 // Published-artifact provenance and modifications: metadata/worldgen_adoption.json.
 package dev.aeroscapes.mixin;
 
+import dev.aeroscapes.worldgen.IslandTerrain;
+import dev.aeroscapes.worldgen.MineshaftFloor;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.Structure.GenerationContext;
+import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 import net.minecraft.world.level.levelgen.structure.structures.MineshaftPieces.MineShaftRoom;
 import net.minecraft.world.level.levelgen.structure.structures.MineshaftStructure;
@@ -22,7 +31,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(MineshaftStructure.class)
-public abstract class IslandMineshaftMixin {
+public abstract class IslandMineshaftMixin extends Structure {
   // Keep the published instance lifetime during parity cleanup; no concurrent-state redesign.
   @Unique private int surfaceHeight;
   @Shadow @Final private Type type;
@@ -73,6 +82,24 @@ public abstract class IslandMineshaftMixin {
                   Types.WORLD_SURFACE_WG,
                   context.heightAccessor(),
                   context.randomState());
+    }
+  }
+
+  protected IslandMineshaftMixin(StructureSettings settings) {
+    super(settings);
+  }
+
+  @Override
+  public void afterPlace(
+      WorldGenLevel level,
+      StructureManager structures,
+      ChunkGenerator generator,
+      RandomSource random,
+      BoundingBox bounds,
+      ChunkPos chunk,
+      PiecesContainer pieces) {
+    if (generator instanceof NoiseBasedChunkGenerator noise && IslandTerrain.supports(noise)) {
+      MineshaftFloor.finish(level, bounds, pieces, type.getPlanksState().getBlock());
     }
   }
 }

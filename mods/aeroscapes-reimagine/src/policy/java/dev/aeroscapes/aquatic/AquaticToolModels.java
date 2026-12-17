@@ -44,17 +44,22 @@ final class AquaticToolModels {
     JsonObject display =
         JsonParser.parseString(
                 """
-        {
-          "thirdperson_righthand":{"rotation":[0,90,0],"translation":[0,1.25,1.5],"scale":[0.95,0.95,0.95]},
-          "thirdperson_lefthand":{"rotation":[0,90,0],"translation":[0,1.25,1.5],"scale":[0.95,0.95,0.95]},
-          "firstperson_righthand":{"rotation":[15,90,5],"translation":[1.25,2.5,0.5],"scale":[0.6,0.6,0.6]},
-          "firstperson_lefthand":{"rotation":[15,90,5],"translation":[1.25,2.5,0.5],"scale":[0.6,0.6,0.6]}
-        }
-        """)
+                {
+                  "thirdperson_righthand":{"rotation":[0,90,0],"translation":[0,1.25,1.5],"scale":[0.95,0.95,0.95]},
+                  "thirdperson_lefthand":{"rotation":[0,90,0],"translation":[0,1.25,1.5],"scale":[0.95,0.95,0.95]},
+                  "firstperson_righthand":{"rotation":[15,90,5],"translation":[1.25,2.5,0.5],"scale":[0.6,0.6,0.6]},
+                  "firstperson_lefthand":{"rotation":[15,90,5],"translation":[1.25,2.5,0.5],"scale":[0.6,0.6,0.6]}
+                }
+                """)
             .getAsJsonObject();
     for (var entry : display.entrySet()) {
       boolean left = entry.getKey().endsWith("lefthand");
       var rotation = entry.getValue().getAsJsonObject().getAsJsonArray("rotation");
+      if (entry.getKey().startsWith("firstperson")
+          && (id.endsWith("_shovel") || id.endsWith("_spear"))) {
+        rotation.set(0, new com.google.gson.JsonPrimitive(-20));
+        rotation.set(2, new com.google.gson.JsonPrimitive(0));
+      }
       if (id.endsWith("_hoe")) rotation.set(1, new com.google.gson.JsonPrimitive(-180));
       else if (id.endsWith("_axe"))
         rotation.set(1, new com.google.gson.JsonPrimitive(left ? -90 : 90));
@@ -62,8 +67,11 @@ final class AquaticToolModels {
         rotation.set(1, new com.google.gson.JsonPrimitive(left ? 90 : -90));
       if (entry.getKey().startsWith("thirdperson")) {
         if (id.endsWith("_spear")) {
-          rotation.set(0, new com.google.gson.JsonPrimitive(-36));
+          rotation.set(0, new com.google.gson.JsonPrimitive(-50));
           rotation.set(1, new com.google.gson.JsonPrimitive(140));
+        } else if (id.endsWith("_shovel")) {
+          rotation.set(0, new com.google.gson.JsonPrimitive(-13));
+          entry.getValue().getAsJsonObject().add("scale", IronHeldMesh.vector(.92f, .92f, .92f));
         } else if (id.endsWith("_blade")) {
           rotation.set(0, new com.google.gson.JsonPrimitive(-30));
           rotation.set(1, new com.google.gson.JsonPrimitive(140));

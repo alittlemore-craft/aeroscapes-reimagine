@@ -90,14 +90,15 @@ final class MineColoniesEquipmentModels {
       float scaleFirst,
       float scaleThird) {
     JsonObject display = new JsonObject();
+    boolean hammer = id.startsWith("assistanthammer_");
     for (String perspective : List.of("firstperson", "thirdperson")) {
       boolean first = perspective.equals("firstperson");
       JsonObject poses = new JsonObject();
+      int pitch = first ? 15 : (hammer ? -22 : -14);
       for (String side : List.of("righthand", "lefthand")) {
         String context = perspective + "_" + side;
         JsonObject transform = new JsonObject();
-        transform.add(
-            "rotation", IronHeldMesh.vector(first ? 15 : -14, first ? 68 : 78, first ? 8 : 0));
+        transform.add("rotation", IronHeldMesh.vector(pitch, first ? 68 : 78, first ? 8 : 0));
         float scale = first ? scaleFirst : scaleThird;
         transform.add("scale", IronHeldMesh.vector(scale, scale, scale));
         poses.add(context, transform);
@@ -105,7 +106,7 @@ final class MineColoniesEquipmentModels {
       HeldItemModels.anchorHeld(
           poses,
           new Vector3f(8, gripY, 8),
-          first ? new Vector3f(0, .5f, -.9f) : new Vector3f(0, -1.2f, 1.3f));
+          first ? new Vector3f(0, .5f, hammer ? -2.5f : -.9f) : new Vector3f(0, -1.2f, 1.3f));
       poses.entrySet().forEach(pose -> display.add(pose.getKey(), pose.getValue()));
     }
     add(assets, output, id, icon, mesh, "minecraft:item/handheld", display);
@@ -219,19 +220,24 @@ final class MineColoniesEquipmentModels {
 
   private static EquipmentObjMesh hammer(String tier) {
     var mesh = new EquipmentObjMesh();
+    mesh.region(tier, .18, .2, .44, .8);
     mesh.group("haft_and_grip");
     mesh.box("wood", 7.1, 1, 7.1, 8.9, 15, 8.9);
     mesh.box("grip", 6.9, 2, 6.9, 9.1, 8, 9.1);
     mesh.box(tier, 6.9, .5, 6.9, 9.1, 1.6, 9.1);
     mesh.box(tier, 6.6, 12.5, 6.6, 9.4, 14.2, 9.4);
+    mesh.box("netherite", 6.4, 13.2, 6.4, 9.6, 14.1, 9.6);
     mesh.group("striking_faces");
     mesh.plate(
         tier,
         tier,
         outline(3.5, 14, 12.5, 14, 13.7, 15, 13.7, 17.5, 12.5, 18.5, 3.5, 18.5, 2.3, 17.5, 2.3, 15),
         3.4);
-    mesh.box(tier, 2.05, 14.4, 6.15, 3.2, 18.1, 9.85);
-    mesh.box(tier, 12.8, 14.4, 6.15, 13.95, 18.1, 9.85);
+    mesh.box("netherite", 2.15, 14.45, 6.1, 3.3, 18.05, 9.9);
+    mesh.box("netherite", 12.7, 14.45, 6.1, 13.85, 18.05, 9.9);
+    mesh.region(tier, .1, .1, .35, .32);
+    mesh.box(tier, 1.5, 14.25, 5.95, 2.45, 18.25, 10.05);
+    mesh.box(tier, 13.55, 14.25, 5.95, 14.5, 18.25, 10.05);
     return mesh;
   }
 

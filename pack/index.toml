@@ -105,6 +105,10 @@ file = "config/eg_particle_interactions_config.json"
 hash = "bc4a74b5b7b74cb4cb47d1c91832a5a9eeb2699c97dd154e32f9110d9beca692"
 
 [[files]]
+file = "config/endurance-common.toml"
+hash = "30cd32ba4d4e3765785af4c1a347e01ec803c1f3a16a2996bb0e0a374cf440f3"
+
+[[files]]
 file = "config/entity_model_features.json"
 hash = "67005e1a77cf4b111ebd17137bb0e3e3bc73d9ea62154be41ea542e2ee2432a8"
 
@@ -6702,7 +6706,7 @@ hash = "e9cc731a280f28a97a105299831567dc2b3b92e2ecee789857df92651025eb37"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/tags/item/unavailable_in_survival.json"
-hash = "300e42341f886990d0ba33a4b57c2e9a24bbda99b09e19bffdba3135fd50eea2"
+hash = "6d876158330d6bf873ec4da0cb1f93561ec38ba545713499e5203c35751c86e0"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/tags/worldgen/biome/frost_free.json"
@@ -6747,6 +6751,26 @@ hash = "7d91700f512bdefebfcc5ee1e88af23e2c94ab1820c1b975332e83969203db1f"
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/eclipticseasons/tags/worldgen/biome/rain/droughty.json"
 hash = "284753a1bd5c68aeb46a66bf82ea854b6bbb49229fa506d13874666a63e0c14c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/endurance/loot_table/chests/abandoned_mineshaft.json"
+hash = "1daa14831f481f62b00e79480c3790cdd8561150bdbeb53ba4b315a445bf1a34"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/endurance/loot_table/chests/bastion_other.json"
+hash = "bb12cd772917eeb1fd37eb79e91dd0aef8520273d54100cb41293c111f7a3a70"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/endurance/loot_table/chests/bastion_treasure.json"
+hash = "4a691f2eedb406e09c2bf2e8252f90eea238382151d8503d59cd70d52626761d"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/endurance/loot_table/chests/jungle_temple.json"
+hash = "cda04b649351bd9e0f4b799f805a6f5565710498004a2fca2204ff32529dfc70"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/endurance/loot_table/chests/ruined_portal.json"
+hash = "f58257d21236ec88e355f8b3c8790bf42ced898ea029839b296b39fa8d600f20"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/immersiveenchanting/enchantment_costs/aeroscapes_reimagine/cumbersome.json"
@@ -8882,11 +8906,11 @@ hash = "484621dc865563fd2028ce60d553d5c767792022fc64f8a1b65a1f1603f931df"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_worldgen/data/minecraft/tags/worldgen/world_preset/extended.json"
-hash = "685ae3018feb26d59942298741dbbb6b8f6f6b02eb9465c88b2815edd8c03bd2"
+hash = "c83331b44b70babc85d2df5ea01b274a1c7a0eb5908ae5ad8dadcacfd993df30"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_worldgen/data/minecraft/tags/worldgen/world_preset/normal.json"
-hash = "685ae3018feb26d59942298741dbbb6b8f6f6b02eb9465c88b2815edd8c03bd2"
+hash = "c83331b44b70babc85d2df5ea01b274a1c7a0eb5908ae5ad8dadcacfd993df30"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_worldgen/data/minecraft/worldgen/structure/buried_treasure.json"
@@ -9031,7 +9055,7 @@ hash = "9e057af1fa175a5977d4496ff578a2063c78fe644c982f742829383250296a50"
 
 [[files]]
 file = "licenses/aeroscapes-reimagine-source.zip"
-hash = "abcd6ea62ae419f4c125933ca1d4919068080fa4c536b9e9f9a28525740917c6"
+hash = "29555b03a4f89647e2c2db2b943c638ce6480295107d0aeb9d99a2dd753137bf"
 
 [[files]]
 file = "licenses/fluidlogistics-1.3.2-corresponding-source.zip"
@@ -9095,7 +9119,7 @@ metafile = true
 
 [[files]]
 file = "mods/aeroscapes-reimagine-0.1.0.jar"
-hash = "2251a65c44e517e2c762dbe9c23e2b8ee1ad80a5e9cb85499668a36619ab08ec"
+hash = "60c0e2d53d36f911ad172c0712cbc3c7bfe43d216903055b6b55198cd24c29f0"
 
 [[files]]
 file = "mods/aeroscapes-simulated-additions-locator-0.1.0.jar"
@@ -9728,7 +9752,7 @@ metafile = true
 
 [[files]]
 file = "mods/endurance.pw.toml"
-hash = "205105127b8bee0ba47fc4a84b98abb569bfc952b7913988557d8606774d0452"
+hash = "d5be3a3d7d2132bade59989aa2c697ce32ee77be0506584950e33bf11cf14cbb"
 metafile = true
 
 [[files]]
@@ -9753,7 +9777,7 @@ metafile = true
 
 [[files]]
 file = "mods/evasion.pw.toml"
-hash = "04d94b9d41e294cf90983d6d6dcc3e4e23f139814e53e28760b62e389656806a"
+hash = "01bc59928711249ea74d42a12a5d3b0c42464c90bcbabd30046d36536a5bb27c"
 metafile = true
 
 [[files]]
@@ -10408,7 +10432,7 @@ metafile = true
 
 [[files]]
 file = "mods/sky-fauna.pw.toml"
-hash = "1a577cb14ec5f8fa080963360c4778956f3294804fa0d924877d4c3f78dd2209"
+hash = "e1b5ce32d2153f27578bf93fb15dae80bd5b84dc5d7a3c2489703c8e7826229e"
 metafile = true
 
 [[files]]
@@ -12585,11 +12609,11 @@ hash = "29013b47272cce048a0491e6a91cbb9f52c9e4c88ddb7ad5406d6aa09698fdb6"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/assets/wover-generator/lang/en_us.json"
-hash = "af02524e0953a3425c3a7c0e368109ab1c396c482a2c86dc65e2d9f42f96f2f9"
+hash = "34642d0fe7e52a86875bd59db4ada47ae607acf5f6e08203861cdc51bb25bdc1"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/assets/wover-generator/lang/ru_ru.json"
-hash = "4dfb27b6d3f94547e1c2d74e9463ad26a7e5fdd1bc6956755af21b9a6ec017fc"
+hash = "00741f33d16032f1dc963b89f5b2b463cbbfc246edaec1745543c112f84a33b3"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/licenses/EMI-MIT.txt"
@@ -13073,15 +13097,15 @@ hash = "612cbb76ee89ca417750754df653d060c1690262dbb7ad89618eb3865e10698a"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/models/item/minecolonies_equipment/assistanthammer_diamond.obj"
-hash = "52eeaac96919edcddca75bc9f7b030a94b9c274d23eaad2b309b2215e7b21915"
+hash = "95b35c04cdbca702f625d8efed9be54316bd1dc4a65be8419aad74e5f63af842"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/models/item/minecolonies_equipment/assistanthammer_gold.obj"
-hash = "08f6f2c4e591d15a0e6d6858fe5eb048b3a25a4f75cf0cbdc88878dd36a1db9c"
+hash = "92200556a0f5a01ad7df79643a8e7a6182f6f6a5a336dd285857f625ae27d806"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/models/item/minecolonies_equipment/assistanthammer_iron.obj"
-hash = "7af206236390107c4de328a899024fd4ee197f32d5722a0f5af6c1049d670886"
+hash = "57a40a385fdfa1633b5c3d69cbcf1f11336184f320508bb76baffde76749fcf8"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/models/item/minecolonies_equipment/banner_rally_guards.obj"
@@ -16893,23 +16917,23 @@ hash = "bb3a1b6a58d3772c5210984487dcefaa69c16349962743bbff8e2bd821f2e920"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/farmersdelight/models/item/equipment/held/diamond_knife.json"
-hash = "da00e0567eb8b78a3f2213c8573cc7a9f9e5a04e7fb3d87b9ac8c118f7a6332f"
+hash = "795a034182404299b1fc81e95e65ac86d74fb3987d90d2745a283ed94875d5a0"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/farmersdelight/models/item/equipment/held/flint_knife.json"
-hash = "c48bed5035eebb05ea20a1591a7901e8d05ea8ff98f6ab353ea8a3b173eed712"
+hash = "18fab731fc51a5057768bfd95fbe9488b5360d9cb8380e5d41f07a2703a77fde"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/farmersdelight/models/item/equipment/held/golden_knife.json"
-hash = "9c0c681018e80cc99ad789699f6aeb7f555f89b0f8187d69b7a36c4efc14af84"
+hash = "92985bc2259c35b42126a225df18007f6a2be3046a6eab8ce20a6361e4964c87"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/farmersdelight/models/item/equipment/held/iron_knife.json"
-hash = "1b42b32370ff8d772304e8e3d529c006f9acfdbf23c5671eedffef81d1b46903"
+hash = "a8d337c1d52da72cafec39452a6ddb27f7af0196afa0fb76855c6d5f2be05fb3"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/farmersdelight/models/item/equipment/held/netherite_knife.json"
-hash = "bd07fccfdc3f0ca1372bbbaa7e7ff584a8f4ba515b98047e4a2c17a340c75341"
+hash = "37c2e81745cb0142feb1ef2d863451965bf30fe5751f28076ede1068a5206ab3"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/farmersdelight/models/item/flint_knife.json"
@@ -19745,7 +19769,7 @@ hash = "72df5f6e6ffea1a45af3a4113ecbdecfdbe586106d214a9ebe7e2f8cadb77496"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/hybrid_aquatic/models/item/equipment/held/coral_shovel.json"
-hash = "daa230810cc65abfda781da99524cb323736e8100f4f97d0a7995eff7b49dea1"
+hash = "65dbcd6485574dd3779970f82bd20b920d7433f38435c5cfc7b43538bccac900"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/hybrid_aquatic/models/item/equipment/held/message_in_a_bottle.json"
@@ -19773,11 +19797,11 @@ hash = "e8211946db49a786417d05d433509cd1824de99a9c1f89388215ef63157a32d0"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/hybrid_aquatic/models/item/equipment/held/seashell_shovel.json"
-hash = "6cf9ea335cf88742b88da958e39840ea5d56e277e3adbc952dfb479b2b7c7193"
+hash = "3e9a516c68d6752d3aabb665f23006c52e8c8fcf972d185ba807bba2e57193ec"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/hybrid_aquatic/models/item/equipment/held/seashell_spear.json"
-hash = "15dad655cfd29b94454e31e7f77aac1f3d6262377b4060e327aa64bf6073ba4a"
+hash = "e892ae1b6654de0d820cc61f635e75ab6667e99732defbb0abf88f6c8ab9c5ac"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/hybrid_aquatic/models/item/message_in_a_bottle.json"
@@ -22241,15 +22265,15 @@ hash = "78dcbbe49379428086a0c06939e336e513563819a66b37954cea3c9bfb31d22d"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecolonies/models/item/equipment/held/assistanthammer_diamond.json"
-hash = "48b5cc9ba95911a5d240a1f3add22186c4b8c4205600d7510a703d528d1d32be"
+hash = "a5f50ac1f79e4481d0c1e9eae3fe1cdf7b5547aefe31886e6f4389275a783d41"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecolonies/models/item/equipment/held/assistanthammer_gold.json"
-hash = "f7d9812cee68a5a8cdc20b6eaf98efef9266f36211eb836d4ce76a451d7382a6"
+hash = "8806424a019c496c4b0170356af15cb87e21fd1d6e828677e4b763368f69b505"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecolonies/models/item/equipment/held/assistanthammer_iron.json"
-hash = "b5504f62163d70aec07da42a89848f37c6bb6432748b32c3ed646ee31f19b5c5"
+hash = "fa389e0a4850e0be3c637f076dc62f98b6408279186d44b9262e4b5e76861870"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/minecolonies/models/item/equipment/held/banner_rally_guards.json"

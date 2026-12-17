@@ -1,6 +1,7 @@
 {
   "replace": true,
   "values": [
-    "wover:normal"
+    "wover:normal",
+    "wover:superflat"
   ]
 }

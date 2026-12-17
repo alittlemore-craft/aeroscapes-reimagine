@@ -13,6 +13,7 @@
     "SkillsClientAccessor",
     "SkillsScreenAccessor",
     "InventoryLayoutAccess",
+    "ProjectMmoSalvageAccess",
     "ProjectMmoTooltipMixin"
   ],
   "injectors": {

@@ -3594,24 +3594,16 @@
     {
       "slug": "endurance",
       "primary_project_id": "github:alittlemore-craft/endurance",
-      "primary_sha512": "cfcc8fcc89ee57e11ab8c0de8efb835b69d09daddb5dfd295a7dfa60a53bc80e63efcee20784100e2b07eaa7930497828c8780a55dfe8cacf8a598cd53a1cd86",
-      "status": "hosted",
-      "project_id": 1863088,
-      "file_id": 10350361,
-      "filename": "endurance-neoforge-1.21.1-0.2.0.jar",
-      "sha512": "cfcc8fcc89ee57e11ab8c0de8efb835b69d09daddb5dfd295a7dfa60a53bc80e63efcee20784100e2b07eaa7930497828c8780a55dfe8cacf8a598cd53a1cd86",
-      "sha1": "3be45c45e90dfb4844b9e9a61ff2aaffd59ae4cf",
-      "file_size": 337395,
-      "parity": "exact",
-      "review": {},
-      "verification": "The official CurseForge CDN file matches the GitHub release JAR byte for byte."
+      "primary_sha512": "60f28c04976bb01e3e30891df4ba8f2dc4d8d45a9559a2cd86319349e1dafbd6d57c35ea4feefa185a2496d5adfd3a177756b0760909e3097328d7fc31138b56",
+      "status": "blocked",
+      "reason": "The CurseForge file for Endurance 0.3.0 needs a byte-for-byte comparison with the pinned GitHub artifact."
     },
     {
       "slug": "evasion",
       "primary_project_id": "github:alittlemore-craft/evasion",
-      "primary_sha512": "1eb6728c9af67327f9ff5e39c568150bbf6cf62996802e97c2793642f953d4ed138d1f981a6437c62135d8334633ee5bb36fd390eac40bf23495ea389ae1c74e",
+      "primary_sha512": "0f3fdaa2099b5311049d835e3268b330b184f65e8013cec7277e25642e30f2cb27e7ae271db601431c94acf233be20d6f6b83189529cb35620f29290ef072afb",
       "status": "blocked",
-      "reason": "Evasion 0.1.0.alpha.4 is available only on GitHub. No CurseForge project or file ID exists."
+      "reason": "Evasion 0.1.0.alpha.5 is available only on GitHub. No CurseForge project or file ID exists."
     },
     {
       "slug": "held-models",
@@ -3623,9 +3615,9 @@
     {
       "slug": "sky-fauna",
       "primary_project_id": "github:alittlemore-craft/sky-fauna",
-      "primary_sha512": "9eb33e938cede2b89c98cfacb0e231ad7ecfab161c509927ba2774b4b35a3c2e413287722bd14c0648d56ec35bdf37731e3829c80f13577cf47e262d53bd48f0",
+      "primary_sha512": "9c4409c3bdf9f9aa478f0e646cb0d5545c1837ceba628e34d254dbf0ffed1bf59a5cd338e80dd086c2959d4ead7a95b912bdb507181ff9c1b93a6e6bd169cd22",
       "status": "blocked",
-      "reason": "A Little More: Sky Fauna 0.1.0.alpha.4 has no verified CurseForge file ID."
+      "reason": "A Little More: Sky Fauna 0.1.0.alpha.5 has no verified CurseForge file ID."
     }
   ],
   "policy_url": "https://support.curseforge.com/support/solutions/articles/9000197908",

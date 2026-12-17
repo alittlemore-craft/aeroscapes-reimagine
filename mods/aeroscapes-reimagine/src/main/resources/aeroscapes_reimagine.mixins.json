@@ -7,6 +7,8 @@
     "BeeGoalRandomMixin",
     "BclibFreshWorldMixin",
     "WoverIslandPresetTagsMixin",
+    "FlatWorldDimensionsMixin",
+    "FlatServerPresetMixin",
     "McaVillagerCureMixin",
     "McaSpawnQueueMixin",
     "TownsteadDedicatedServerMixin",
@@ -82,7 +84,7 @@
     "ParagliderItemMigrationMixin",
     "ParagliderPlayerMigrationMixin"
   ],
-  "client": ["WorldCreationIslandMixin", "GeckoLibAnimationFileMixin"],
+  "client": ["WorldCreationIslandMixin", "GeckoLibAnimationFileMixin", "PonderTagScreenMixin"],
   "injectors": {
     "defaultRequire": 1
   }

@@ -213,6 +213,8 @@ public record IslandLayout(long seed) {
       double depth,
       long key,
       LargeForm form) {
+    private static final double RIM_CAP = 0.6;
+
     public LargeIsland(
         double centerX,
         double centerZ,
@@ -275,6 +277,12 @@ public record IslandLayout(long seed) {
     }
 
     double surface(int x, int z, double cap, double peak) {
+      double top = untrimmedSurface(x, z, cap, peak);
+      if (cap >= RIM_CAP) return top;
+      return profile(x, z, cap, top).top();
+    }
+
+    private double untrimmedSurface(int x, int z, double cap, double peak) {
       double lowland = lowlandWeight(cap, peak);
       return Math.min(
           357,
@@ -292,15 +300,25 @@ public record IslandLayout(long seed) {
     VerticalShape shape(int x, int z, double peak) {
       double horizontal = radius(x, z);
       if (horizontal > 1.12) return VerticalShape.EMPTY;
+      double cap = (1 - horizontal) * 3;
+      return profile(x, z, cap, untrimmedSurface(x, z, cap, peak));
+    }
+
+    private VerticalShape profile(int x, int z, double cap, double top) {
       double bottom =
           Math.max(
               -121,
               anchor
-                  - depth * (0.45 + 0.55 * Math.sqrt(Math.max(0, 1 - horizontal)))
+                  - depth * (0.45 + 0.55 * Math.sqrt(Math.max(0, cap / 3)))
                   + 19 * noise(key, x, z, 97, 74)
                   + 8 * noise(key, x, z, 31, 75));
-      double cap = (1 - horizontal) * 3;
-      return new VerticalShape(cap, surface(x, z, cap, peak), bottom, 16);
+      // The outer fifth of each lobe bends down to meet the rising underside.
+      if (cap < RIM_CAP) {
+        double taper = Math.max(0, top - bottom) * smoothstep(1 - cap / RIM_CAP);
+        top -= taper * 0.75;
+        bottom += taper * 0.25;
+      }
+      return new VerticalShape(cap, top, bottom, 16);
     }
 
     public double density(int x, int y, int z) {

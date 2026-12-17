@@ -6,6 +6,17 @@ status: available
 
 ## 1.5.0
 
+### 1.4.8
+
+- In Sky Fauna `0.1.0.alpha.5`, whales can swim out of tight spaces where they used to get stuck moving from side to side.
+- Endurance `0.3.0` gives each glider a distinct shape in the inventory, in hand and in flight. The hand gripping a folded glider is now visible in first person. Crafting a glider with a banner consumes the banner and copies its background and pattern to both wings. Dyeing and upgrading preserve the pattern. One level of cauldron water removes both dye and pattern.
+- Evasion `0.1.0.alpha.5` adds dye mixing for handheld smoke. Washing one item uses one cauldron water level. Create Big Cannons gains a smoke autocannon round that leaves a harmless cloud with a radius of 2.5 blocks for four seconds. Repeat contact refreshes the cloud without increasing its density.
+- Creative mode and EMI show both Vitality Elixirs and their ingredients. Each elixir permanently adds 250 stamina when taken in order. All four items are marked as unavailable in Survival. Brewing and ingredient drops remain disabled. The client and server require the same Endurance update.
+- Vanilla Superflat is available when creating a world. Islands remain the default. Newly generated large land islands have rounded edges, including those near a larger neighbor. Exposed mineshafts retain their walkways without stray floating floorboards.
+- The smithing table salvage hint appears only in Jade’s expanded tooltip for items with salvage results.
+- Tooltips in Ponder categories appear above item icons.
+- End Forge tooling shows its central slot in hand. Farmer's Delight knives and three Hybrid Aquatic tools fit in the first-person view with and without Punchy. MineColonies assistant hammers have more distinct heads and collars.
+
 ### 1.4.7
 
 - Endurance `0.2.0` adds interchangeable hook handles, a low stamina warning and rapid glider descent while the chain payout key is held (Left Ctrl by default). The client and server require the same update.

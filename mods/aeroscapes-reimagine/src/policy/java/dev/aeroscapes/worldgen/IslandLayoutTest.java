@@ -10,6 +10,7 @@ public final class IslandLayoutTest {
     verifyLavaIslands();
     verifyLowlandSlopes();
     verifySuperlargeIslands();
+    verifyLargeRims();
     for (double cap : new double[] {-1, -0.5, -0.36, -0.01, 0}) {
       var edge = new IslandLayout.VerticalShape(cap, 80, 0, 12);
       require(edge.terrainDensity(40, 10) <= 0, "Detail crosses the bounded island outline");
@@ -139,6 +140,38 @@ public final class IslandLayoutTest {
     require(forms.size() == IslandLayout.LargeForm.values().length, "Missing a superlarge form");
   }
 
+  private static void verifyLargeRims() {
+    // Include natural shelves reduced by a neighboring giant as well as ordinary cells.
+    var layout = new IslandLayout(-4623312323765416572L);
+    var neighbor = layout.largeIsland(-576, -969);
+    require(neighbor != null && !superlarge(neighbor), "Missing reduced mountain shelf");
+    verifyRim(neighbor);
+    var shelf = new IslandLayout(4598375575951912299L).largeIsland(6932, 6929);
+    require(shelf != null && !superlarge(shelf), "Missing ordinary shelf");
+    verifyRim(shelf);
+    for (var form : IslandLayout.LargeForm.values()) {
+      for (long seed : new long[] {73, 28761, -17}) {
+        verifyRim(new IslandLayout.LargeIsland(0, 0, 440, 440, 112, 160, 80, seed, form));
+      }
+    }
+  }
+
+  private static void verifyRim(IslandLayout.LargeIsland island) {
+    int rim = 0;
+    int centerX = (int) island.centerX();
+    int centerZ = (int) island.centerZ();
+    for (int x = centerX - 512; x <= centerX + 512; x += 4) {
+      for (int z = centerZ - 512; z <= centerZ + 512; z += 4) {
+        var shape = island.shape(x, z);
+        if (shape.cap() <= 0 || shape.cap() > 0.03) continue;
+        require(shape.top() - shape.bottom() < 6, "Sheer outer wall on " + island.form());
+        require(shape.top() == island.surface(x, z), "Biome and terrain heights diverged");
+        rim++;
+      }
+    }
+    require(rim > 50, "Missing outer rim on " + island.form());
+  }
+
   private static boolean superlarge(IslandLayout.LargeIsland island) {
     return island != null && Math.max(island.radiusX(), island.radiusZ()) >= 400;
   }
@@ -164,7 +197,15 @@ public final class IslandLayoutTest {
       require(tested > 1000 && steep * 6 < tested, "Lowland shelf grades became steep");
       require(highest - lowest > 15, "Lowlands lost their broad hills");
       var mountain = new IslandLayout.LargeIsland(0, 0, 440, 440, 112, 185, 80, seed);
-      require(mountain.surface(66, -44) > highest + 40, "Mountain relief collapsed into the shelf");
+      // The nominal peak can fall on a tapered rim between lobes. Compare interior relief.
+      double summit = Double.NEGATIVE_INFINITY;
+      for (int x = -112; x <= 112; x += 4) {
+        for (int z = -44; z <= 64; z += 4) {
+          var shape = mountain.shape(x, z);
+          if (shape.cap() >= 0.6) summit = Math.max(summit, shape.top());
+        }
+      }
+      require(summit > highest + 40, "Mountain relief collapsed into the shelf");
     }
   }
 

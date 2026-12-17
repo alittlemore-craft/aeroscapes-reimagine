@@ -3,9 +3,9 @@ package dev.aeroscapes.regression;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import dev.aeroscapes.movement.SharedStamina;
-import dev.aeroscapes.movement.StaminaReserve;
-import dev.aeroscapes.movement.glider.GliderFlight;
+import io.github.alittlemorecraft.endurance.movement.SharedStamina;
+import io.github.alittlemorecraft.endurance.movement.StaminaReserve;
+import io.github.alittlemorecraft.endurance.movement.glider.GliderFlight;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -45,6 +45,7 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /** Loaded workbench, archeology-table, reward and movement integration contracts. */
 public final class GroupThreeArcheologyRegression {
@@ -343,21 +344,22 @@ public final class GroupThreeArcheologyRegression {
                     ResourceLocation.parse("betterarcheology:soaring_winds")));
     ItemStack glider =
         new ItemStack(
-            BuiltInRegistries.ITEM.get(
-                ResourceLocation.parse("aeroscapes_reimagine:woven_glider")));
+            BuiltInRegistries.ITEM
+                .getOptional(ResourceLocation.parse("endurance:woven_glider"))
+                .orElseThrow());
     require(
         !glider.supportsEnchantment(enchantment),
         "Handheld paraglider unexpectedly accepts Soaring Winds");
     player.setItemInHand(InteractionHand.MAIN_HAND, glider);
     var stamina = StaminaReserve.get(player);
     player.setOnGround(true);
-    SharedStamina.tick(player);
+    SharedStamina.playerTick(new PlayerTickEvent.Post(player));
     player.setOnGround(false);
     player.setPos(player.getX(), player.getY() - 2.0, player.getZ());
     stamina.setStamina(500.0);
     player.fallDistance = 2;
     player.setDeltaMovement(0, -0.5, 0);
-    SharedStamina.tick(player);
+    SharedStamina.playerTick(new PlayerTickEvent.Post(player));
     require(GliderFlight.isOpen(player), "Owned handheld gliding did not start");
     player.setDeltaMovement(Vec3.ZERO);
     player.setXRot(-90);
@@ -374,7 +376,7 @@ public final class GroupThreeArcheologyRegression {
             && player.getDeltaMovement().lengthSqr() == 0,
         "Owned gliding no longer blocks offhand item use without spending the totem");
     player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-    SharedStamina.tick(player);
+    SharedStamina.playerTick(new PlayerTickEvent.Post(player));
     require(!GliderFlight.isOpen(player), "Stowing the handheld glider did not close it");
     require(
         player.gameMode.useItem(player, level, totem, InteractionHand.OFF_HAND).consumesAction(),
@@ -393,13 +395,13 @@ public final class GroupThreeArcheologyRegression {
     player.setItemInHand(InteractionHand.MAIN_HAND, glider);
     // Controlled controller inputs establish redeployment, not a measured flight trajectory.
     player.setPos(player.getX(), player.getY() + 2.0, player.getZ());
-    SharedStamina.tick(player);
+    SharedStamina.playerTick(new PlayerTickEvent.Post(player));
     require(!GliderFlight.isOpen(player), "Glider opened before the upward sample ended");
     player.setPos(player.getX(), player.getY() - 2.0, player.getZ());
     player.fallDistance = 2;
     player.setDeltaMovement(0, -0.5, 0);
     double beforeGlide = stamina.stamina();
-    SharedStamina.tick(player);
+    SharedStamina.playerTick(new PlayerTickEvent.Post(player));
     require(
         GliderFlight.isOpen(player) && stamina.stamina() < beforeGlide,
         "Owned gliding did not resume on descent after the torrent dash");

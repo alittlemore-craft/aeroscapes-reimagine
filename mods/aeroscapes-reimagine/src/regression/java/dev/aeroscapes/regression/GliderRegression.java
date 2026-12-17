@@ -4,9 +4,9 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import com.herobrot.tieredneo.api.ModifierUtils;
 import com.herobrot.tieredneo.api.TieredNeoAPI;
-import dev.aeroscapes.movement.SharedStamina;
-import dev.aeroscapes.movement.StaminaReserve;
-import dev.aeroscapes.movement.glider.GliderFlight;
+import io.github.alittlemorecraft.endurance.movement.SharedStamina;
+import io.github.alittlemorecraft.endurance.movement.StaminaReserve;
+import io.github.alittlemorecraft.endurance.movement.glider.GliderFlight;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -16,12 +16,14 @@ import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.DyedItemColor;
@@ -30,10 +32,13 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SmithingRecipeInput;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.entity.BannerPatternLayers;
+import net.minecraft.world.level.block.entity.BannerPatterns;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import xox.labvorty.weaversparadise.data.recipes.ClothcraftingRecipeInput;
 import xox.labvorty.weaversparadise.init.WeaversParadiseRecipes;
 
@@ -73,12 +78,12 @@ final class GliderRegression {
     for (int tier = 0; tier < tiers.size(); tier++) {
       player.setItemInHand(InteractionHand.MAIN_HAND, tiers.get(tier).copy());
       player.setOnGround(true);
-      SharedStamina.tick(player);
+      SharedStamina.playerTick(new PlayerTickEvent.Post(player));
       stamina.setDepleted(false);
       stamina.setStamina(500);
       falling(player);
       player.connection.aboveGroundTickCount = 27;
-      SharedStamina.tick(player);
+      SharedStamina.playerTick(new PlayerTickEvent.Post(player));
       require(GliderFlight.isOpen(player), "Tier did not open while in the main hand");
       require(player.connection.aboveGroundTickCount == 0, "Open flight did not reset floating");
       verifySteering(player, expectedSteering[tier]);
@@ -96,7 +101,7 @@ final class GliderRegression {
       require(!GliderFlight.isOpen(player), "Manual folding leaves a glider open");
       falling(player);
       player.connection.aboveGroundTickCount = 27;
-      SharedStamina.tick(player);
+      SharedStamina.playerTick(new PlayerTickEvent.Post(player));
       require(!GliderFlight.isOpen(player), "Automatically reopened during a manual fold");
       require(
           player.connection.aboveGroundTickCount == 27,
@@ -112,18 +117,18 @@ final class GliderRegression {
           firePos, Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, true), 2);
       player.setItemInHand(InteractionHand.MAIN_HAND, basic.copy());
       player.setOnGround(true);
-      SharedStamina.tick(player);
+      SharedStamina.playerTick(new PlayerTickEvent.Post(player));
       falling(player);
-      SharedStamina.tick(player);
+      SharedStamina.playerTick(new PlayerTickEvent.Post(player));
       require(player.getDeltaMovement().y < 0, "The basic tier gained height in an updraft");
       player.setItemInHand(InteractionHand.MAIN_HAND, tiers.get(1).copy());
       falling(player);
-      SharedStamina.tick(player);
+      SharedStamina.playerTick(new PlayerTickEvent.Post(player));
       require(player.getDeltaMovement().y > 0, "The woven tier did not gain height in an updraft");
       level.setBlock(
           firePos, Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, false), 2);
       falling(player);
-      SharedStamina.tick(player);
+      SharedStamina.playerTick(new PlayerTickEvent.Post(player));
       require(player.getDeltaMovement().y < 0, "An extinguished campfire generated lift");
     } finally {
       level.setBlock(firePos, original, 2);
@@ -131,17 +136,17 @@ final class GliderRegression {
 
     verifyGeyser(level, player, firePos, tiers);
     player.setOnGround(true);
-    SharedStamina.tick(player);
+    SharedStamina.playerTick(new PlayerTickEvent.Post(player));
     player.setItemInHand(InteractionHand.MAIN_HAND, basic.copy());
     stamina.setStamina(0);
     stamina.setDepleted(true);
     for (int tick = 0; tick < 24; tick++) {
       falling(player);
-      SharedStamina.tick(player);
+      SharedStamina.playerTick(new PlayerTickEvent.Post(player));
       require(!GliderFlight.isOpen(player), "Exhausted glider opened early");
     }
     falling(player);
-    SharedStamina.tick(player);
+    SharedStamina.playerTick(new PlayerTickEvent.Post(player));
     require(GliderFlight.isOpen(player), "First emergency opening missing");
     require(
         !player.causeFallDamage(10, 1, player.damageSources().fall()),
@@ -155,7 +160,7 @@ final class GliderRegression {
     player.setPos(spawn);
     player.setDeltaMovement(Vec3.ZERO);
     player.setOnGround(true);
-    SharedStamina.tick(player);
+    SharedStamina.playerTick(new PlayerTickEvent.Post(player));
     stamina.setDepleted(false);
     stamina.setStamina(stamina.maxStamina());
 
@@ -203,9 +208,9 @@ final class GliderRegression {
 
       player.setItemInHand(InteractionHand.MAIN_HAND, tiers.get(0).copy());
       player.setOnGround(true);
-      SharedStamina.tick(player);
+      SharedStamina.playerTick(new PlayerTickEvent.Post(player));
       falling(player);
-      SharedStamina.tick(player);
+      SharedStamina.playerTick(new PlayerTickEvent.Post(player));
       require(GliderFlight.isOpen(player), "Basic glider failed to open in the geyser column");
       require(player.getDeltaMovement().y < 0, "Basic glider gained height from a geyser");
       tickGeyser(level, position);
@@ -213,14 +218,14 @@ final class GliderRegression {
 
       player.setItemInHand(InteractionHand.MAIN_HAND, tiers.get(1).copy());
       falling(player);
-      SharedStamina.tick(player);
+      SharedStamina.playerTick(new PlayerTickEvent.Post(player));
       require(player.getDeltaMovement().y > 0, "Woven glider missed the active geyser's lift");
       tickGeyser(level, position);
       require(!player.hasEffect(MobEffects.LEVITATION), "Native geyser lift stacked with gliding");
 
       level.setBlock(position, geyser.defaultBlockState().setValue(active, false), 2);
       falling(player);
-      SharedStamina.tick(player);
+      SharedStamina.playerTick(new PlayerTickEvent.Post(player));
       require(player.getDeltaMovement().y < 0, "An inactive geyser generated lift");
       level.setBlock(position, geyser.defaultBlockState().setValue(active, true), 2);
 
@@ -243,13 +248,13 @@ final class GliderRegression {
       player.removeEffect(MobEffects.LEVITATION);
       player.setPos(position.getX() + 0.5, position.getY() + 8.5, position.getZ() + 0.5);
       falling(player);
-      SharedStamina.tick(player);
+      SharedStamina.playerTick(new PlayerTickEvent.Post(player));
       require(player.getDeltaMovement().y < 0, "Geyser lift reached above its column");
 
       level.setBlock(
           position, Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, true), 2);
       falling(player);
-      SharedStamina.tick(player);
+      SharedStamina.playerTick(new PlayerTickEvent.Post(player));
       require(player.getDeltaMovement().y > 0, "Campfire lift did not extend above the geyser");
     } finally {
       player.removeEffect(MobEffects.LEVITATION);
@@ -284,7 +289,7 @@ final class GliderRegression {
                 new ItemStack(Items.STICK),
                 ItemStack.EMPTY,
                 new ItemStack(Items.STICK)));
-    require(basic.is(item("aeroscapes_reimagine:basic_glider").getItem()), "Basic craft differs");
+    require(basic.is(item("endurance:basic_glider").getItem()), "Basic craft differs");
     var name = Component.literal("Flight fixture");
     basic.set(DataComponents.CUSTOM_NAME, name);
     var dye = new DyedItemColor(0x3399CC, true);
@@ -294,6 +299,19 @@ final class GliderRegression {
     require(quality != null, "Glider reforge is missing");
     ModifierUtils.applyTierToStack(basic, qualityId, quality);
 
+    var banner = new ItemStack(Items.BLUE_BANNER);
+    var layers =
+        new BannerPatternLayers.Builder()
+            .add(
+                level
+                    .registryAccess()
+                    .lookupOrThrow(Registries.BANNER_PATTERN)
+                    .getOrThrow(BannerPatterns.SQUARE_TOP_LEFT),
+                DyeColor.WHITE)
+            .build();
+    banner.set(DataComponents.BANNER_PATTERNS, layers);
+    basic = craft(level, 2, 1, List.of(basic, banner));
+    dye = new DyedItemColor(DyeColor.BLUE.getTextureDiffuseColor() & 0xFFFFFF, true);
     var wovenCanopy =
         sew(level, List.of(item("weaversparadise:wool_cloth"), new ItemStack(Items.STRING)));
     var woven = upgrade(level, basic, wovenCanopy, new ItemStack(Items.STICK), "woven_glider");
@@ -315,8 +333,9 @@ final class GliderRegression {
       require(
           name.equals(stack.get(DataComponents.CUSTOM_NAME))
               && dye.equals(stack.get(DataComponents.DYED_COLOR))
+              && layers.equals(stack.get(DataComponents.BANNER_PATTERNS))
               && qualityId.equals(TieredNeoAPI.getTierId(stack)),
-          "Glider upgrade lost name, dye, or reforge");
+          "Glider upgrade lost name, dye, banner, or reforge");
     }
     for (var stack : List.of(basic, woven, reinforced)) {
       stack.remove(TieredNeoAPI.tierComponentType());
@@ -343,7 +362,7 @@ final class GliderRegression {
     var recipe =
         level.getRecipeManager().getRecipeFor(RecipeType.SMITHING, input, level).orElseThrow();
     var result = recipe.value().assemble(input, level.registryAccess());
-    require(result.is(item("aeroscapes_reimagine:" + tier).getItem()), "Wrong upgrade output");
+    require(result.is(item("endurance:" + tier).getItem()), "Wrong upgrade output");
     return result;
   }
 

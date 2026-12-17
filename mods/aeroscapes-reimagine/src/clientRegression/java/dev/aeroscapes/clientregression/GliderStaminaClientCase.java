@@ -1,7 +1,7 @@
 package dev.aeroscapes.clientregression;
 
-import dev.aeroscapes.movement.StaminaReserve;
-import dev.aeroscapes.movement.glider.GliderFlight;
+import io.github.alittlemorecraft.endurance.movement.StaminaReserve;
+import io.github.alittlemorecraft.endurance.movement.glider.GliderFlight;
 import java.nio.file.Files;
 import java.util.Set;
 import java.util.TreeSet;
@@ -96,7 +96,7 @@ final class GliderStaminaClientCase {
     var found =
         BuiltInRegistries.CREATIVE_MODE_TAB.get(tab).getDisplayItems().stream()
             .map(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem()))
-            .filter(id -> id.getNamespace().equals("aeroscapes_reimagine"))
+            .filter(id -> id.getNamespace().equals("endurance"))
             .map(ResourceLocation::getPath)
             .collect(Collectors.toSet());
     return found.containsAll(expected);
@@ -114,19 +114,16 @@ final class GliderStaminaClientCase {
           test.game.gui.getChat().clearMessages(false);
           test.command("setblock 2 305 2 minecraft:spruce_planks");
           test.command("tp @s 2.5 306 2.5 18 0");
-          test.command("item replace entity @s hotbar.0 with aeroscapes_reimagine:basic_glider");
-          test.command("item replace entity @s hotbar.1 with aeroscapes_reimagine:woven_glider");
-          test.command(
-              "item replace entity @s hotbar.2 with aeroscapes_reimagine:reinforced_glider");
+          test.command("item replace entity @s hotbar.0 with endurance:basic_glider");
+          test.command("item replace entity @s hotbar.1 with endurance:woven_glider");
+          test.command("item replace entity @s hotbar.2 with endurance:reinforced_glider");
           test.command("item replace entity @s weapon.offhand with minecraft:shield");
           int slot = 0;
           for (var id : new TreeSet<>(CANOPIES)) {
-            test.command(
-                "item replace entity @s inventory." + slot++ + " with aeroscapes_reimagine:" + id);
+            test.command("item replace entity @s inventory." + slot++ + " with endurance:" + id);
           }
           for (var id : new TreeSet<>(DRINKS)) {
-            test.command(
-                "item replace entity @s inventory." + slot++ + " with aeroscapes_reimagine:" + id);
+            test.command("item replace entity @s inventory." + slot++ + " with endurance:" + id);
           }
         });
     test.await(
@@ -317,7 +314,7 @@ final class GliderStaminaClientCase {
   }
 
   private static boolean heldAt(ClientTest test, int slot, String name) {
-    return ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", name + "_glider")
+    return ResourceLocation.fromNamespaceAndPath("endurance", name + "_glider")
         .equals(
             BuiltInRegistries.ITEM.getKey(test.game.player.getInventory().getItem(slot).getItem()));
   }
@@ -329,7 +326,7 @@ final class GliderStaminaClientCase {
 
   private static void verifyTemporaryReserveAcrossDimensions(ClientTest test) {
     var beforeTravel = new AtomicReference<LocalPlayer>();
-    var elixir = ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", "enduring_elixir_1");
+    var elixir = ResourceLocation.fromNamespaceAndPath("endurance", "enduring_elixir_1");
     test.step(
         "Equip an enduring elixir in the first hotbar slot",
         () -> {

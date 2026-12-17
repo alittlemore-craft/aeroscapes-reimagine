@@ -2,6 +2,10 @@
 
 [Русский](CHANGELOG.ru.md)
 
+## Pack 1.4.8
+
+- The client and server require Endurance `0.3.0` and Sky Fauna `0.1.0.alpha.5`.
+
 ## Pack 1.4.7
 
 - The client and server now require Endurance `0.2.0` and Sky Fauna `0.1.0.alpha.4`. The client also requires Held Models `0.1.0.alpha.6`.

@@ -15,6 +15,9 @@ abstract class WoverIslandPresetTagsMixin {
   @Unique
   private static final ResourceLocation AEROSCAPES_ISLAND = ResourceLocation.parse("wover:normal");
 
+  @Unique
+  private static final ResourceLocation AEROSCAPES_FLAT = ResourceLocation.parse("wover:superflat");
+
   @ModifyArg(
       method =
           "bootstrapWorldPresetTags(Lorg/betterx/wover/tag/api/event/context/TagBootstrapContext;)V",
@@ -25,9 +28,12 @@ abstract class WoverIslandPresetTagsMixin {
                   "Lorg/betterx/wover/tag/api/event/context/TagBootstrapContext;add(Lnet/minecraft/tags/TagKey;[Lnet/minecraft/resources/ResourceKey;)V"),
       index = 1)
   @SuppressWarnings("PMD.UnusedPrivateMethod")
-  private static ResourceKey<?>[] aeroscapes$onlyExposeIsland(ResourceKey<?>[] presets) {
+  private static ResourceKey<?>[] aeroscapes$supportedPresets(ResourceKey<?>[] presets) {
     return Arrays.stream(presets)
-        .filter(preset -> preset.location().equals(AEROSCAPES_ISLAND))
+        .filter(
+            preset ->
+                preset.location().equals(AEROSCAPES_ISLAND)
+                    || preset.location().equals(AEROSCAPES_FLAT))
         .toArray(ResourceKey<?>[]::new);
   }
 }

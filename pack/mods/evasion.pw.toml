@@ -1,12 +1,12 @@
 name = "A Little More: Evasion"
-filename = "evasion-neoforge-1.21.1-0.1.0.alpha.5.jar"
+filename = "evasion-neoforge-1.21.1-0.1.0.alpha.6.jar"
 side = "both"
 
 [download]
-url = "https://github.com/alittlemore-craft/evasion/releases/download/v0.1.0.alpha.5/evasion-neoforge-1.21.1-0.1.0.alpha.5.jar"
+url = "https://github.com/alittlemore-craft/evasion/releases/download/v0.1.0.alpha.6/evasion-neoforge-1.21.1-0.1.0.alpha.6.jar"
 hash-format = "sha512"
-hash = "0f3fdaa2099b5311049d835e3268b330b184f65e8013cec7277e25642e30f2cb27e7ae271db601431c94acf233be20d6f6b83189529cb35620f29290ef072afb"
+hash = "55313282dddb3fd47a36624b8c311e664817c497f5dbec1cfa9901291f5d35f5202c3bb5cc7cc23d7ecdc9af6e2ccf030b47b8441c14feeca0727b5a0269d1c9"
 
 [source.github]
 repository = "alittlemore-craft/evasion"
-tag = "v0.1.0.alpha.5"
+tag = "v0.1.0.alpha.6"

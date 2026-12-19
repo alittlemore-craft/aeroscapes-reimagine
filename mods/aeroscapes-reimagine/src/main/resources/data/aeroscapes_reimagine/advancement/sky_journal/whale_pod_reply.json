@@ -1,0 +1,26 @@
+{
+  "parent": "aeroscapes_reimagine:sky_journal/sky_whale",
+  "display": {
+    "icon": {
+      "id": "minecraft:echo_shard"
+    },
+    "title": {
+      "translate": "advancements.aeroscapes_reimagine.sky_journal.whale_pod_reply.title"
+    },
+    "description": {
+      "translate": "advancements.aeroscapes_reimagine.sky_journal.whale_pod_reply.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "whale": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 20
+  }
+}

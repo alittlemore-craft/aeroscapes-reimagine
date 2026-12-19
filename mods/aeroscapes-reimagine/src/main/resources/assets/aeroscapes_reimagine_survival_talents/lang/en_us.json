@@ -44,5 +44,11 @@
   "puffish_skills.aeroscapes_reimagine.survival.knockback_1.title": "Grounded I",
   "puffish_skills.aeroscapes_reimagine.survival.knockback_1.description": "Gain 8% knockback resistance. Stacks with race and armor.",
   "puffish_skills.aeroscapes_reimagine.survival.knockback_2.title": "Grounded II",
-  "puffish_skills.aeroscapes_reimagine.survival.knockback_2.description": "Gain 8% knockback resistance. Stacks with race and armor."
+  "puffish_skills.aeroscapes_reimagine.survival.knockback_2.description": "Gain 8% knockback resistance. Stacks with race and armor.",
+  "puffish_skills.aeroscapes_reimagine.survival.firm_grip.title": "Firm Grip",
+  "puffish_skills.aeroscapes_reimagine.survival.firm_grip.description": "Uses 10% less stamina while hanging from a grappling hook, including with a soft handle.",
+  "puffish_skills.aeroscapes_reimagine.survival.light_step.title": "Light Step",
+  "puffish_skills.aeroscapes_reimagine.survival.light_step.description": "Uses 10% less stamina for sprinting, ground jumps and swimming.",
+  "puffish_skills.aeroscapes_reimagine.survival.climber.title": "Climber",
+  "puffish_skills.aeroscapes_reimagine.survival.climber.description": "Uses 10% less stamina on ledges and ladders, when vaulting and when helping another player climb."
 }

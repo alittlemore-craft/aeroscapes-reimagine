@@ -4,7 +4,11 @@
   "package": "dev.aeroscapes.mixin.sky",
   "plugin": "dev.aeroscapes.atmosphere.AtmosphereMixinPlugin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["WhaleLifecycleMixin", "ExposureWhaleFrameMigrationMixin"],
+  "mixins": [
+    "WhaleLifecycleMixin",
+    "WhaleJournalMixin",
+    "ExposureWhaleFrameMigrationMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

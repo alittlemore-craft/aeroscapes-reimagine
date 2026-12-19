@@ -8,6 +8,7 @@ import dev.ryanhcode.sable.mixinhelpers.camera.new_camera_types.SableCameraTypes
 import dev.simulated_team.simulated.SimulatedClient;
 import dev.simulated_team.simulated.util.hold_interaction.HoldInteractionManager;
 import io.github.alittlemorecraft.endurance.hook.HookClient;
+import io.github.alittlemorecraft.endurance.ledge.Ledges;
 import net.minecraft.Util;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -156,6 +157,7 @@ public final class SpellMouseControls {
           && player.isAlive()
           && !player.isSpectator()
           && !player.isPassenger()
+          && !Ledges.hanging(player)
           && (!player.isUsingItem() || worksWhileUsing(player, ability))
           && !toolOwnsInput(game, player);
     }

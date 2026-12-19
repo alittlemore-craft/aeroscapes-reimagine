@@ -11,6 +11,8 @@ import java.util.UUID;
 import java.util.function.Consumer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
@@ -43,14 +45,16 @@ final class WhalePodCallsRegression {
           };
       NeoForge.EVENT_BUS.addListener(PlayLevelSoundEvent.AtPosition.class, capture);
       try {
+        WhalePhotographyRegression.reply(session.player, leader, nearer, false);
         verifyMusic(level, leader, session.player, played);
         played.clear();
-        verifySequence(level, leader, nearer, farther, played);
+        verifySequence(level, leader, nearer, farther, session.player, played);
         leader.playAmbientSound();
         played.clear();
         tickAt(level, leader, level.getGameTime() + 200);
         require(played.isEmpty(), "Another call during the cooldown started a second exchange");
-        setTime(level, originalTime + 2000);
+        verifyHorn(level, leader, nearer, session.player, played);
+        setTime(level, level.getGameTime() + 2000);
         leader.playAmbientSound();
         played.clear();
         require(
@@ -66,6 +70,38 @@ final class WhalePodCallsRegression {
       setTime(level, originalTime);
       for (var whale : List.of(leader, nearer, farther, unrelated)) whale.discard();
     }
+  }
+
+  private static void verifyHorn(
+      ServerLevel level,
+      SkyWhale leader,
+      SkyWhale respondent,
+      ServerPlayer player,
+      List<PlayLevelSoundEvent.AtPosition> played) {
+    var previous = player.position();
+    var hand = InteractionHand.MAIN_HAND;
+    var previousStack = player.getItemInHand(hand);
+    try {
+      player.setPos(respondent.position().add(0, -8, 5));
+      var horn = Items.GOAT_HORN.getDefaultInstance();
+      player.setItemInHand(hand, horn);
+      long replyAt = level.getGameTime() + horn.getUseDuration(player) + 10;
+      Items.GOAT_HORN.use(level, player, hand);
+      require(player.getUseItem().is(Items.GOAT_HORN), "The listener did not play the horn");
+      setTime(level, replyAt - 10);
+      player.stopUsingItem();
+      tickAt(level, respondent, replyAt);
+      require(
+          played.size() == 1
+              && from(played.getFirst(), respondent)
+              && respondent.songProgress(.5F) > 0,
+          "The previous pod respondent did not answer the horn");
+    } finally {
+      if (player.isUsingItem()) player.stopUsingItem();
+      player.setItemInHand(hand, previousStack);
+      player.setPos(previous);
+    }
+    WhalePhotographyRegression.reply(player, leader, respondent, false);
   }
 
   private static void verifyMusic(
@@ -84,6 +120,7 @@ final class WhalePodCallsRegression {
       }
       tickAt(level, leader, start + 35);
       require(played.size() == 1 && from(played.getFirst(), leader), "Missing musical answer");
+      WhalePhotographyRegression.reply(player, leader, leader, false);
       tickAt(level, leader, start + 135);
       tickAt(level, leader, start + 235);
       require(played.size() == 1, "A musical answer started a pod exchange");
@@ -97,18 +134,30 @@ final class WhalePodCallsRegression {
       SkyWhale leader,
       SkyWhale nearer,
       SkyWhale farther,
+      ServerPlayer player,
       List<PlayLevelSoundEvent.AtPosition> played) {
     long time = level.getGameTime();
     leader.playAmbientSound();
     require(played.size() == 1 && from(played.getFirst(), leader), "Missing native leader call");
     tickAt(level, leader, time + 99);
     require(played.size() == 1, "A companion answered too early");
+    WhalePhotographyRegression.reply(player, leader, nearer, false);
     tickAt(level, leader, time + 100);
     require(played.size() == 2 && from(played.getLast(), nearer), "Missing first pod reply");
+    nearer.setInvisible(true);
+    WhalePhotographyRegression.reply(player, leader, nearer, false);
+    nearer.setInvisible(false);
+    leader.addTag(SkyWhale.PREVIEW_TAG);
+    WhalePhotographyRegression.reply(player, leader, nearer, false);
+    leader.removeTag(SkyWhale.PREVIEW_TAG);
+    WhalePhotographyRegression.reply(player, leader, nearer, true);
     tickAt(level, leader, time + 200);
     require(played.size() == 3 && from(played.getLast(), farther), "Missing second pod reply");
+    WhalePhotographyRegression.reply(player, leader, farther, true);
     tickAt(level, leader, time + 300);
     require(played.size() == 3, "An unrelated whale joined the exchange");
+    setTime(level, time + 330);
+    WhalePhotographyRegression.reply(player, leader, farther, false);
   }
 
   private static boolean from(PlayLevelSoundEvent.AtPosition event, SkyWhale whale) {

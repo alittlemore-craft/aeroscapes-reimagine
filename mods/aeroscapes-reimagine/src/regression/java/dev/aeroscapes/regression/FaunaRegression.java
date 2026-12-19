@@ -36,6 +36,7 @@ final class FaunaRegression {
   private final ServerLevel level;
   private final boolean reload;
   private int ticks;
+  private WhaleFlightArea escortArea;
   private ServerSubLevel ship;
   private Vec3 firstPose;
   private SkyRay ray;
@@ -54,12 +55,16 @@ final class FaunaRegression {
       throw new IllegalArgumentException("Unknown sky fauna phase " + phase);
     }
     var test = new FaunaRegression(level, phase.equals("reload"));
-    if (!test.reload) FaunaEncounterRegression.warm(level, OBSERVER);
+    if (!test.reload) {
+      FaunaEncounterRegression.warm(level, OBSERVER);
+      test.escortArea = WhaleFlightArea.escort(level);
+    }
     NeoForge.EVENT_BUS.addListener(test::tick);
   }
 
   private void tick(ServerTickEvent.Post event) {
     if (!reload && ticks == 24 && !FaunaEncounterRegression.ready(level, OBSERVER)) return;
+    if (!reload && ticks == 24 && !escortArea.ready()) return;
     ticks++;
     if (ticks == 25) {
       require(
@@ -89,8 +94,12 @@ final class FaunaRegression {
     }
     if (reload) return;
     if (ticks == 37) {
-      checkCabin();
-      WhaleEscortRegression.verify(level, ship);
+      try {
+        checkCabin();
+        WhaleEscortRegression.verify(level, ship);
+      } finally {
+        escortArea.close();
+      }
       SubLevelContainer.getContainer(level).removeSubLevel(ship, SubLevelRemovalReason.REMOVED);
       observeRay();
       prepareCrossing();

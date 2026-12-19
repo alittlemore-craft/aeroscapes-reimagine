@@ -8,6 +8,7 @@ import io.github.alittlemorecraft.sky_fauna.SkyWhale;
 import io.github.alittlemorecraft.sky_fauna.WhaleVariant;
 import io.github.alittlemorecraft.sky_fauna.Whales;
 import java.util.Arrays;
+import java.util.List;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
@@ -50,7 +51,8 @@ public final class WhalePreviewCommands {
                                 .suggests(
                                     (context, builder) ->
                                         SharedSuggestionProvider.suggest(
-                                            Arrays.stream(WhaleVariant.values())
+                                            Operations.available(context.getSource().getLevel())
+                                                .stream()
                                                 .map(WhaleVariant::id),
                                             builder))
                                 .executes(context -> Operations.show(context, false))))
@@ -74,6 +76,10 @@ public final class WhalePreviewCommands {
 
   private static final class Operations {
     private Operations() {}
+
+    private static List<WhaleVariant> available(ServerLevel level) {
+      return Arrays.stream(WhaleVariant.values()).filter(form -> form.available(level)).toList();
+    }
 
     private static SkyWhale find(ServerPlayer player) throws CommandSyntaxException {
       CompoundTag reference = player.getPersistentData().getCompound(MARKER);
@@ -106,17 +112,17 @@ public final class WhalePreviewCommands {
       ServerPlayer player = context.getSource().getPlayerOrException();
       require(player.level().dimension() == Level.OVERWORLD, "overworld");
       SkyWhale existing = find(player);
+      var forms = available(player.serverLevel());
       WhaleVariant variety;
       if (next) {
         variety =
             existing == null
                 ? WhaleVariant.STONE
-                : WhaleVariant.fromIndex(
-                    (existing.getVariant().ordinal() + 1) % WhaleVariant.values().length);
+                : forms.get((forms.indexOf(existing.getVariant()) + 1) % forms.size());
       } else {
         String id = StringArgumentType.getString(context, "variety");
         variety = WhaleVariant.fromId(id);
-        require(variety.id().equals(id), "variety");
+        require(variety.id().equals(id) && forms.contains(variety), "variety");
       }
       SkyWhale whale = existing;
       if (whale == null) {
@@ -156,10 +162,9 @@ public final class WhalePreviewCommands {
               () ->
                   Component.translatable(
                       "message.aeroscapes_reimagine.whale_preview.shown",
-                      Component.translatable(
-                          "entity.aeroscapes_reimagine.sky_whale." + selected.id()),
-                      selected.ordinal() + 1,
-                      WhaleVariant.values().length),
+                      Component.translatable("entity.sky_fauna.sky_whale." + selected.id()),
+                      forms.indexOf(selected) + 1,
+                      forms.size()),
               false);
       return 1;
     }

@@ -6,6 +6,16 @@ status: available
 
 ## 1.5.0
 
+- Endurance `0.4.0` catches ledges by holding Jump or pressing it again in midair by default. Catch mode and the catch and assist keys are configurable. Controls appear on the first five hangs.
+- Climbers breathe and move their feet while hanging. They shift their weight with each reach, cross fences from narrow supports and pull themselves aboard moving ships. Both players hold their assist keys for a faster lift. An exhausted climber has about five seconds to accept help.
+- Grappling hooks catch moving whales and chains bend around their bodies. Reeling in at a clear edge lets players climb aboard.
+- Sky Fauna `0.1.0.alpha.6` adds eleven whale forms with distinct fins, tails and habitats. The Badlands mine uses vanilla minecart, rail and dead bush models. Moving whale surfaces provide steadier footing. All 26 forms have more varied terrain and growth. The Exposure journal now rewards photos of each new form, a pod answering its leader and a whale escorting a ship. BetterEnd biomes may be distributed differently in new End chunks. Existing chunks keep their terrain.
+- Refined hand models make shovel blades, brush bristles, chisel edges and the tips of garden trowels easier to see. The measuring tape extends farther and small items sit higher in hand.
+- The LittleTiles chisel settings now open and save without an error.
+- Climbers can pull up onto stair roofs. The right ring shows preparation and progress for both players during a rescue. Solo climbs start more slowly. Fence vaults keep their speed.
+- Firm Grip, Light Step and Climber each cost 3 Survival points and reduce stamina use for their activity by 10%. The point limit is 64. Ground jumps cost 5 stamina before discounts.
+- The Mods screen now shows icons for Endurance, Sky Fauna, Evasion `0.1.0.alpha.6`, Held Models `0.1.0.alpha.7` and the pack companion.
+
 ### 1.4.8
 
 - In Sky Fauna `0.1.0.alpha.5`, whales can swim out of tight spaces where they used to get stuck moving from side to side.

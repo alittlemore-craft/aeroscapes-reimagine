@@ -6630,19 +6630,19 @@ hash = "4f3216dd2149fdcbff33dcd005ae69b8db9916920289cfcdc816a7d0c08e06ec"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/survival/category.json"
-hash = "5009cdd85530c2c86955c67835d75b4fbedec20a01442c1241963fcbdcdf12ec"
+hash = "44c459b02f51a632fe7e0ffd970844af05a73a578281dcf56a04f759316ed6d2"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/survival/connections.json"
-hash = "30a8e55223b0f81286b14677cc0969f9639029d4ce61ee6486d2f72f39093b3f"
+hash = "4ee6dffaa02b8e37bba1316354423947e9aa7a12379795c155a813b2c76600fd"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/survival/definitions.json"
-hash = "3a51b212d5897aaa1cbe1187aadcbaaf1c6aad06dc473605842a6b6dc3dedda7"
+hash = "d13e2bb0c87398f468e7a5aab8dd47811e4f994e475c1b0b9fa121d78b9c4714"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/survival/skills.json"
-hash = "4af603a9d1745b9c1306680a7782befe3b1c1d441882f4462d0495dc32028936"
+hash = "b555432aaf4c1dcbf41301359938c55b40b3e75f1021324ca896db1ea57d0652"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/tailoring/category.json"
@@ -9055,7 +9055,7 @@ hash = "9e057af1fa175a5977d4496ff578a2063c78fe644c982f742829383250296a50"
 
 [[files]]
 file = "licenses/aeroscapes-reimagine-source.zip"
-hash = "29555b03a4f89647e2c2db2b943c638ce6480295107d0aeb9d99a2dd753137bf"
+hash = "c0e5458a7232292bd96b61ae330d06475974f9827ad1ad439d080893f0541b02"
 
 [[files]]
 file = "licenses/fluidlogistics-1.3.2-corresponding-source.zip"
@@ -9119,7 +9119,7 @@ metafile = true
 
 [[files]]
 file = "mods/aeroscapes-reimagine-0.1.0.jar"
-hash = "60c0e2d53d36f911ad172c0712cbc3c7bfe43d216903055b6b55198cd24c29f0"
+hash = "082b353fe8d425e156b72a23bd30ae4fee76ec9184f24f1a1c9af6ed27a7051f"
 
 [[files]]
 file = "mods/aeroscapes-simulated-additions-locator-0.1.0.jar"
@@ -9752,7 +9752,7 @@ metafile = true
 
 [[files]]
 file = "mods/endurance.pw.toml"
-hash = "d5be3a3d7d2132bade59989aa2c697ce32ee77be0506584950e33bf11cf14cbb"
+hash = "da5f5f1fbef8528b3a9f67e02f2d2e20ed720b434a320f6bacdb0fb579255260"
 metafile = true
 
 [[files]]
@@ -9777,7 +9777,7 @@ metafile = true
 
 [[files]]
 file = "mods/evasion.pw.toml"
-hash = "01bc59928711249ea74d42a12a5d3b0c42464c90bcbabd30046d36536a5bb27c"
+hash = "89d14f67c5e998a54f0005c818817793c4445ea4f0729a5c0eb3f2630bcd6754"
 metafile = true
 
 [[files]]
@@ -9912,7 +9912,7 @@ metafile = true
 
 [[files]]
 file = "mods/held-models.pw.toml"
-hash = "47d506c6170e5fbd8ed9a1ef44538ba260d6e5e254d82e8a8c717e829d92aaf1"
+hash = "a59b197475fc21861f1e0d7ed3213c5f233b4f6666a650ced0835616acdf3ac9"
 metafile = true
 
 [[files]]
@@ -10432,7 +10432,7 @@ metafile = true
 
 [[files]]
 file = "mods/sky-fauna.pw.toml"
-hash = "e1b5ce32d2153f27578bf93fb15dae80bd5b84dc5d7a3c2489703c8e7826229e"
+hash = "c0ae1d59a16865590e99f116101d09663d46002851d8f75b5cc969a866d280b1"
 metafile = true
 
 [[files]]
@@ -12721,7 +12721,7 @@ hash = "baffd03335aff8ec18f29f85040923adac018ceb14ac81136e6f3d6f92ef61cd"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/models/item/construction_equipment/measure_tape.obj"
-hash = "c528eccfd5526a81a7590b4396126ce77c8ad42066cb5cbc88d8888151c4021c"
+hash = "b738a9d655f4500dcb0c98e33ac7961b6a081f2998ce1eb75aa6ee92af2e5a86"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/models/item/construction_equipment/saw.obj"
@@ -12989,7 +12989,7 @@ hash = "b41f90008869b227d181831888263b24424f52e1f6d6e6a1e86d6764e48fcccb"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/models/item/engineering/switchlink_pearl.obj"
-hash = "f8cdfe9b0a296b64e5ae47fd7b65565dfe8a41ef757b1d21d2f4b7c0d00d126a"
+hash = "f220dd9881433c84a6bb9f6e6cb05151f5911bb28413e47d3ec1c6a9aa3e3f41"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/models/item/engineering_buckets/copper.obj"
@@ -14637,7 +14637,7 @@ hash = "07a1897a709d8007522d3559d19c4cfc8e2993eb56f00c229bdc9f9f56c9e997"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/agricraft/models/item/aeroscapes_farming/journal.obj"
-hash = "91af91af47e2b42b6d4e503f1feb6eb607bed5771337a9428c962a9201b78020"
+hash = "e67596d622fd5622aad2403bae6af327b03b23ce152830bbd5a4c56efae618fd"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/agricraft/models/item/aeroscapes_farming/magnifying_glass.obj"
@@ -14657,11 +14657,11 @@ hash = "6290df49f7d6889088a10d6705385c45a6909e2a529b9aa37845f6052b2bdf90"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/agricraft/models/item/aeroscapes_farming/trowel.obj"
-hash = "4e280531aebcd720418a7530046549d0792bafdcc5930e0e7442614670f27954"
+hash = "07642a70a49c61bea5f8f861c0c037332474faaa0f95d4107f59ad00ffd644fe"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/agricraft/models/item/aeroscapes_farming/trowel_plant.obj"
-hash = "72d61a55bc9d31f102f32976c28fd0d9b611dfab541c85a7b07ad7815088e3f6"
+hash = "7f974686a7f8a8ddaa7bd09b5cc9c0089df21268e74575bc07a86c8b9a7fdd6e"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/agricraft/models/item/aeroscapes_farming/wooden_rake.obj"
@@ -14685,7 +14685,7 @@ hash = "3dea58e3fac8ead55772398f75926672d5727006c6d16e4bce256e9a0ef780de"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/agricraft/models/item/equipment/held/journal.json"
-hash = "fe27103d264e0218c452488b5e8fda22a8f74fe259f99782023b73c5fe59139b"
+hash = "c0e4448b84d75ce22213b00537ca52caa1ae70899f2efeeffe757551455198c7"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/agricraft/models/item/equipment/held/magnifying_glass.json"
@@ -15725,159 +15725,159 @@ hash = "2f8904ef9d9088ee2fdafbf891e2216b5414d8d91071e5bddeb2b11a226b9460"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter.json"
-hash = "70d1a78f34db8601cc58a0542292d9960113b0beb79786f6dd8e13b1b20a7f76"
+hash = "f12681eb296eb29797c7ce9bd9761b649d69a226cd79bb994353b72dedb49dab"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/arc.json"
-hash = "0bc9112b26dc4581a1c3aee03208030b3672d7cfc10aedefda6b5379bb140806"
+hash = "3ddd583e5d2abba709b781168933f3ba4d4be173150a4bf1712e15aa1f459d89"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/arc_ignited.json"
-hash = "daaf199ad3d280e03f18a578f28adfa2b516838bddf9293b38bff24d2ff9aa23"
+hash = "cd9134579dffdf57d875b3ab63b600124e342d2c1c0e395543cb4a30ae7d7b4e"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/arc_open.json"
-hash = "618d5d3a8cdba7a7d509727d30b88717eec12916366a088d7d5a14026da81785"
+hash = "9784f57ae9a37ec5f5b2801efb13054edd91971aba85a643b48c6f944aacdb31"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/creeper.json"
-hash = "60eb933d5871b9ae49da55ab32b2e0ee8841f690c0340d651462fec7fbc8a6ea"
+hash = "9798fad5b91df6e0f28b6e47d112c80eec71f16562fbe0ef4316ac883e50904e"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/creeper_ignited.json"
-hash = "b12421a1ee3910cd92e1b34626b969745c25afa02dec03468efdb564f13bcfc0"
+hash = "fe28f28dd31ae732884f0d03125bd65ed87b1e2a6dee606509bd59a705e2ed15"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/creeper_open.json"
-hash = "fb129c6acf84d61c53af985ca07284d5b2a6ea0a05da2e5cdae398587b1df0ed"
+hash = "e5dc02827dd5004db88768c90225115518509dc7c3dc05b677a071d96ea45451"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/diamond.json"
-hash = "c7224cad07acdbe6d305490e6f9727930800cda6167f14706888ef5fdcbc363f"
+hash = "b083d541a9597ce255c81c5836da1bd27f41d03538d2dbf6925d6d0daa89fd64"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/diamond_ignited.json"
-hash = "a34b9d7ab392cecec552ad169b18331d13f152ee12e1fc93360386a276d9dbfb"
+hash = "0deb1562c36fa04b2cea3d452db67a008f4be2e8dfac5693b4c3acc2ac42c007"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/diamond_open.json"
-hash = "fb9d410efad0108807272e9bd9dfbaea9de1608bcf2223efd03e0e948dc01127"
+hash = "f4526d09a4549760d73baa88f287d21f628cbe8433faf610befd38950ccb7d2c"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/dragon.json"
-hash = "300fbad7d56c6601b996a30e6acbe27bdf9dbaf6b4a94ceba6d69997ecb7dcef"
+hash = "13473366dd9ff84253049643f96ccd544816754713763d6ba1ce0cb59830dcb1"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/dragon_ignited.json"
-hash = "c32dc37191fbbe714ed5da51b13caaf84fd59cc3ef87f4f8915743549cde5f0c"
+hash = "76918577564ea341ada7cbcb0a44fa404f2cfa66cc0ef86fa620224e8d906893"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/dragon_open.json"
-hash = "f6b43245a806715e9f10761a0d998494326522da215513c7e0f32ae306c67cb2"
+hash = "8ced04aed045ad6895aebe2ee32440db5a10be4e622c3281a0add6761dfb3fb8"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/fire.json"
-hash = "9334b5ba2564c727b94120f5fc6a8c85e6ab5c7f79d765bea78ac60cd0554d57"
+hash = "bbc2cceabcd8e384ffe32f321a286206a41f39a9d2e127d0df367f47ed7b45e5"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/fire_ignited.json"
-hash = "ba17f949e9f11e2646d8ba5b4ce329b9e734243628b92ff8f3997a40cf49e281"
+hash = "b101da7f2b0a572b7a56d9fbacf5a270f6e5671ae98ae8945817a1ffc17b0c1a"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/fire_open.json"
-hash = "149789c503047a425e7eaea0d16b9bd8924d588347524783e980253e404063ff"
+hash = "429a8ac4c074e99cef22ecc9f142614c335a04f55b2f9bc899326eead1380d38"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/glass.json"
-hash = "9a5640c3b0bdf2808d5786d043b0e694aaac136ba0e7106c85a905dd6090e7f2"
+hash = "ca3d517624bf5545dc22ae738c83787b7c03cb1506e65fcc6e2d4992d4840ee3"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/glass_ignited.json"
-hash = "d7e82263d3f560038201cb9e362b7869dff119a817b1530a0dc5bce9f69126a2"
+hash = "3828b47019ac8155bb73f2e71c355aee01fc5c631edcea5511d64735c021a500"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/glass_open.json"
-hash = "e1169aba9214bf93d989f0e77954668b292777c422729c86eb26cd2caaaeceb8"
+hash = "88fd6e42962ef30b2c98a9f743cc7a779451015e1f2527f39151b184ab270298"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/heavier.json"
-hash = "4fe3f3a2e803cfcb304b5d55619537041f0917baf74992954a6c8d1340c867e9"
+hash = "beb9b4d56afe6ea289686b2df9da0e533058cbd210c5da9c434e1baaa0073b97"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/heavier_ignited.json"
-hash = "00d0614425376416064b1313cb42a5de9aa0d50562bbd0091b6bd2199ba99d5e"
+hash = "e823c2dbd28198e98199d7c14f34bd9e01b81ab6792f0161e9f00ce7d4a1131a"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/heavier_open.json"
-hash = "8e2a147aabe0bfd62772a74b1d7fc83d93abc35b334e17f00e966ede96775762"
+hash = "d04b3da892bd760dfefe2e7ecec1b114a90802e4998bb7bd5a139c830f3e656f"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/obsidian.json"
-hash = "5c45c172972f6a769cf8dcd226d171654280dda7195fc2a6bb86ed7eccc9765e"
+hash = "741a61c1032b8f2444155bf946c3b2c68a2a1580b65722cc729b6cf2bb9cf70d"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/obsidian_ignited.json"
-hash = "b3cedb0f6d1dda0ab23f2f49a7fe27cfe63c927182cc951f8bdb4220703e142e"
+hash = "7ec9a2474ae5a5e79b0eea5a3ea59a9cd5b0334ed450989899af31e8ba5a74a4"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/obsidian_open.json"
-hash = "3ebefe3de08596c5ad6e93626df5ac290a781f17101a333e22c560a14364ea04"
+hash = "b44e929eef623b7d6f01cf50a770fd2e565bdfbfcabdb640a356389957a90bc2"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/soul.json"
-hash = "5de959fcb2681c7865694e1c1193a85e8cc97dce00967707ce55be91d2c265b7"
+hash = "fc3df45c3e79708b03d55f18fe17f3774bc314fe55438e36b4c7338fe83f466a"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/soul_ignited.json"
-hash = "71de88f7a454affeb2b548d15747b825fba9a07693bc3002886a527b95bf05b4"
+hash = "8c9cccf648745d6e559327b2fda362260273126201b505d7de9f9b7b3cc6c66e"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/soul_open.json"
-hash = "58f598242348bcb6f9bdfa545e4000306bd52a36513a5d95651555d83cc8463a"
+hash = "06c2076d8e4efe100d792409a7eae06009c8bcaac16db9f419c4955a4751edd8"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/sussy.json"
-hash = "326e227cc3127e52c898462386b90a053bf356eb129f2144c30835335891821a"
+hash = "5ca2c389d0a7fc6a389f7b002adf95ff5ba13e727ef3293b9be40b0bd8695bc1"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/sussy_ignited.json"
-hash = "24739ba145b50b6f44875768a154f20c068b69fbc18a534d8b901b68ae79c237"
+hash = "85d7ddb5668a9a807c53b76d656a3792d7681f8ced86cad47ab774e0a6ddedff"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/sussy_open.json"
-hash = "ef6d3304b8f33438929dc4f61a54fcafc0c6ed2840ec2a6aa2512486b7d25f61"
+hash = "06fca59599750890dd1ab03f8b9f03926c53c6110e4545aa304588559e150af2"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/titanium.json"
-hash = "d92228fd6f7f399e8e2668895bc60cd14db7d8723f7fbd199fdf55eb12436338"
+hash = "bb901be98d699fff6f19bcb5ac54117b92e6bc799d672edfe52484730e8c1853"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/titanium_ignited.json"
-hash = "1d4d5561f362c707eb3d47c5743b316dabb5ad0572de82cdfd62e72791624716"
+hash = "36cf2fe8bd9cf8074dd05f577c6cda58016e6a034e7f9694ecf05d3d387de8a4"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/titanium_open.json"
-hash = "89fc798b28df7221ee623ba3611dae0bd4b29764a8db4686a2897335b0a2c7e9"
+hash = "507edcdc5825d5f7ac65c0d5d0a597920810d768131f67dc2d38ade5770c94ad"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/willows.json"
-hash = "59cadef328d99b64d61a324789fd5b053bae6b5115c3f0ae153c234ac8215ff1"
+hash = "fd4c129caad098ddb8384fe6158a784237e24f21708e2bfb16e240a5635fc978"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/willows_ignited.json"
-hash = "c0c5a9a708e7fd13cdfd6edc0afa6b481a466967a6225d37552e1551e783c1bd"
+hash = "6498c50af8b8c723bd4e9970666409082afa5a40d337c63463c7238c649d4809"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter/willows_open.json"
-hash = "51b3acd7e133ca5ba1f0348ca4c0498343c7f4c54d111b6cd8fc9f0fc8cfc2af"
+hash = "9fbf7782dd8325e07ce70ea4344937fc11542bfe2c9047e227f3c97935990c89"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter_ignited.json"
-hash = "797727198a4bb41e5c2d6fcf5e5a6edfe772c0a26aec62a976b4a52d9dc0d6aa"
+hash = "427cd2f7c7e8c8e0ebd47bc4a75ff23013b475c3e8eaa0056f6d90c1a5e430e8"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lighter_open.json"
-hash = "7781f883de62a6d8b4a5cc0da80c723d70dae4b1cef64b6d7d7b63df9ebc4d9d"
+hash = "253b5aeaa18e6629108927de04a29c8080412cf85167b40a97548f47e2097d1a"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createdieselgenerators/models/item/equipment/held/lime_cement_bucket.json"
@@ -20129,7 +20129,7 @@ hash = "6243619f43477d9e70917c4645d67765da0d3cdd0d5199e4ffc4cb74fd69c1ca"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/irons_spellbooks/models/item/equipment/held/cinderous_soulcaller.json"
-hash = "09649e7367d810ab7c83c80bc8a27c1b65203e732b4e073c77a7a2e987c68ac1"
+hash = "463bfb1ad0a1e05c6b27d709c3b2bf7463ff005cbe2438d88ca82d36f15d477a"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/irons_spellbooks/models/item/equipment/held/compass/wayward_compass_00.json"
@@ -21813,7 +21813,7 @@ hash = "92daa12c8ad758987ab08ab6e42ee48cad83f3396706aac58be9e685ed12c569"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/littletiles/models/item/equipment/held/chisel.json"
-hash = "2912604cd6c0472c119cb57d5db55841cce14a8767c763b4a6cdaeb54dca2043"
+hash = "98d7fa800b25d5ff364bbcd1a848dc30083f9f424f5252bf3d0203054d9d3575"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/littletiles/models/item/equipment/held/glove.json"
@@ -21821,15 +21821,15 @@ hash = "d22156e82c95c1bf2b88d48a3ec7dbfa9d7e9cd4f524c10de61251a40c8c89f5"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/littletiles/models/item/equipment/held/hammer.json"
-hash = "c37d1613b451e3e82d2714dc6419deb33f5db0964e6de8d69d5fca9b13f1e690"
+hash = "3f5f8be35e1a981fbb6cc2f01d4063abaa87045c046d5b09f76d42901044fd7f"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/littletiles/models/item/equipment/held/measure_tape.json"
-hash = "9172620f5bbffff057fc73605554ac0e22ac46b9c58755c394471876ff22aafd"
+hash = "b34f0f56ec955411563a49aa3f60baa259e97ad8efac5c6cdf7c757acfd7c6fd"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/littletiles/models/item/equipment/held/paint_brush.json"
-hash = "b992192be4673929f2b504976dc8f6512c389874b1e9997339bd78464607d319"
+hash = "d7fa9a7575962e55d8a0763c201621015ec5aee86ad53d42e8b36dc20b743ca3"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/littletiles/models/item/equipment/held/saw.json"
@@ -21837,7 +21837,7 @@ hash = "15559807911fc772ad2aeed780fc90df61c2e71bdabece78742e724fb36f2858"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/littletiles/models/item/equipment/held/wrench.json"
-hash = "723b86a4d57dfb46b95d7ce902d06c3961b440a700583b6859e58fa8602c30e1"
+hash = "bfc2d145d609ca403935d68a80080d80d20cb6e6aece7d8d457bc745dca71b38"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/littletiles/models/item/glove.json"
@@ -23816,6 +23816,10 @@ file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/overgeared/mode
 hash = "76a699a9f6f17045b1899520e20957f98eb6ca22c8afb39f775de0f864bc1329"
 
 [[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/overgeared/models/item/equipment/equipment.mtl"
+hash = "693c08f5aa9e46ec8657964afb393f808e47f0a394745aa361f1e3e554e1920e"
+
+[[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/overgeared/models/item/equipment/held/clay_tool_cast.json"
 hash = "11f2c5f58857af83a3ab3af2c9e4293032b8ed5be4f9ebf6ee53582d57265ac6"
 
@@ -23833,7 +23837,7 @@ hash = "ed8c988dc7034b5335400c80b7623807790d635aead000292bb5fca73cdc932c"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/overgeared/models/item/equipment/held/copper_shovel.json"
-hash = "ed1fed71f1d79e75bf4129e55a9c98b5f1cd802be332c4c1b08393e60ac57590"
+hash = "ef1e85de23d31b6fec46305755b8bcce1284757777acf3b98a72b38f49e5e564"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/overgeared/models/item/equipment/held/copper_smithing_hammer.json"
@@ -23849,7 +23853,7 @@ hash = "21d86280a5d1a6ba28cf07ccd7173ae2024236c29c0ecd3b901feaef0982d7f6"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/overgeared/models/item/equipment/held/knappable_rock.json"
-hash = "040dab7c99f29cc805ead6c28462e58f756e3d40918e861e966b57514ca25441"
+hash = "a09a85932c2919e417cb83cee068429527c5af63b5c05ba5d5841cd22e369c22"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/overgeared/models/item/equipment/held/nether_tool_cast.json"
@@ -23873,7 +23877,7 @@ hash = "5dca36d2c3e69e06f62a9ef81444ec0b7205b7f7ee77763aa986f2389ff3c266"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/overgeared/models/item/equipment/held/steel_shovel.json"
-hash = "4103bf493e1948c422a91fef390a7425aff3f0aaf0273ed4e0410dfa82cc5df6"
+hash = "ab5af6bf597be4a8b2cc9a212a76de89e21725e925dc09b3738a3509f6a585af"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/overgeared/models/item/equipment/held/steel_sword.json"
@@ -23890,6 +23894,10 @@ hash = "68cf53b91eee984f7cfbcdef92500997460ba8b03394780c990f78fc04e92367"
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/overgeared/models/item/equipment/held/wooden_tongs.json"
 hash = "4e8e375f1ec7c25624d186747c9020cdf7103925d4aa5fe05b67a61da7dc0e33"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/overgeared/models/item/equipment/stone.obj"
+hash = "2d2c19a7fbff427929642ca9af172611b4481776afcd8bcf43d099f0673538af"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/overgeared/models/item/iron_tongs.json"
@@ -24177,7 +24185,7 @@ hash = "b39126bb6ab1cb3cf39ea09f87af52e427ef74a77c4942d50b3b07f6f2504b18"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/quark/models/item/equipment/field/bottled_cloud/body.obj"
-hash = "0b01b69a86162c88bf1860c76fd232eb4fff6ebbb13b8af8f39a14d53ee977bd"
+hash = "2a11dc34460d065bf85cae99b4f4d9f540ce7fc78c7f044f361a272b90631873"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/quark/models/item/equipment/field/bottled_cloud/equipment.mtl"
@@ -24405,7 +24413,7 @@ hash = "7b182f5e95fddefae843f541351eb60a34b8440cd7c0eadec4fe61f0228e825e"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/quark/models/item/equipment/held/bottled_cloud.json"
-hash = "e87578b931e1a5eeaa9f9f41b4d6b4b2c813cba0003c84d124689026ae4d6da4"
+hash = "dd4100b3fa75503d2dfe7510cbc0339c824fc9b7b9bceecff63eec274a11aa09"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/quark/models/item/equipment/held/flamerang.json"
@@ -24473,7 +24481,7 @@ hash = "a6b9410c4a3f4e01f7cf9dd374a3d52805dece27740cda237ab49aac72ba3a0b"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/rsgauges/models/item/equipment/held/switchlink_pearl.json"
-hash = "4693ccc5d91f075b953712ce2a2d927589ded424db567c95d2ff828fc1985dbf"
+hash = "ed9d9dfa1f116af151b3e211c6592073ec57dbc11e84320d938b9dbc9fe890fd"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/rsgauges/models/item/switchlink_pearl.json"

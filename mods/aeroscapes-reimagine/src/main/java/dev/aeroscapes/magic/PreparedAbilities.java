@@ -10,6 +10,7 @@ import dev.aeroscapes.magic.travel.TravelMagic;
 import dev.aeroscapes.progression.ProgressionBridge;
 import dev.aeroscapes.races.AnimalLure;
 import dev.aeroscapes.races.RaceIdentity;
+import io.github.alittlemorecraft.endurance.ledge.Ledges;
 import io.redspace.ironsspellbooks.api.events.SpellCooldownAddedEvent;
 import io.redspace.ironsspellbooks.api.events.SpellOnCastEvent;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
@@ -194,6 +195,7 @@ public final class PreparedAbilities {
   }
 
   public static void cast(ServerPlayer player) {
+    if (Ledges.hanging(player)) return;
     Preparation prepared = preparation(player);
     String id = prepared.slots().get(prepared.selected());
     if (id.isEmpty()) {
@@ -545,7 +547,8 @@ public final class PreparedAbilities {
     AbilityLoadout prepared = loadout(player);
     boolean focus = SpellKnowledge.hasFocus(player);
     Set<String> skills = SpellKnowledge.unlocked(player);
-    if (magic.isCasting() && magic.getCastSource() != CastSource.SCROLL) {
+    if (magic.isCasting() && Ledges.hanging(player)) Utils.serverSideCancelCast(player);
+    else if (magic.isCasting() && magic.getCastSource() != CastSource.SCROLL) {
       var spell = SpellKnowledge.spell(magic.getCastingSpellId());
       var accessory = ExceptionalAccessory.bySpell(spell);
       ItemStack castingItem = magic.getPlayerCastingItem();

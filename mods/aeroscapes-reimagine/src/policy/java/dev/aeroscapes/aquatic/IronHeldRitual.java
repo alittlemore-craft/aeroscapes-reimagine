@@ -112,7 +112,12 @@ final class IronHeldRitual {
     body.shell(
         "cinder", new P[][] {ring(3.54, .43, .39), ring(3.89, .63, .57), ring(4.33, .44, .4)});
     eye(body, "metal", "edge", 8, 9.62, 1.42, 1.66, .7, .88, .52);
-    return IronHeldMesh.display(new P(8, 9.83, 8), .63, -75, -26, -60);
+    var display = IronHeldMesh.display(new P(8, 9.83, 8), .61, -20, -4, 148);
+    var first = new JsonObject();
+    for (var entry : display.entrySet())
+      if (entry.getKey().startsWith("firstperson")) first.add(entry.getKey(), entry.getValue());
+    HeldItemModels.anchorHeld(first, new Vector3f(8, 9.83f, 8), new Vector3f(-1.4f, 4.7f, 1));
+    return display;
   }
 
   private static JsonObject key(IronHeldMesh mesh, boolean bone) throws IOException {

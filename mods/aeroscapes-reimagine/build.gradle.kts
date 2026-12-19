@@ -258,9 +258,9 @@ val extractStandaloneAssets =
   }
 
 dependencies {
-  compileOnly("io.github.alittlemorecraft:evasion-neoforge-1.21.1:0.1.0.alpha.5@jar")
-  standaloneModels("io.github.alittlemorecraft:sky_fauna-neoforge-1.21.1:0.1.0.alpha.5@jar")
-  standaloneModels("io.github.alittlemorecraft:held_models-neoforge-1.21.1:0.1.0.alpha.6@jar")
+  compileOnly("io.github.alittlemorecraft:evasion-neoforge-1.21.1:0.1.0.alpha.6@jar")
+  standaloneModels("io.github.alittlemorecraft:sky_fauna-neoforge-1.21.1:0.1.0.alpha.6@jar")
+  standaloneModels("io.github.alittlemorecraft:held_models-neoforge-1.21.1:0.1.0.alpha.7@jar")
   compileOnly(files(standaloneModels))
   compileOnly("maven.modrinth:modonomicon:OKyLanIn") { isTransitive = false }
   compileOnly("maven.modrinth:aeronautics-delivery-quests:GBzcF6Il") { isTransitive = false }
@@ -310,6 +310,7 @@ dependencies {
   val ropeLauncherArtifact = "maven.modrinth:create-aeronautics-throwable-rope-connector:EDzeTV17"
   equipmentAssets(ropeLauncherArtifact)
   compileOnly(ropeLauncherArtifact) { isTransitive = false }
+  compileOnly("maven.modrinth:exposure:iBvaR6AK") { isTransitive = false }
   equipmentAssets("maven.modrinth:exposure:iBvaR6AK")
   equipmentAssets("maven.modrinth:irons-spells-n-spellbooks:slKLosTb")
   equipmentAssets("maven.modrinth:Q5xngUCT:ua1037dF")
@@ -341,7 +342,7 @@ dependencies {
   explorationApi("curse.maven:legendary-survival-overhaul-840254:8597620")
   explorationApi("curse.maven:nutritional-balance-448222:7980604")
   compileOnly(files(explorationApi))
-  compileOnly("io.github.alittlemorecraft:endurance-neoforge-1.21.1:0.3.0@jar")
+  compileOnly("io.github.alittlemorecraft:endurance-neoforge-1.21.1:0.4.0@jar")
   compileOnly("org.jetbrains.kotlin:kotlin-stdlib:2.3.0") { isTransitive = false }
   // Compile-only API: classes match the pinned Modrinth runtime; only MANIFEST.MF differs.
   compileOnly("com.github.glitchfiend:TerraBlender-neoforge:1.21.1-4.1.0.8") {
@@ -423,9 +424,6 @@ val regression =
   }
 
 dependencies {
-  add(regression.compileOnlyConfigurationName, "maven.modrinth:exposure:iBvaR6AK") {
-    isTransitive = false
-  }
   add(regression.compileOnlyConfigurationName, "maven.modrinth:createaddition:hsjVajlP") {
     isTransitive = false
   }

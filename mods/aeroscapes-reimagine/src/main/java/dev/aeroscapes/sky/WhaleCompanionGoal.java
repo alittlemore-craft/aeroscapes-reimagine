@@ -47,6 +47,7 @@ public final class WhaleCompanionGoal extends Goal {
   private int escortUntil;
   private int nextEscortTick;
   private double escortSide;
+  private boolean steering;
   private int repath;
 
   public WhaleCompanionGoal(SkyWhale whale) {
@@ -135,6 +136,11 @@ public final class WhaleCompanionGoal extends Goal {
     };
   }
 
+  @Nullable
+  ServerSubLevel activeEscort() {
+    return mode == Mode.ESCORT && steering && canContinueToUse() ? escortedShip : null;
+  }
+
   @Override
   public boolean requiresUpdateEveryTick() {
     return true;
@@ -151,6 +157,7 @@ public final class WhaleCompanionGoal extends Goal {
     whale.setEscortTarget(null);
     whale.setEscortVelocity(null);
     mode = Mode.NONE;
+    steering = false;
     escortedShip = null;
     waypoint = null;
     checkedRoute = null;
@@ -176,6 +183,7 @@ public final class WhaleCompanionGoal extends Goal {
   }
 
   private void escort() {
+    steering = false;
     if (escortedShip == null || !canEscort(escortedShip)) return;
     Vec3 shipVelocity = velocity(escortedShip);
     Vec3 lane = escortLane(escortedShip, shipVelocity);
@@ -192,6 +200,7 @@ public final class WhaleCompanionGoal extends Goal {
       whale.setEscortVelocity(Vec3.ZERO);
       return;
     }
+    steering = next.lengthSqr() > 0;
     whale.setEscortVelocity(next);
   }
 

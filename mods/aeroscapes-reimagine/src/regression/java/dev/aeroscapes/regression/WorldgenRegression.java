@@ -298,8 +298,10 @@ public final class WorldgenRegression {
       return;
     }
     if (Boolean.getBoolean("aeroscapes.regression.overworldWhales")) {
-      WhaleEncounterRegression.verify(level);
-      LOGGER.info("Overworld whale encounter regression passed");
+      WhaleFlightArea.retreat(level)
+          .whenReady(
+              () -> WhaleEncounterRegression.verify(level),
+              () -> LOGGER.info("Overworld whale encounter regression passed"));
       return;
     }
     if (Boolean.getBoolean("aeroscapes.regression.selectiveBreeding")) {
@@ -830,6 +832,12 @@ public final class WorldgenRegression {
     if (fauna != null) {
       GroupThreeFaunaRegression.verify(level, Path.of(fauna));
       LOGGER.info("Group three fauna regression passed");
+      return;
+    }
+    if (Boolean.getBoolean("aeroscapes.regression.ledges")) {
+      LedgeRegression.verify(level);
+      LedgeRaceRegression.verify(level);
+      LOGGER.info("Ledge traversal and rescue regression passed");
       return;
     }
     String gliders = System.getProperty("aeroscapes.regression.gliders");

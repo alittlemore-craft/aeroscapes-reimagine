@@ -16,6 +16,21 @@ origins and exact reference hashes. The template audit contains hashes rather
 than third-party template payloads. These records preserve provenance; they do
 not grant additional rights to the referenced projects.
 
+## Integrations
+
+Install the matching Aeroscapes Reimagine pack on both sides. Keep the
+pinned mods, resources, configuration and data packs together. The
+companion uses the pack's version of each API.
+
+| Mod | Install on | What it adds | How to use it |
+| --- | --- | --- | --- |
+| Endurance and Sable | Both | Ledge grips and hooks follow moving ships | Catch the deck or hook a railing and reel in. Hanging interrupts spellcasting. |
+| Endurance and Sky Fauna | Both | Chains bend around flying whales | Hook the flank and reel in at a clear edge to board. |
+| Endurance and Pufferfish’s Skills | Both | Separate stamina discounts for hanging, movement and climbing | Unlock Firm Grip, Light Step or Climber after Steady Effort in Survival. |
+| Exposure and Sky Fauna | Both | The photo journal tracks whales in the available biomes | Photograph each form, a pair during a call or a whale escorting a ship. |
+| NeoOrigins and Pehkui | Both | Race determines body dimensions | Choose a race to change reach and ledge clearance. |
+| Held Models, Modefite and Puzzle | Client | 3D tools, gliders and hooks | Use Held Models settings to change categories or individual items. |
+
 ## Requirements
 
 Use a POSIX system with a JDK 25 and a JDK 21. Gradle runs and compiles with JDK 25;

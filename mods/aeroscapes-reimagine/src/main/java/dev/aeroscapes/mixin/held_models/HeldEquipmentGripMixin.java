@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.aeroscapes.equipment.held.HeldEquipmentGrip;
 import io.github.alittlemorecraft.held_models.BucketHeldRendering;
@@ -30,6 +31,20 @@ public abstract class HeldEquipmentGripMixin {
   @Shadow
   private static boolean isSlim(net.minecraft.client.player.AbstractClientPlayer player) {
     throw new AssertionError();
+  }
+
+  @Inject(method = "cacheArmWorld", at = @At("HEAD"), require = 1)
+  @SuppressWarnings("PMD.UnusedPrivateMethod")
+  private static void aeroscapes$anchorShoulder(
+      LocalPlayer player, HumanoidArm arm, Matrix4f frame, CallbackInfo callback) {
+    if (player == null || arm == null || frame == null) return;
+    ItemStack stack =
+        arm == player.getMainArm() ? player.getMainHandItem() : player.getOffhandItem();
+    var item = BuiltInRegistries.ITEM.getKey(stack.getItem());
+    if (HeldEquipmentGrip.raisedCarry(item)
+        && io.github.alittlemorecraft.held_models.HeldModelsMod.isEnabled(item)) {
+      HeldEquipmentGrip.anchorShoulder(frame, RenderSystem.getProjectionMatrix().m11());
+    }
   }
 
   @Inject(method = "renderItemInHand", at = @At("HEAD"))
@@ -81,7 +96,7 @@ public abstract class HeldEquipmentGripMixin {
                 player, left ? HumanoidArm.LEFT : HumanoidArm.RIGHT)
             : null;
     PoseStack held =
-        arm == null ? pose : HeldEquipmentGrip.palm(root.get(), arm, left, isSlim(player));
+        arm == null ? pose : HeldEquipmentGrip.palm(item, root.get(), arm, left, isSlim(player));
     var heldContext =
         BucketHeldRendering.usesHeldModel(stack)
             ? left

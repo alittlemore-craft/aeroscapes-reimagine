@@ -183,11 +183,28 @@ public final class FarmingEquipmentModels {
   private static void book(EquipmentObjMesh mesh, boolean journal) {
     String cover = journal ? "indigo" : "ochre";
     mesh.group("bound_pages_and_board_covers");
-    mesh.box("pages", 5.15, 4.3, 7.25, 10.7, 12, 8.75);
-    mesh.box(cover, 4.8, 4, 7, 11, 12.3, 7.25);
-    mesh.box(cover, 4.8, 4, 8.75, 11, 12.3, 9);
-    mesh.box(cover, 4.8, 4, 7.25, 5.15, 12.3, 8.75);
-    if (!journal) {
+    mesh.box("pages", 5.15, 4.3, 7.25, journal ? 10.97 : 10.7, journal ? 12.26 : 12, 8.75);
+    if (journal) {
+      mesh.box(cover, 4.8, 4, 7.25, 5.15, 12.3, 8.75);
+      mesh.group("indigo_boards_with_exposed_page_edges");
+      for (double z : new double[] {7.125, 8.875}) {
+        mesh.plate(
+            cover,
+            cover,
+            List.of(
+                new P(4.8, 4, z),
+                new P(10.48, 4, z),
+                new P(10.48, 10.93, z),
+                new P(9.72, 11.69, z),
+                new P(6.1, 11.69, z),
+                new P(5.49, 12.3, z),
+                new P(4.8, 12.3, z)),
+            .25);
+      }
+    } else {
+      mesh.box(cover, 4.8, 4, 7, 11, 12.3, 7.25);
+      mesh.box(cover, 4.8, 4, 8.75, 11, 12.3, 9);
+      mesh.box(cover, 4.8, 4, 7.25, 5.15, 12.3, 8.75);
       mesh.group("two_gold_spine_bands");
       for (double y : new double[] {5.55, 10.15}) {
         mesh.box("gold", 4.75, y, 6.96, 5.45, y + .55, 9.04);
@@ -327,7 +344,7 @@ public final class FarmingEquipmentModels {
         P[] points = {
           cross[row - 1][side], cross[row - 1][side + 1], cross[row][side + 1], cross[row][side]
         };
-        surface(mesh, "iron_edge", points, new P(0, 0, 1));
+        surface(mesh, side == 0 ? "iron" : "iron_edge", points, new P(0, 0, 1));
         P[] back = Arrays.stream(points).map(p -> p.add(new P(0, 0, -.22))).toArray(P[]::new);
         surface(mesh, "iron", back, new P(0, 0, -1));
       }
@@ -499,8 +516,10 @@ public final class FarmingEquipmentModels {
   }
 
   private static JsonObject display(String item) {
-    if (item.equals("journal") || item.equals("farm_ledger"))
+    if (item.equals("farm_ledger"))
       return HeldItemModels.closedBookDisplay(6.06f, 9.74f, 5.56f, 8.25f, .65f);
+    if (item.equals("journal"))
+      return HeldItemModels.closedBookDisplay(6.06f, 9.74f, 4.72f, 8.25f, .78f);
     JsonObject display = new JsonObject();
     boolean broad = item.equals("greenhouse_monitor");
     float scale = broad ? .65f : item.equals("brush") ? .7f : .68f;

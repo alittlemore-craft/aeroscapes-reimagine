@@ -13,6 +13,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.phys.AABB;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 
@@ -27,6 +28,7 @@ public final class IslandFauna implements FaunaEncounters.Environment {
     Whales.useEnvironment(new PackWhales());
     NeoForge.EVENT_BUS.addListener(WhaleEncounters::onLevelTick);
     NeoForge.EVENT_BUS.addListener(IslandFauna::whaleJoined);
+    if (ModList.get().isLoaded("exposure")) WhalePhotography.register();
   }
 
   private static void whaleJoined(EntityJoinLevelEvent event) {

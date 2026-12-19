@@ -97,7 +97,10 @@ final class ConstructionEquipmentModels {
             ? new Vector3f(8, 12, 8)
             : item.equals("saw") ? new Vector3f(3.6f, 4, 8) : new Vector3f(8, 1.5f, 8);
     HeldItemModels.anchorHeld(
-        display, grip, new Vector3f(0, -2, item.equals("measure_tape") ? .4f : 2));
+        display,
+        grip,
+        new Vector3f(
+            0, item.equals("measure_tape") ? -.45f : -2, item.equals("measure_tape") ? .4f : 2));
     if (item.equals("bag")) {
       JsonObject firstPerson = new JsonObject();
       for (var entry : display.entrySet())
@@ -122,10 +125,10 @@ final class ConstructionEquipmentModels {
         JsonParser.parseString(
                 """
         {
-          "thirdperson_righthand":{"rotation":[0,90,0],"translation":[0,2,0],"scale":[0.75,0.75,0.75]},
-          "thirdperson_lefthand":{"rotation":[0,-90,0],"translation":[0,2,0],"scale":[0.75,0.75,0.75]},
-          "firstperson_righthand":{"rotation":[0,-70,10],"translation":[1.3,2,0],"scale":[0.65,0.65,0.65]},
-          "firstperson_lefthand":{"rotation":[0,70,-10],"translation":[1.3,2,0],"scale":[0.65,0.65,0.65]}
+          "thirdperson_righthand":{"rotation":[0,8,0],"translation":[0,2,0],"scale":[0.75,0.75,0.75]},
+          "thirdperson_lefthand":{"rotation":[0,8,0],"translation":[0,2,0],"scale":[0.75,0.75,0.75]},
+          "firstperson_righthand":{"rotation":[0,5,6],"translation":[1.3,2,0],"scale":[0.65,0.65,0.65]},
+          "firstperson_lefthand":{"rotation":[0,5,6],"translation":[1.3,2,0],"scale":[0.65,0.65,0.65]}
         }
         """)
             .getAsJsonObject();
@@ -138,24 +141,27 @@ final class ConstructionEquipmentModels {
       box(
           parts,
           "ferrule",
-          new double[] {6.1, 8.5, 6.9, 9.9, 10.5, 9.1},
+          new double[] {5.05, 8.5, 6.9, 10.95, 10.5, 9.1},
           new double[] {9, 9, 11, 11},
           false);
-      JsonObject bristles =
-          box(
-              parts,
-              "bristles",
-              new double[] {5, 10.5, 7.3, 11, 15, 8.7},
-              new double[] {9, 2, 12, 6},
-              true);
-      for (var face : bristles.getAsJsonObject("faces").entrySet())
-        face.getValue().getAsJsonObject().addProperty("texture", "#layer1");
+      for (int i = 0; i < 5; i++) {
+        double x = 5.15 + i * 1.15;
+        JsonObject bristles =
+            box(
+                parts,
+                "bristles_" + i,
+                new double[] {x, 10.5, 6.86, x + 1.09, 14 + i * .41, 9.14},
+                new double[] {9, 2, 12, 6},
+                true);
+        for (var face : bristles.getAsJsonObject("faces").entrySet())
+          face.getValue().getAsJsonObject().addProperty("texture", "#layer1");
+      }
       JsonObject firstPerson = new JsonObject();
       for (var entry : display.entrySet())
         if (entry.getKey().startsWith("firstperson_")) {
           var transform = entry.getValue().getAsJsonObject();
           transform.add("scale", JsonParser.parseString("[0.75,0.75,0.75]"));
-          transform.add("rotation", JsonParser.parseString("[0,90,0]"));
+          transform.add("rotation", vector(0, 8, 0));
           firstPerson.add(entry.getKey(), transform);
         }
       HeldItemModels.anchorHeld(firstPerson, new Vector3f(8, 3.5f, 8));
@@ -308,24 +314,37 @@ final class ConstructionEquipmentModels {
     mesh.box("badge", 7.3, 6, 11.7, 8.4, 7.1, 12.05);
   }
 
+  private static void tapeCase(
+      EquipmentObjMesh mesh, String material, double radius, double a, double b) {
+    P[][] ends = new P[2][8];
+    for (int i = 0; i < 8; i++) {
+      double angle = (i + .5) * Math.PI / 4;
+      double extent = radius / Math.cos(Math.PI / 8);
+      double x = 8 + extent * Math.cos(angle);
+      double y = 7.5 + extent * Math.sin(angle);
+      ends[0][i] = new P(x, y, a);
+      ends[1][i] = new P(x, y, b);
+    }
+    mesh.shell(material, ends);
+  }
+
   private static void tape(EquipmentObjMesh mesh) {
     mesh.group("case");
-    mesh.box("body", 4.5, 4, 6, 11.5, 11, 10);
+    tapeCase(mesh, "body", 3.46, 6, 10);
     mesh.group("perimeter_seals");
-    for (double z : new double[] {5.8, 10}) {
-      mesh.box("dark", 4.5, 4, z, 4.75, 11, z + .2);
-      mesh.box("dark", 11.25, 4, z, 11.5, 11, z + .2);
-      mesh.box("dark", 4.75, 4, z, 11.25, 4.25, z + .2);
-      mesh.box("dark", 4.75, 10.75, z, 11.25, 11, z + .2);
+    for (int side : new int[] {-1, 1}) {
+      tapeCase(mesh, "dark", 3.5, 8 + 1.98 * side, 8 + 2.15 * side);
+      tapeCase(mesh, "rim", 3.24, 8 + 2.1 * side, 8 + 2.25 * side);
+      tapeCase(mesh, "body", 2.64, 8 + 2.21 * side, 8 + 2.3 * side);
     }
-    mesh.box("rim", 4.75, 4.25, 5.75, 11.25, 10.75, 6);
-    mesh.box("rim", 4.75, 4.25, 10, 11.25, 10.75, 10.25);
-    mesh.box("body", 5, 4.5, 5.7, 11, 10.5, 5.75);
-    mesh.box("body", 5, 4.5, 10.25, 11, 10.5, 10.3);
-    mesh.box("button", 9, 11, 7, 10.2, 12, 9);
+    mesh.box("button", 8.86, 10.6, 7, 10.2, 11.94, 9);
     mesh.group("extended_tape");
-    mesh.box("tape", 11.4, 5.15, 7.3, 16, 5.3, 8.7);
-    mesh.box("dark", 15.5, 4.3, 7.25, 16.2, 5.7, 8.75);
+    mesh.box("tape", 10.1, 5.12, 7.06, 21, 5.42, 8.94);
+    mesh.box("dark", 20.65, 4.18, 7, 21.22, 5.72, 9);
+    mesh.group("graduations");
+    for (int tick = 12; tick <= 20; tick++) {
+      mesh.box("dark", tick, 5.42, 7.12, tick + .13, 5.46, tick % 4 == 0 ? 8.26 : 7.75);
+    }
   }
 
   private static void saw(EquipmentObjMesh mesh) {

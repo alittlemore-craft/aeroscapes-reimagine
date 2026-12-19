@@ -1,12 +1,82 @@
 {
+  "loader": "neoforge:obj",
+  "model": "overgeared:models/item/equipment/stone.obj",
+  "automatic_culling": false,
+  "flip_v": false,
+  "render_type": "minecraft:cutout",
   "ambientocclusion": false,
-  "textures": {"material": "overgeared:item/equipment/rock", "particle": "#material"},
-  "elements": [
-    {"from": [5.4, 6.1, 5.75], "to": [10.65, 9.4, 10.3], "faces": {"north": {"uv": [4, 0, 8, 4], "texture": "#material"}, "south": {"uv": [4, 0, 8, 4], "texture": "#material"}, "west": {"uv": [8, 0, 12, 4], "texture": "#material"}, "east": {"uv": [12, 0, 16, 4], "texture": "#material"}, "up": {"uv": [12, 0, 16, 4], "texture": "#material"}, "down": {"uv": [8, 0, 12, 4], "texture": "#material"}}},
-    {"from": [6.15, 9.4, 6.2], "to": [9.9, 10.3, 9.55], "faces": {"north": {"uv": [4, 4, 8, 8], "texture": "#material"}, "south": {"uv": [4, 4, 8, 8], "texture": "#material"}, "west": {"uv": [8, 4, 12, 8], "texture": "#material"}, "east": {"uv": [12, 4, 16, 8], "texture": "#material"}, "up": {"uv": [12, 4, 16, 8], "texture": "#material"}, "down": {"uv": [8, 4, 12, 8], "texture": "#material"}}},
-    {"from": [4.8, 6.8, 6.4], "to": [5.4, 8.75, 9.55], "faces": {"north": {"uv": [4, 8, 8, 12], "texture": "#material"}, "south": {"uv": [4, 8, 8, 12], "texture": "#material"}, "west": {"uv": [8, 8, 12, 12], "texture": "#material"}, "east": {"uv": [12, 8, 16, 12], "texture": "#material"}, "up": {"uv": [12, 8, 16, 12], "texture": "#material"}, "down": {"uv": [8, 8, 12, 12], "texture": "#material"}}},
-    {"from": [10.65, 6.65, 6.5], "to": [11.3, 8.9, 9.75], "faces": {"north": {"uv": [4, 8, 8, 12], "texture": "#material"}, "south": {"uv": [4, 8, 8, 12], "texture": "#material"}, "west": {"uv": [8, 8, 12, 12], "texture": "#material"}, "east": {"uv": [12, 8, 16, 12], "texture": "#material"}, "up": {"uv": [12, 8, 16, 12], "texture": "#material"}, "down": {"uv": [8, 8, 12, 12], "texture": "#material"}}},
-    {"from": [6.1, 5.45, 6.4], "to": [10.0, 6.1, 9.6], "faces": {"north": {"uv": [4, 8, 8, 12], "texture": "#material"}, "south": {"uv": [4, 8, 8, 12], "texture": "#material"}, "west": {"uv": [8, 8, 12, 12], "texture": "#material"}, "east": {"uv": [12, 8, 16, 12], "texture": "#material"}, "up": {"uv": [12, 8, 16, 12], "texture": "#material"}, "down": {"uv": [8, 8, 12, 12], "texture": "#material"}}}
-  ],
-  "display": {"firstperson_righthand": {"rotation": [35, 25, 0], "translation": [0, 1.25, 1.5], "scale": [0.72, 0.72, 0.72]}, "firstperson_lefthand": {"rotation": [35, 25, 0], "translation": [0, 1.25, 1.5], "scale": [0.72, 0.72, 0.72]}, "thirdperson_righthand": {"rotation": [52, 0, 0], "translation": [0, 2.0, 1.4], "scale": [0.75, 0.75, 0.75]}, "thirdperson_lefthand": {"rotation": [52, 0, 0], "translation": [0, 2.0, 1.4], "scale": [0.75, 0.75, 0.75]}}
+  "textures": {
+    "material": "overgeared:item/equipment/rock",
+    "particle": "#material"
+  },
+  "display": {
+    "firstperson_righthand": {
+      "rotation": [
+        22,
+        34,
+        -17
+      ],
+      "translation": [
+        -0.6,
+        4.5,
+        1.5
+      ],
+      "scale": [
+        0.79,
+        0.79,
+        0.79
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        22,
+        34,
+        -17
+      ],
+      "translation": [
+        -0.6,
+        4.5,
+        1.5
+      ],
+      "scale": [
+        0.79,
+        0.79,
+        0.79
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        30,
+        16,
+        -10
+      ],
+      "translation": [
+        0,
+        2.0,
+        1.4
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        30,
+        16,
+        -10
+      ],
+      "translation": [
+        0,
+        2.0,
+        1.4
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ]
+    }
+  }
 }

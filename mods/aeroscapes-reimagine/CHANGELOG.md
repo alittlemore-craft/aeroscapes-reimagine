@@ -2,6 +2,15 @@
 
 [Русский](CHANGELOG.ru.md)
 
+## Pack 1.5.0
+
+- Firm Grip, Light Step and Climber each cost 3 Survival points and reduce stamina use for their activity by 10%. The point limit is 64. Ground jumps cost 5 stamina before discounts.
+- The Mods screen now shows icons for Endurance, Sky Fauna, Evasion `0.1.0.alpha.6`, Held Models `0.1.0.alpha.7` and the pack companion.
+- Both sides require Endurance `0.4.0` and Sky Fauna `0.1.0.alpha.6`. Grappling hooks attach to whales and let players climb aboard. Hanging from a ledge interrupts spellcasting and prevents new casts.
+- The sky journal awards 20 XP for each new whale form, a leader and a pod member answering it, and a whale alongside the ship it follows. The original thirteen forms still earn the 200 XP challenge.
+- Whale sightings, previews and photo goals use the biomes available in the world. Removing a habitat mod preserves existing photographs and progress.
+- The LittleTiles chisel settings now open and save without an error.
+
 ## Pack 1.4.8
 
 - The client and server require Endurance `0.3.0` and Sky Fauna `0.1.0.alpha.5`.

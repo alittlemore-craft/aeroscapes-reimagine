@@ -10,6 +10,7 @@ import io.github.alittlemorecraft.sky_fauna.Whales;
 import io.github.mortuusars.exposure.util.ExtraData;
 import io.github.mortuusars.exposure.world.camera.frame.EntityInFrame;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.UUID;
 import java.util.function.Consumer;
 import net.minecraft.commands.CommandSourceStack;
@@ -68,7 +69,28 @@ public final class WhalePreviewRegression {
       preview.setSilent(true);
       dispatcher.execute("aeroscapes_whales show stone", source);
       require(!preview.isSilent(), "Selecting an existing preview restores its native voice");
+      var available =
+          Arrays.stream(WhaleVariant.values()).filter(form -> form.available(level)).toList();
+      var suggestions =
+          dispatcher
+              .getCompletionSuggestions(dispatcher.parse("aeroscapes_whales show ", source))
+              .join()
+              .getList()
+              .stream()
+              .map(suggestion -> suggestion.getText())
+              .toList();
       for (WhaleVariant variety : WhaleVariant.values()) {
+        require(
+            suggestions.contains(variety.id()) == available.contains(variety),
+            "Only installed habitats are suggested: " + variety.id());
+        if (!available.contains(variety)) {
+          try {
+            dispatcher.execute("aeroscapes_whales show " + variety.id(), source);
+            throw new AssertionError("Preview accepted an absent habitat: " + variety.id());
+          } catch (CommandSyntaxException expected) {
+            continue;
+          }
+        }
         SkyWhale previous = preview;
         dispatcher.execute("aeroscapes_whales show " + variety.id(), source);
         id = player.getPersistentData().getCompound(WhalePreviewCommands.MARKER).getUUID("entity");
@@ -102,7 +124,7 @@ public final class WhalePreviewRegression {
       require(
           preview.getVariant() == WhaleVariant.STONE,
           "Next wraps from the final variant to the first");
-      for (int index = 1; index < WhaleVariant.values().length; index++) {
+      for (int index = 1; index < available.size(); index++) {
         dispatcher.execute("aeroscapes_whales next", source);
         preview =
             (SkyWhale)
@@ -112,7 +134,7 @@ public final class WhalePreviewRegression {
                         .getCompound(WhalePreviewCommands.MARKER)
                         .getUUID("entity"));
         require(
-            preview.getVariant() == WhaleVariant.fromIndex(index),
+            preview.getVariant() == available.get(index),
             "Next traverses every variant in the advertised order");
       }
       var stranger =

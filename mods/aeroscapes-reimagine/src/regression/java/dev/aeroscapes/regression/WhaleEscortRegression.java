@@ -12,6 +12,7 @@ import java.util.Objects;
 import java.util.UUID;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Quaterniond;
 import org.joml.Vector3d;
 
 /** Moves the assembled Sable cabin through a fixed course and exercises the native flight step. */
@@ -39,6 +40,7 @@ final class WhaleEscortRegression {
         moveShip(level, ship, new Vec3(0, 0, speed / 20));
         Vec3 rider = ship.boundingBox().toMojang().getCenter().add(0, 3, 0);
         session.player.setPos(rider);
+        if (speed == 2) WhalePhotographyRegression.escort(session.player, ship);
         SkyWhale whale = Objects.requireNonNull(Whales.SKY_WHALE.get().create(level));
         whale.moveTo(rider.x + 36, rider.y - 1, rider.z - 24);
         var goal = new WhaleCompanionGoal(whale);
@@ -61,6 +63,9 @@ final class WhaleEscortRegression {
           session.player.setPos(ship.boundingBox().toMojang().getCenter().add(0, 3, 0));
           require(goal.canContinueToUse(), "Escort quit an eligible moving ship at " + speed);
           Vec3 before = whale.position();
+          require(
+              level.isPositionEntityTicking(whale.blockPosition()),
+              "Escort outside simulation at " + before);
           goal.tick();
           whale.aiStep();
           whale.tickCount++;
@@ -124,7 +129,7 @@ final class WhaleEscortRegression {
 
   private static double cruise(ServerLevel level, Vec3 start) {
     SkyWhale whale = Objects.requireNonNull(Whales.SKY_WHALE.get().create(level));
-    whale.moveTo(start.x, start.y, start.z);
+    whale.moveTo(start, 0, 0);
     whale.setPersistenceRequired();
     whale.getRandom().setSeed(19);
     require(level.addFreshEntity(whale), "Could not place native cruising whale");
@@ -132,6 +137,9 @@ final class WhaleEscortRegression {
     try {
       for (int i = 0; i < speeds.length; i++) {
         Vec3 before = whale.position();
+        require(
+            level.isPositionEntityTicking(whale.blockPosition()),
+            "Cruise outside simulation at " + before);
         level.tickNonPassenger(whale);
         speeds[i] = whale.position().subtract(before).horizontalDistance() * 20;
       }
@@ -140,7 +148,7 @@ final class WhaleEscortRegression {
     }
     Arrays.sort(speeds);
     double cruise = speeds[speeds.length * 3 / 4];
-    require(cruise >= 1.6 && cruise <= 2.6, "Ordinary native drift cruise speed " + cruise);
+    require(Math.abs(cruise - 3.6) < .05, "Ordinary native drift cruise speed " + cruise);
     LogUtils.getLogger()
         .info(
             "Whale native drift: median={}, p75={}, peak={} blocks/s",
@@ -151,11 +159,17 @@ final class WhaleEscortRegression {
   }
 
   private static void moveShip(ServerLevel level, ServerSubLevel ship, Vec3 step) {
+    moveShip(level, ship, step, 0);
+  }
+
+  static void moveShip(ServerLevel level, ServerSubLevel ship, Vec3 step, double yaw) {
     var physics = SubLevelContainer.getContainer(level).physicsSystem();
     ship.updateLastPose();
     var pose = ship.logicalPose();
     var destination = new Vector3d(pose.position()).add(step.x, step.y, step.z);
-    physics.getPipeline().teleport(ship, destination, pose.orientation());
+    physics
+        .getPipeline()
+        .teleport(ship, destination, new Quaterniond(pose.orientation()).rotateY(yaw));
     physics.updatePose(ship);
     ship.updateBoundingBox();
     ship.forceUpdateGlobalBounds();

@@ -1,0 +1,53 @@
+{
+  "parent": "aeroscapes_reimagine:sky_journal/sky_whale",
+  "display": {
+    "icon": {
+      "id": "minecraft:mangrove_roots"
+    },
+    "title": {
+      "translate": "advancements.aeroscapes_reimagine.sky_journal.whale_mangrove.title"
+    },
+    "description": {
+      "translate": "advancements.aeroscapes_reimagine.sky_journal.whale_mangrove.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "whale": {
+      "trigger": "exposure:frame_exposed",
+      "conditions": {
+        "entities_in_frame": [
+          [
+            {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "type": "sky_fauna:sky_whale",
+                "nbt": "{WhaleVariant:\"mangrove\"}",
+                "location": {
+                  "dimension": "minecraft:overworld"
+                }
+              }
+            },
+            {
+              "condition": "minecraft:inverted",
+              "term": {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "nbt": "{Tags:[\"aeroscapes_reimagine.whale_preview\"]}"
+                }
+              }
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 20
+  }
+}

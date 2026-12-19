@@ -55,10 +55,10 @@ final class UtilityEquipmentModels {
           com.google.gson.JsonParser.parseString(
                   """
                   {
-                    "firstperson_righthand": {"rotation": [15, 90, 5], "translation": [1.25, 2.5, 0.5], "scale": [0.6, 0.6, 0.6]},
-                    "firstperson_lefthand": {"rotation": [15, 90, 5], "translation": [1.25, 2.5, 0.5], "scale": [0.6, 0.6, 0.6]},
-                    "thirdperson_righthand": {"rotation": [0, 90, 0], "translation": [0, 1.25, 1.5], "scale": [0.95, 0.95, 0.95]},
-                    "thirdperson_lefthand": {"rotation": [0, 90, 0], "translation": [0, 1.25, 1.5], "scale": [0.95, 0.95, 0.95]}
+                    "firstperson_righthand": {"rotation": [10, 103, 7], "translation": [-3.45, 3.2, 0.5], "scale": [0.6, 0.6, 0.6]},
+                    "firstperson_lefthand": {"rotation": [10, 103, 7], "translation": [-3.45, 3.2, 0.5], "scale": [0.6, 0.6, 0.6]},
+                    "thirdperson_righthand": {"rotation": [0, 100, 0], "translation": [0, 1.25, 1.5], "scale": [0.79, 0.79, 0.79]},
+                    "thirdperson_lefthand": {"rotation": [0, 100, 0], "translation": [0, 1.25, 1.5], "scale": [0.79, 0.79, 0.79]}
                   }
                   """)
               .getAsJsonObject();

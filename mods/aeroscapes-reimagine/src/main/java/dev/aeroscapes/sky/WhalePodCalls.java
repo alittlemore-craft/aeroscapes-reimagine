@@ -8,6 +8,7 @@ import java.util.Comparator;
 import java.util.Deque;
 import java.util.UUID;
 import net.minecraft.server.level.ServerLevel;
+import org.jetbrains.annotations.Nullable;
 
 /** Up to two replies to a pod leader's ordinary call, spaced so each voice can be heard. */
 public final class WhalePodCalls {
@@ -19,6 +20,27 @@ public final class WhalePodCalls {
   private final Deque<UUID> replies = new ArrayDeque<>(2);
   private long nextReply;
   private long nextExchange;
+  private @Nullable UUID answering;
+
+  public interface Participant {
+    WhalePodCalls aeroscapes$podCalls();
+  }
+
+  private static WhalePodCalls calls(SkyWhale whale) {
+    return ((Participant) (Object) whale).aeroscapes$podCalls();
+  }
+
+  public void clearAnswer() {
+    answering = null;
+  }
+
+  static boolean answering(ServerLevel level, SkyWhale whale, SkyWhale leader) {
+    return whale != leader
+        && leader.getUUID().equals(calls(whale).answering)
+        && readyToCall(leader)
+        && canAnswer(level, leader, whale)
+        && whale.songProgress(0.5F) > 0;
+  }
 
   public void afterAmbientCall(SkyWhale leader, ServerLevel level) {
     long time = level.getGameTime();
@@ -55,6 +77,7 @@ public final class WhalePodCalls {
         && canAnswer(level, leader, whale)
         && hasListener(level, whale)) {
       whale.playSound(Whales.AMBIENT.get(), WhaleEncounters.VOICE_VOLUME, 1.05F);
+      calls(whale).answering = leader.getUUID();
       whale.ambientSoundTime = -whale.getAmbientSoundInterval();
     }
   }

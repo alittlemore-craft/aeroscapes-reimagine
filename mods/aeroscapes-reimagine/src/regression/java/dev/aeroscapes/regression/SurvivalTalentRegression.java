@@ -148,7 +148,7 @@ final class SurvivalTalentRegression {
         stamina.maxStamina(), 2000, "The first tick restores racial capacity and purchased ranks");
     close(stamina.stamina(), SAVED_REGULAR, "The first tick retains stamina above base capacity");
     close(stamina.extraStamina(), SAVED_TEMPORARY, "The first tick retains the temporary reserve");
-    close(sprintCost(player), 4.25, "The restored efficiency rank changes actual sprint cost");
+    close(sprintCost(player), 3.825, "Restored movement discounts change actual sprint cost");
     var attachments = player.saveWithoutId(new CompoundTag()).getCompound(ATTACHMENTS);
     require(
         attachments.contains(ENDURANCE_RESERVE, Tag.TAG_COMPOUND)
@@ -332,6 +332,23 @@ final class SurvivalTalentRegression {
               "knockback_2")) {
         buy(player, node);
       }
+      tickStamina(player);
+      close(sprintCost(player), startingCost * 0.85, "Steady Effort reduces sprint cost by 15%");
+      buy(player, "firm_grip");
+      tickStamina(player);
+      close(player.getAttributeValue(StaminaReserve.HOOK_COST), 0.9, "Firm Grip reduces hook cost");
+      close(player.getAttributeValue(StaminaReserve.CLIMB_COST), 1, "Firm Grip excludes ledges");
+      close(sprintCost(player), startingCost * 0.85, "Firm Grip excludes sprinting");
+      buy(player, "light_step");
+      tickStamina(player);
+      close(jumpCost(player, false), 3.825, "A ground jump receives both discounts");
+      close(jumpCost(player, true), 3.825, "A sprint jump pays only once");
+      buy(player, "climber");
+      tickStamina(player);
+      close(
+          player.getAttributeValue(StaminaReserve.CLIMB_COST),
+          0.9,
+          "Climber reduces climbing cost");
       player.doTick();
       require(
           skills.getPointsLeft(player, tree).orElseThrow() == 0,
@@ -342,7 +359,9 @@ final class SurvivalTalentRegression {
           "Recovery talents increase a native resting tick");
       close(stamina.maxStamina(), initialCapacity + 900, "Dwarf stamina talent ceiling");
       close(
-          sprintCost(player), startingCost * 0.85, "Efficiency reduces native running cost by 15%");
+          sprintCost(player),
+          startingCost * 0.85 * 0.9,
+          "Light Step stacks once with Steady Effort");
       Strike strengthened = strike(level, player);
       close(strengthened.primary(), ordinary.primary() + 2, "Strength raises primary sword damage");
       close(strengthened.sweep(), ordinary.sweep(), "Strength preserves the native sweep ratio");
@@ -367,6 +386,20 @@ final class SurvivalTalentRegression {
     } finally {
       attacker.discard();
     }
+  }
+
+  private static double jumpCost(ServerPlayer player, boolean sprinting) {
+    var stamina = StaminaReserve.get(player);
+    stamina.setStamina(100);
+    player.setOnGround(true);
+    player.setSprinting(sprinting);
+    player.jumpFromGround();
+    player.setOnGround(false);
+    tickStamina(player);
+    player.setSprinting(false);
+    player.setDeltaMovement(Vec3.ZERO);
+    player.setOnGround(true);
+    return 100 - stamina.stamina();
   }
 
   private static double sprintCost(ServerPlayer player) {
@@ -457,7 +490,7 @@ final class SurvivalTalentRegression {
             .findFirst()
             .orElseThrow();
     require(
-        row.paid() == SurvivalProgression.POINT_CAP && row.loss() == 5,
+        row.paid() == SurvivalProgression.POINT_CAP && row.loss() == 6,
         "Redistribution quotes the Survival pool");
     require(
         TalentRefunds.apply(player, current, overlaps, current, preview, () -> true),
@@ -465,7 +498,7 @@ final class SurvivalTalentRegression {
     var skills = SkillsMod.getInstance();
     var tree = SurvivalProgression.CATEGORY;
     require(
-        skills.getPointsLeft(player, tree).orElseThrow() == SurvivalProgression.POINT_CAP - 5,
+        skills.getPointsLeft(player, tree).orElseThrow() == SurvivalProgression.POINT_CAP - 6,
         "Redistribution temporarily deducts only the loss");
     tickStamina(player);
     close(
@@ -474,11 +507,14 @@ final class SurvivalTalentRegression {
     close(stamina.extraStamina(), 50, "Refund preserves the separate temporary reserve");
     close(restingRecovery(player), 20, "Refund removes the native resting recovery bonus");
     close(sprintCost(player), 5, "Refund removes the stamina discount");
+    close(jumpCost(player, false), 5, "Refund retains the pack jump cost");
+    close(player.getAttributeValue(StaminaReserve.HOOK_COST), 1, "Refund removes Firm Grip");
+    close(player.getAttributeValue(StaminaReserve.CLIMB_COST), 1, "Refund removes Climber");
     player.doTick();
     close(player.getHealth(), player.getMaxHealth(), "Refund clamps health to the reduced cap");
     SurvivalProgression.awardPractice(player, 3_000);
     require(
-        skills.getPointsLeft(player, tree).orElseThrow() == SurvivalProgression.POINT_CAP - 4,
+        skills.getPointsLeft(player, tree).orElseThrow() == SurvivalProgression.POINT_CAP - 5,
         "Fresh practice restores a deducted point even at maximum level");
   }
 

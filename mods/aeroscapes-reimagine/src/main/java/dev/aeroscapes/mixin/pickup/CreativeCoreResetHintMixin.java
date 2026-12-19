@@ -9,7 +9,9 @@ import team.creative.creativecore.common.config.gui.GuiConfigControl;
 @Mixin(value = GuiConfigControl.class, remap = false)
 public abstract class CreativeCoreResetHintMixin {
   @ModifyArg(
-      method = "<init>",
+      method =
+          "<init>(Lteam/creative/creativecore/common/config/key/ConfigKeyType;"
+              + "Lteam/creative/creativecore/Side;Ljava/lang/String;Ljava/lang/String;IZ)V",
       at =
           @At(
               value = "INVOKE",

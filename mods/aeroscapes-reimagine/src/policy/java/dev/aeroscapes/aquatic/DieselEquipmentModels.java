@@ -130,7 +130,7 @@ final class DieselEquipmentModels {
 
   private static JsonObject display(String item) {
     boolean lighter = item.startsWith("lighter"), bag = item.startsWith("track_layers_bag");
-    double scale = lighter ? .27 : bag ? .65 : item.equals("hammer") ? .8 : .65;
+    double scale = lighter ? .37 : bag ? .65 : item.equals("hammer") ? .8 : .65;
     JsonObject display = new JsonObject();
     for (String context :
         List.of(
@@ -140,7 +140,8 @@ final class DieselEquipmentModels {
             "thirdperson_lefthand")) {
       boolean left = context.endsWith("lefthand");
       JsonObject transform = new JsonObject();
-      transform.add("rotation", vector(0, item.equals("hammer") ? left ? -90 : 90 : 0, 0));
+      transform.add(
+          "rotation", vector(0, lighter ? -12 : item.equals("hammer") ? left ? -90 : 90 : 0, 0));
       transform.add("scale", vector(scale, scale, scale));
       display.add(context, transform);
     }
@@ -152,7 +153,13 @@ final class DieselEquipmentModels {
                 : item.startsWith("wire_cutters")
                     ? new Vector3f(7, 4, 8)
                     : new Vector3f(8, 3.5f, 8);
-    HeldItemModels.anchorHeld(display, grip, new Vector3f(0, bag ? -3.2f : -1, 1));
+    HeldItemModels.anchorHeld(display, grip, new Vector3f(0, bag ? -3.2f : lighter ? .35f : -1, 1));
+    if (lighter) {
+      JsonObject first = new JsonObject();
+      for (var entry : display.entrySet())
+        if (entry.getKey().startsWith("firstperson")) first.add(entry.getKey(), entry.getValue());
+      HeldItemModels.anchorHeld(first, grip, new Vector3f(0, 3.5f, 1));
+    }
     return display;
   }
 

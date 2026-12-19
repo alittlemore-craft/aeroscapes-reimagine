@@ -60,6 +60,7 @@ public final class WhaleEncounterRegression {
             Vec3.atCenterOf(center),
             null)) {
       session.player.setGameMode(GameType.SURVIVAL);
+      WhalePhotographyRegression.forms(session.player);
       level.setBlockAndUpdate(floor, Blocks.STONE.defaultBlockState());
       session.player.setYRot(0);
       require(
@@ -130,10 +131,14 @@ public final class WhaleEncounterRegression {
     require(level != null && level.dimension() == Level.END, "Expected the native End");
     verifyEndHabitat(level, "betterend:crystal_mountains", WhaleVariant.END_CRYSTAL);
     verifyEndHabitat(level, "betterend:foggy_mushroomland", WhaleVariant.END_FUNGAL);
+    verifyEndHabitat(level, "betterend:ice_starfield", WhaleVariant.ICE_STARFIELD);
+    verifyEndHabitat(level, "betterend:umbrella_jungle", WhaleVariant.UMBRELLA);
+    verifyEndHabitat(level, "betterend:amber_land", WhaleVariant.AMBER);
     LOGGER.info("End whale regression passed: seed={}", level.getSeed());
   }
 
   private static void verifyEndHabitat(ServerLevel level, String id, WhaleVariant expected) {
+    if (!expected.available(level)) return;
     var habitat = ResourceKey.create(Registries.BIOME, ResourceLocation.parse(id));
     var origin = findEndObserver(level, habitat, expected);
     loadAround(level, origin, 6);
@@ -148,6 +153,7 @@ public final class WhaleEncounterRegression {
             null)) {
       var player = session.player;
       player.setGameMode(GameType.SURVIVAL);
+      if (expected == WhaleVariant.END_CRYSTAL) WhalePhotographyRegression.forms(player);
       var event = new LevelTickEvent.Post(() -> true, level);
       data.setGameTime(1);
       WhaleEncounters.onLevelTick(event);
@@ -201,31 +207,48 @@ public final class WhaleEncounterRegression {
 
   private static BlockPos findEndObserver(
       ServerLevel level, ResourceKey<Biome> habitat, WhaleVariant expected) {
-    var located =
-        level.findClosestBiome3d(
-            holder -> holder.is(habitat), new BlockPos(1536, 64, 0), 4800, 64, 16);
-    require(located != null, "Missing native End habitat " + habitat.location());
-    var center = located.getFirst();
-    for (BlockPos column :
-        BlockPos.betweenClosed(center.offset(-48, 0, -48), center.offset(48, 0, 48))) {
-      if ((column.getX() & 7) != 0 || (column.getZ() & 7) != 0) continue;
-      level.getChunk(column);
-      int surface =
-          level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column.getX(), column.getZ());
-      if (surface <= level.getMinBuildHeight() || surface + 70 >= level.getMaxBuildHeight())
-        continue;
-      var observer = column.atY(surface + 27);
-      if (WhaleHabitats.endAt(level, observer, null) == expected) return observer;
+    var chunks = level.getChunkSource();
+    var source = chunks.getGenerator().getBiomeSource();
+    var sampler = chunks.randomState().sampler();
+    var random = RandomSource.create(79119L);
+    int inspected = 0;
+    // Probe one elevation at separated chunk centers, then inspect only matching terrain.
+    for (int sample = 0; sample < 8192 && inspected < 12; sample++) {
+      int cx = random.nextInt(1500) - 750;
+      int cz = random.nextInt(1500) - 750;
+      if (cx * cx + cz * cz < 82 * 82) continue;
+      if (!source.getNoiseBiome(cx * 4 + 2, 16, cz * 4 + 2, sampler).is(habitat)) continue;
+      inspected++;
+      level.getChunk(cx, cz);
+      // Ice stars can supply the only surface. A pre-decoration height would miss them.
+      for (int dx = 0; dx < 16; dx += 2) {
+        for (int dz = 0; dz < 16; dz += 2) {
+          int x = cx * 16 + dx;
+          int z = cz * 16 + dz;
+          int surface = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+          if (surface <= level.getMinBuildHeight() || surface + 70 >= level.getMaxBuildHeight())
+            continue;
+          var observer = new BlockPos(x, surface + 27, z);
+          if (level.getBiome(observer.below(28)).is(habitat)
+              && WhaleHabitats.endAt(level, observer, null) == expected) return observer;
+        }
+      }
     }
     throw new IllegalStateException(
-        "Missing finished ground for " + habitat.location() + " near " + center);
+        "No finished ground for "
+            + habitat.location()
+            + " in "
+            + inspected
+            + " matching chunks, seed="
+            + level.getSeed());
   }
 
   public static void verifyNether(ServerLevel level) {
     require(level != null && level.dimension() == Level.NETHER, "Expected ordinary Nether level");
     Set<BlockPos> inspected = new HashSet<>();
+    Set<BlockPos> lakes = new HashSet<>();
     for (int location = 0; location < 12; location++) {
-      var site = findLavaSite(level, inspected);
+      var site = findLavaSite(level, inspected, lakes);
       inspected.add(site.shore());
       if (verifyLavaSite(level, site)) return;
     }
@@ -239,11 +262,7 @@ public final class WhaleEncounterRegression {
     long originalTime = data.getGameTime();
     try (var session =
         TestShipPlayerSession.create(
-            level,
-            UUID.fromString("4f51d2ac-e458-4c29-8c75-9a4eb8cd3545"),
-            "NetherWhales",
-            Vec3.atBottomCenterOf(site.shore()),
-            null)) {
+            level, UUID.randomUUID(), "NetherWhales", Vec3.atBottomCenterOf(site.shore()), null)) {
       var player = session.player;
       player.setGameMode(GameType.SURVIVAL);
       player.setYRot(site.yaw());
@@ -305,6 +324,7 @@ public final class WhaleEncounterRegression {
           site.shore(),
           site.yaw(),
           lava.blockPosition());
+      WhalePhotographyRegression.forms(player);
       return true;
     } finally {
       for (var whale : whales(level, site.shore())) whale.discard();
@@ -312,7 +332,8 @@ public final class WhaleEncounterRegression {
     }
   }
 
-  private static LavaSite findLavaSite(ServerLevel level, Set<BlockPos> inspected) {
+  private static LavaSite findLavaSite(
+      ServerLevel level, Set<BlockPos> inspected, Set<BlockPos> lakes) {
     int surface = level.getChunkSource().getGenerator().getSeaLevel() - 1;
     var probe = Whales.SKY_WHALE.get().create(level);
     require(probe != null, "Native whale geometry is available");
@@ -328,6 +349,8 @@ public final class WhaleEncounterRegression {
               var lake = new BlockPos((x << 4) + dx, surface, (z << 4) + dz);
               if (!chunk.getBlockState(lake).is(Blocks.LAVA)
                   || !chunk.getBlockState(lake.above(12)).isAir()) continue;
+              // A narrow opening can have many banks but only one viable approach.
+              if (lakes.stream().anyMatch(previous -> previous.distSqr(lake) < 24 * 24)) continue;
               loadAround(level, lake, 2);
               if (!WhaleHabitats.lavaLake(level, lake)) continue;
               fullLakes++;
@@ -335,6 +358,7 @@ public final class WhaleEncounterRegression {
               if (found != null) {
                 LOGGER.info(
                     "Nether natural lake {} after checking {} finished lakes", lake, fullLakes);
+                lakes.add(lake);
                 return found;
               }
             }
@@ -437,7 +461,13 @@ public final class WhaleEncounterRegression {
     for (var form : WhaleVariant.values()) {
       whale.setVariant(form);
       restored.load(whale.saveWithoutId(new net.minecraft.nbt.CompoundTag()));
-      require(restored.getVariant() == form, "Every ecological form survives native save/load");
+      require(
+          restored.getVariant() == (form.available(level) ? form : WhaleVariant.STONE)
+              && restored
+                  .saveWithoutId(new CompoundTag())
+                  .getString(SkyWhale.VARIANT_TAG)
+                  .equals(form.id()),
+          "Saved identity survives even when the habitat is unavailable: " + form.id());
       require(
           !WhaleAnatomy.clearance(form, Vec3.ZERO, 0, 1).isEmpty(),
           "Every saved form has ecological appearance bounds");
@@ -471,6 +501,9 @@ public final class WhaleEncounterRegression {
         "The native whale accepts an ordinary direct hit");
     require(whale.isRetreating(), "A struck whale starts a brief retreat");
     for (int tick = 0; tick < 110; tick++) {
+      require(
+          level.isPositionEntityTicking(whale.blockPosition()),
+          "Retreat outside simulation at " + whale.position());
       whale.tickCount++;
       whale.aiStep();
       require(whale.getTarget() == null, "A whale never acquires the attacker as a target");

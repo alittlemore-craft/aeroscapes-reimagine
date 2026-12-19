@@ -80,14 +80,13 @@ public final class ConstructionPlacementTest {
             "minecraft:wooden_sword",
             "minecraft:stone_axe",
             "littletiles:saw",
-            "littletiles:wrench",
-            "littletiles:measure_tape",
             "littletiles:glove",
             "hapi:creature_net",
             "createdieselgenerators:track_layers_bag"))
       require(
           !HeldEquipmentGrip.hasPalmGrip(ResourceLocation.parse(id)),
           "Unselected attachment retained: " + id);
+    compactToolContact(assets);
     JsonObject previews = new JsonObject();
     for (String item :
         List.of("paint_brush", "bag", "saw", "wrench", "measure_tape", "chisel", "glove")) {
@@ -154,6 +153,120 @@ public final class ConstructionPlacementTest {
     System.out.println(
         "Construction placement: scoped palm selection, native hand contact, selected Punchy"
             + " contexts, forward tape and native net pouch direction passed");
+  }
+
+  @SuppressWarnings("deprecation") // Use Minecraft's mirrored ItemTransform for the shipped model.
+  private static void compactToolContact(Path assets) throws IOException {
+    // Pick a point on the grip, case or loop in model pixels, then test it in arm space.
+    var grips =
+        Map.ofEntries(
+            Map.entry("littletiles:hammer", 6f),
+            Map.entry("littletiles:chisel", 4f),
+            Map.entry("littletiles:wrench", 4f),
+            Map.entry("littletiles:measure_tape", 5f),
+            Map.entry("overgeared:knappable_rock", 7f),
+            Map.entry("agricraft:clipper", 5.4f),
+            Map.entry("agricraft:iron_rake", 4.5f),
+            Map.entry("agricraft:wooden_rake", 4.5f),
+            Map.entry("agricraft:trowel", 4.5f),
+            Map.entry("agricraft:trowel_plant", 4.5f),
+            Map.entry("rsgauges:switchlink_pearl", 6.5f),
+            Map.entry("irons_spellbooks:cinderous_soulcaller", 11f),
+            Map.entry("createdieselgenerators:lighter", 2.5f));
+    JsonArray frames;
+    try (var stream =
+        ConstructionPlacementTest.class.getResourceAsStream("/held-arm-frames.json")) {
+      if (stream == null) throw new IOException("Missing recorded arm frames");
+      frames =
+          JsonParser.parseReader(
+                  new java.io.InputStreamReader(stream, java.nio.charset.StandardCharsets.UTF_8))
+              .getAsJsonArray();
+    }
+    // The recorded frames miss the high part of the punch. Force the pivot inside the view.
+    for (int fov : List.of(60, 70, 90)) {
+      float projectionY = 1f / (float) Math.tan(Math.toRadians(fov / 2.0));
+      var raised = new Matrix4f().translation(-3, 4, -10).rotateX(.5f);
+      var expected = new Matrix4f(raised);
+      HeldEquipmentGrip.anchorShoulder(raised, projectionY);
+      require(raised.m31() * projectionY > -raised.m32(), "Exposed shoulder at FOV " + fov);
+      require(raised.equals(expected.m31(raised.m31())), "Keep the arm rotation, depth and side");
+    }
+    for (var key :
+        List.of(
+            "agricraft:journal", "quark:bottled_cloud", "irons_spellbooks:cinderous_soulcaller")) {
+      var id = ResourceLocation.parse(key);
+      require(HeldEquipmentGrip.raisedCarry(id), "Raised carry: " + key);
+      float lift = key.startsWith("irons_spellbooks:") ? .18f : .21f;
+      for (int index = 0; index < frames.size(); index++) {
+        var frame = HeldViewport.fromRows(frames.get(index).getAsJsonArray());
+        frame.m31(frame.m31() - 16 * lift);
+        var original = new Matrix4f(frame);
+        float projection = 1f / (float) Math.tan(Math.toRadians(35));
+        HeldEquipmentGrip.anchorShoulder(frame, projection);
+        require(frame.m31() * projection >= -frame.m32(), "Shoulder above the lower edge: " + key);
+        if (index == 0 || index == 2)
+          require(frame.equals(original), "Unchanged resting grip: " + key);
+      }
+    }
+    for (var grip : grips.entrySet()) {
+      var id = ResourceLocation.parse(grip.getKey());
+      var item = id.getPath().equals("trowel_plant") ? id.withPath("trowel") : id;
+      var source =
+          read(
+              assets.resolve(
+                  id.getNamespace() + "/models/item/equipment/held/" + id.getPath() + ".json"));
+      var model = handModel(source);
+      var faces =
+          source.has("elements")
+              ? physicalCuboids(source, assets, id.getPath())
+              : VanillaEquipmentModelTest.bakeObj(
+                  source, assets, id.getPath().equals("hammer") ? "head" : null);
+      require(!faces.isEmpty(), "Missing tool surface: " + id);
+      require(HeldEquipmentGrip.hasPalmGrip(item), "Moving palm attachment: " + id);
+      for (boolean slim : new boolean[] {false, true}) {
+        var body =
+            LayerDefinition.create(PlayerModel.createMesh(CubeDeformation.NONE, slim), 64, 64)
+                .bakeRoot();
+        for (boolean left : new boolean[] {false, true}) {
+          var arm = body.getChild(left ? "left_arm" : "right_arm");
+          var context =
+              HeldEquipmentGrip.punchyDisplay(
+                  item,
+                  left
+                      ? ItemDisplayContext.THIRD_PERSON_LEFT_HAND
+                      : ItemDisplayContext.THIRD_PERSON_RIGHT_HAND,
+                  left,
+                  true,
+                  false);
+          for (int index = 0; index < frames.size(); index++) {
+            var frame = HeldViewport.fromRows(frames.get(index).getAsJsonArray());
+            var root = new Matrix4f().rotateZ((float) Math.PI);
+            var held = HeldEquipmentGrip.palm(item, root, frame, left, slim);
+            model.getTransforms().getTransform(context).apply(left, held);
+            if (index == (left ? 0 : 2)) {
+              // Handles may extend below the fist. Keep the working part in the idle viewport.
+              float cutoff =
+                  id.getNamespace().equals("agricraft") || source.has("elements")
+                      ? grip.getValue() / 16
+                      : Float.NEGATIVE_INFINITY;
+              checkViewport(id.toString(), faces, held.last().pose(), cutoff);
+            }
+            if (slim) root.translate((left ? 1f : -1f) * .5f / 16, 0, 0);
+            frame.m30(frame.m30() / 16).m31(frame.m31() / 16).m32(frame.m32() / 16);
+            var contact =
+                root.mul(frame)
+                    .invert()
+                    .mul(held.last().pose())
+                    .transformPosition(new Vector3f(0, (grip.getValue() - 8) / 16, 0));
+            boolean[] inside = new boolean[1];
+            arm.visit(
+                new PoseStack(),
+                (pose, path, cubeIndex, cube) -> inside[0] |= contains(cube, contact));
+            require(inside[0] && contact.y >= 6f / 16, "Grip left the fist: " + id + " " + contact);
+          }
+        }
+      }
+    }
   }
 
   private static void engineeringModels(Path assets, JsonObject previews)
@@ -235,6 +348,12 @@ public final class ConstructionPlacementTest {
     boolean castingNet = item.equals("casting_net") || item.equals("casting_net_full");
     boolean lunchbox = item.equals("lunchbox");
     boolean palm = castingNet || lunchbox || item.equals("paint_brush") || item.equals("bag");
+    var tool =
+        switch (item) {
+          case "measure_tape", "chisel", "wrench" -> ResourceLocation.parse("littletiles:" + item);
+          case "switchlink_pearl" -> ResourceLocation.parse("rsgauges:switchlink_pearl");
+          default -> null;
+        };
     Map<String, Matrix4f> classicItemPoses = new LinkedHashMap<>();
     for (boolean left : new boolean[] {false, true})
       for (boolean slim : new boolean[] {false, true})
@@ -269,11 +388,13 @@ public final class ConstructionPlacementTest {
                       ? ItemDisplayContext.FIRST_PERSON_RIGHT_HAND
                       : ItemDisplayContext.THIRD_PERSON_RIGHT_HAND);
           PoseStack held =
-              palm
-                  ? HeldEquipmentGrip.palm(entryRoot, frame, left, slim)
-                  : neutralPunchy(explicitArm.last().pose(), left, kind);
+              tool != null
+                  ? HeldEquipmentGrip.palm(tool, entryRoot, frame, left, slim)
+                  : palm
+                      ? HeldEquipmentGrip.palm(entryRoot, frame, left, slim)
+                      : neutralPunchy(explicitArm.last().pose(), left, kind);
           model.getTransforms().getTransform(context).apply(left, held);
-          if (!palm) {
+          if (!palm && tool == null) {
             String key = left + "/" + index;
             if (!slim) classicItemPoses.put(key, new Matrix4f(held.last().pose()));
             else
@@ -330,7 +451,7 @@ public final class ConstructionPlacementTest {
             }
             attachment.addProperty(
                 "consumer",
-                palm
+                palm || tool != null
                     ? "live-palm bridge; recorded arm frame"
                     : "Punchy neutral native grip+" + kind.name() + " tuning; recorded arm frame");
             attachment.add("item", matrix(held.last().pose()));
@@ -372,23 +493,33 @@ public final class ConstructionPlacementTest {
 
   private static void castingNetCamera(List<VanillaEquipmentModelTest.Face> hem, JsonArray poses) {
     require(!hem.isEmpty(), "The net has a visible weighted hem");
-    double vertical = Math.tan(Math.toRadians(35)), horizontal = vertical * 16 / 9;
     for (var pose : poses) {
       JsonArray rows = pose.getAsJsonObject().getAsJsonArray("item");
       Matrix4f transform = new Matrix4f();
       for (int row = 0; row < 4; row++)
         for (int column = 0; column < 4; column++)
           transform.set(column, row, rows.get(row).getAsJsonArray().get(column).getAsFloat());
-      for (var face : hem)
-        for (var vertex : face.vertices()) {
-          var point = transform.transformPosition(new Vector3f(vertex).sub(.5f, .5f, .5f));
-          require(
-              point.z < 0
-                  && Math.abs(point.y) < -point.z * vertical
-                  && Math.abs(point.x) < -point.z * horizontal,
-              "The casting net's hem stays inside the recorded neutral first-person viewport");
-        }
+      checkViewport("casting net hem", hem, transform, Float.NEGATIVE_INFINITY);
     }
+  }
+
+  private static void checkViewport(
+      String name, List<VanillaEquipmentModelTest.Face> faces, Matrix4f transform, float minimumY) {
+    double vertical = Math.tan(Math.toRadians(35)), horizontal = vertical * 16 / 9;
+    boolean checked = false;
+    for (var face : faces) {
+      for (var vertex : face.vertices()) {
+        if (vertex.y() < minimumY) continue;
+        checked = true;
+        var point = transform.transformPosition(new Vector3f(vertex).sub(.5f, .5f, .5f));
+        require(
+            point.z < 0
+                && Math.abs(point.y) < -point.z * vertical
+                && Math.abs(point.x) < -point.z * horizontal,
+            "Outside the recorded neutral first-person viewport: " + name + " " + point);
+      }
+    }
+    require(checked, "No working surface: " + name);
   }
 
   private static void bagCarry(

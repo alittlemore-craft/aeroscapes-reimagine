@@ -64,6 +64,18 @@
       [
         "knockback_1",
         "knockback_2"
+      ],
+      [
+        "stamina_efficiency",
+        "firm_grip"
+      ],
+      [
+        "stamina_efficiency",
+        "light_step"
+      ],
+      [
+        "stamina_efficiency",
+        "climber"
       ]
     ]
   }

@@ -21,11 +21,6 @@ public final class WhaleHabitats {
   private static final ResourceKey<Biome> FLOODED_DELTAS =
       ResourceKey.create(Registries.BIOME, ResourceLocation.parse("betternether:flooded_deltas"));
 
-  private static final ResourceKey<Biome> CRYSTAL_MOUNTAINS =
-      ResourceKey.create(Registries.BIOME, ResourceLocation.parse("betterend:crystal_mountains"));
-  private static final ResourceKey<Biome> FOGGY_MUSHROOMLAND =
-      ResourceKey.create(Registries.BIOME, ResourceLocation.parse("betterend:foggy_mushroomland"));
-
   private WhaleHabitats() {}
 
   public static WhaleVariant at(ServerLevel level, BlockPos position) {
@@ -53,13 +48,16 @@ public final class WhaleHabitats {
     if (position.getY() >= 256 && surface == null) return WhaleVariant.SNOW;
     var habitat = surface == null ? position : surface;
     var biome = level.getBiome(habitat);
+    var form = WhaleVariant.forBiome(biome);
+    if (form != null && !form.isEndForm() && !form.isNetherForm() && form.available(level))
+      return form;
     var biomeId = biome.unwrapKey().map(key -> key.location().getPath()).orElse("");
     var state = level.getBlockState(habitat);
     var blockId = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
     if (blockId.contains("basalt") || biomeId.contains("basalt")) return WhaleVariant.BASALT;
     if (blockId.contains("dripstone") || biomeId.contains("dripstone"))
       return WhaleVariant.DRIPSTONE;
-    if (blockId.contains("chalk")) return WhaleVariant.CHALK;
+    if (blockId.contains("chalk") && WhaleVariant.CHALK.available(level)) return WhaleVariant.CHALK;
     if (blockId.contains("granite") || biomeId.contains("granite")) return WhaleVariant.GRANITE;
     if (biomeId.contains("mushroom")
         || state.is(Blocks.MYCELIUM)
@@ -85,10 +83,8 @@ public final class WhaleHabitats {
       surface = level.getBlockState(ground).canOcclude() ? ground : surfaceBelow(level, observer);
     }
     if (surface == null) return null;
-    var biome = level.getBiome(surface);
-    if (biome.is(CRYSTAL_MOUNTAINS)) return WhaleVariant.END_CRYSTAL;
-    if (biome.is(FOGGY_MUSHROOMLAND)) return WhaleVariant.END_FUNGAL;
-    return null;
+    var form = WhaleVariant.forBiome(level.getBiome(surface));
+    return form != null && form.isEndForm() && form.available(level) ? form : null;
   }
 
   /** The uninterrupted air column connects a Nether encounter to the habitat below it. */
@@ -101,11 +97,13 @@ public final class WhaleHabitats {
       if (state.isAir()) continue;
       if (state.getFluidState().is(FluidTags.LAVA) && lavaLake(level, cursor))
         return WhaleVariant.LAVA;
+      var biome = level.getBiome(cursor);
+      var form = WhaleVariant.forBiome(biome);
+      if (form != null && form.isNetherForm() && form.available(level)) return form;
       if (state.is(Blocks.BASALT) || state.is(Blocks.SMOOTH_BASALT)) return WhaleVariant.BASALT;
-      if (state.is(Blocks.BLACKSTONE)) {
-        var biome = level.getBiome(cursor);
-        if (biome.is(Biomes.BASALT_DELTAS) || biome.is(FLOODED_DELTAS)) return WhaleVariant.BASALT;
-      }
+      if (state.is(Blocks.BLACKSTONE)
+          && (biome.is(Biomes.BASALT_DELTAS) || biome.is(FLOODED_DELTAS)))
+        return WhaleVariant.BASALT;
       return null;
     }
     return null;

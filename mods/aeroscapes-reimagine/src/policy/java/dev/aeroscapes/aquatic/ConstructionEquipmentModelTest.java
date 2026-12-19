@@ -86,38 +86,40 @@ public final class ConstructionEquipmentModelTest {
     Path assets = models.getParent().getParent().getParent();
     JsonObject brush = read(models.resolve("equipment/held/paint_brush.json"));
     var faces = ConstructionIconRenderingTest.heldFaces(assets, "paint_brush");
-    JsonObject bundle = part(brush, "bristles");
-    var bristles = faces.stream().filter(face -> inPart(face, bundle)).toList();
-    require(!bristles.isEmpty(), "The actual native bake retains the complete bristle bundle");
-    require(
-        bristles.stream()
-            .allMatch(
-                face ->
-                    face.tint() == 1
-                        && face.texture().equals("littletiles:item/paint_brush_overlay")),
-        "Every bristle surface uses the native selected-color overlay, not ferrule material");
-    double[] lengths = new double[3];
-    for (int axis = 0; axis < 3; axis++)
-      lengths[axis] =
-          bundle.getAsJsonArray("to").get(axis).getAsDouble()
-              - bundle.getAsJsonArray("from").get(axis).getAsDouble();
-    double expectedArea =
-        2 * (lengths[0] * lengths[1] + lengths[0] * lengths[2] + lengths[1] * lengths[2]);
-    double tintedArea =
-        bristles.stream().mapToDouble(ConstructionEquipmentModelTest::area).sum() * 256;
-    require(
-        Math.abs(tintedArea - expectedArea) < .0001,
-        "Selected paint covers the whole authored bristle surface, not only a tip strip");
-    material(
-        bristles,
-        (int color) -> {
-          int red = color >> 16 & 255, green = color >> 8 & 255, blue = color & 255;
-          return red >= 220
-              && green >= 220
-              && blue >= 220
-              && Math.max(red, Math.max(green, blue)) - Math.min(red, Math.min(green, blue)) <= 8;
-        },
-        "Native pale bristle material stays opaque and separate from the darker ferrule");
+    for (int i = 0; i < 5; i++) {
+      JsonObject bundle = part(brush, "bristles_" + i);
+      var bristles = faces.stream().filter(face -> inPart(face, bundle)).toList();
+      require(!bristles.isEmpty(), "The actual native bake retains the complete bristle bundle");
+      require(
+          bristles.stream()
+              .allMatch(
+                  face ->
+                      face.tint() == 1
+                          && face.texture().equals("littletiles:item/paint_brush_overlay")),
+          "Every bristle surface uses the native selected-color overlay, not ferrule material");
+      double[] lengths = new double[3];
+      for (int axis = 0; axis < 3; axis++)
+        lengths[axis] =
+            bundle.getAsJsonArray("to").get(axis).getAsDouble()
+                - bundle.getAsJsonArray("from").get(axis).getAsDouble();
+      double expectedArea =
+          2 * (lengths[0] * lengths[1] + lengths[0] * lengths[2] + lengths[1] * lengths[2]);
+      double tintedArea =
+          bristles.stream().mapToDouble(ConstructionEquipmentModelTest::area).sum() * 256;
+      require(
+          Math.abs(tintedArea - expectedArea) < .0001,
+          "Selected paint covers the whole authored bristle surface, not only a tip strip");
+      material(
+          bristles,
+          (int color) -> {
+            int red = color >> 16 & 255, green = color >> 8 & 255, blue = color & 255;
+            return red >= 220
+                && green >= 220
+                && blue >= 220
+                && Math.max(red, Math.max(green, blue)) - Math.min(red, Math.min(green, blue)) <= 8;
+          },
+          "Native pale bristle material stays opaque and separate from the darker ferrule");
+    }
     var ferrule = faces.stream().filter(face -> inPart(face, part(brush, "ferrule"))).toList();
     require(
         !ferrule.isEmpty()

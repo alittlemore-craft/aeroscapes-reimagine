@@ -21,11 +21,29 @@ public final class HeldEquipmentGrip {
 
   private HeldEquipmentGrip() {}
 
+  public static boolean raisedCarry(ResourceLocation item) {
+    return switch (item.getNamespace()) {
+      case "agricraft" -> item.getPath().equals("journal");
+      case "quark" -> item.getPath().equals("bottled_cloud");
+      case "irons_spellbooks" -> item.getPath().equals("cinderous_soulcaller");
+      default -> false;
+    };
+  }
+
+  public static void anchorShoulder(Matrix4f frame, float projectionY) {
+    // The raised carry offset also lifts the shoulder during a punch. Keep the pivot
+    // below the view before Punchy shares the same pixel-space frame with the grip.
+    if (projectionY > 0 && frame.m32() < 0) {
+      frame.m31(Math.max(frame.m31(), -frame.m32() / projectionY + 1));
+    }
+  }
+
   public static boolean usesPalm(ResourceLocation id) {
     return HeldModelsMod.isEnabled(id) && hasPalmGrip(id);
   }
 
   public static boolean hasPalmGrip(ResourceLocation id) {
+    if (handTool(id)) return true;
     return switch (id.getNamespace()) {
       case "minecraft" -> id.getPath().equals("brush");
       case "littletiles" -> id.getPath().equals("paint_brush") || id.getPath().equals("bag");
@@ -36,6 +54,26 @@ public final class HeldEquipmentGrip {
           };
       case "spawn" -> id.getPath().equals("casting_net");
       case "nutritionalbalance" -> id.getPath().equals("lunchbox");
+      default -> false;
+    };
+  }
+
+  private static boolean handTool(ResourceLocation item) {
+    return switch (item.getNamespace()) {
+      case "littletiles" ->
+          switch (item.getPath()) {
+            case "measure_tape", "hammer", "chisel", "wrench" -> true;
+            default -> false;
+          };
+      case "overgeared" -> item.getPath().equals("knappable_rock");
+      case "agricraft" ->
+          switch (item.getPath()) {
+            case "clipper", "iron_rake", "wooden_rake", "trowel" -> true;
+            default -> false;
+          };
+      case "rsgauges" -> item.getPath().equals("switchlink_pearl");
+      case "irons_spellbooks" -> item.getPath().equals("cinderous_soulcaller");
+      case "createdieselgenerators" -> item.getPath().equals("lighter");
       default -> false;
     };
   }
@@ -54,7 +92,7 @@ public final class HeldEquipmentGrip {
       boolean refined) {
     // Punchy normally requests the third-person model even from the player's own camera.
     boolean separate = studyScroll(item) || refined && separateRefinedDisplay(item);
-    if (!separate && !atPalm) return original;
+    if (!separate && (!atPalm || handTool(item))) return original;
     return left
         ? ItemDisplayContext.FIRST_PERSON_LEFT_HAND
         : ItemDisplayContext.FIRST_PERSON_RIGHT_HAND;
@@ -143,6 +181,30 @@ public final class HeldEquipmentGrip {
     result.mulPose(base.last().pose());
     result.translate(0, (scroll ? -2.1f : -2.5f) / 16, scroll ? 0 : 1f / 16);
     return result;
+  }
+
+  public static PoseStack palm(
+      ResourceLocation item, Matrix4fc root, Matrix4fc arm, boolean left, boolean slim) {
+    var pose = palm(root, arm, left, slim);
+    if (!handTool(item)) return pose;
+    // Seat short handles on the fist while leaving the working end above it.
+    float side = left ? 1 : -1;
+    switch (item.getPath()) {
+      case "hammer" -> {
+        pose.translate(side * .6f / 16, 1.38f / 16, -2.6f / 16);
+        pose.mulPose(Axis.ZP.rotationDegrees(-30 * side));
+        pose.scale(.92f, .92f, .92f);
+      }
+      case "measure_tape" -> pose.translate(side * .35f / 16, .5f / 16, -1.65f / 16);
+      case "knappable_rock" -> pose.translate(side * .55f / 16, .55f / 16, -2.8f / 16);
+      case "switchlink_pearl" -> pose.translate(side * .7f / 16, .75f / 16, -3.24f / 16);
+      case "lighter" -> pose.translate(side * .35f / 16, 1.25f / 16, -2.1f / 16);
+      case "cinderous_soulcaller" -> pose.translate(0, 2.35f / 16, 0);
+      case "chisel", "wrench", "clipper", "iron_rake", "wooden_rake", "trowel" ->
+          pose.translate(0, 1.4f / 16, 0);
+      default -> {}
+    }
+    return pose;
   }
 
   public static PoseStack palm(Matrix4fc root, Matrix4fc arm, boolean left, boolean slim) {

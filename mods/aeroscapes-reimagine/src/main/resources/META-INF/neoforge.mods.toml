@@ -6,6 +6,7 @@ license = "Code: GPL-3.0-or-later; translation resources retain separate license
 modId = "aeroscapes_reimagine"
 version = "0.1.0"
 displayName = "Aeroscapes Reimagine"
+logoFile = "logo.png"
 description = "Owned island generation, natural spawning and adapted native structures."
 enumExtensions = "META-INF/enumextensions.json"
 
@@ -165,7 +166,7 @@ config = "aeroscapes_reimagine.betterend.mixins.json"
 [[dependencies.aeroscapes_reimagine]]
 modId = "endurance"
 type = "required"
-versionRange = "[0.3.0]"
+versionRange = "[0.4.0]"
 ordering = "AFTER"
 side = "BOTH"
 
@@ -237,21 +238,21 @@ config = "aeroscapes_reimagine.electricity.mixins.json"
 [[dependencies.aeroscapes_reimagine]]
 modId = "smoke_screens"
 type = "required"
-versionRange = "[0.1.0.alpha.5]"
+versionRange = "[0.1.0.alpha.6]"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.aeroscapes_reimagine]]
 modId = "sky_fauna"
 type = "required"
-versionRange = "[0.1.0.alpha.5]"
+versionRange = "[0.1.0.alpha.6]"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.aeroscapes_reimagine]]
 modId = "held_models"
 type = "required"
-versionRange = "[0.1.0.alpha.6]"
+versionRange = "[0.1.0.alpha.7]"
 ordering = "AFTER"
 side = "CLIENT"
 

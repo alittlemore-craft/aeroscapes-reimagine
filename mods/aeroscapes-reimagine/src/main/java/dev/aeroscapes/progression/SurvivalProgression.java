@@ -13,8 +13,10 @@ public final class SurvivalProgression {
   public static final String SKILL = "survival";
   public static final ResourceLocation CATEGORY =
       ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", SKILL);
-  public static final int POINT_CAP = 55;
+  public static final int POINT_CAP = 64;
   private static final int CORE_POINT_CAP = 51;
+  private static final int SPECIALIZATION_POINTS = 9;
+  private static final int SPECIALIZATION_START = 26;
   private static final int FIRST_MASTERY_LEVEL = 47;
   public static final int MAX_LEVEL = 50;
   private static final String LEGACY_CREDIT = "aeroscapes_reimagine_survival_legacy_credit";
@@ -23,8 +25,13 @@ public final class SurvivalProgression {
 
   public static int pointsAtLevel(long level, int credit) {
     int core = ProgressionBridge.classPracticePoints(level, CORE_POINT_CAP);
-    int mastery = Math.clamp(level - FIRST_MASTERY_LEVEL + 1, 0, POINT_CAP - CORE_POINT_CAP);
-    return Math.min(POINT_CAP, core + mastery + credit);
+    int boundedLevel = Math.clamp(level, 0, MAX_LEVEL);
+    int mastery = Math.max(0, boundedLevel - FIRST_MASTERY_LEVEL + 1);
+    int specialization =
+        SPECIALIZATION_POINTS
+            * Math.max(0, boundedLevel - SPECIALIZATION_START)
+            / (MAX_LEVEL - SPECIALIZATION_START);
+    return Math.min(POINT_CAP, core + mastery + specialization + credit);
   }
 
   public static int legacyCredit(ServerPlayer player) {

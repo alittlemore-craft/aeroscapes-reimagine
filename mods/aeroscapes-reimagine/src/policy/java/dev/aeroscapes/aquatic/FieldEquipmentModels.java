@@ -42,7 +42,29 @@ final class FieldEquipmentModels {
 
   private FieldEquipmentModels() {}
 
+  private static void knappingStone(Path assets, Map<Path, byte[]> output) {
+    Path folder = assets.resolve("overgeared/models/item/equipment");
+    EquipmentObjMesh mesh = new EquipmentObjMesh("equipment.mtl");
+    mesh.region("stone", .26, .01, .99, .73);
+    mesh.group("knappable_rock");
+    mesh.shell(
+        "stone",
+        new P[][] {
+          EquipmentObjMesh.octagonalRing(7.85, 6.24, 8, 1.77, 1.49),
+          EquipmentObjMesh.octagonalRing(7.92, 6.91, 7.96, 2.69, 2.19),
+          EquipmentObjMesh.octagonalRing(7.82, 8.32, 8.04, 2.48, 2.04),
+          EquipmentObjMesh.octagonalRing(7.58, 9.31, 8.18, 1.73, 1.55),
+          EquipmentObjMesh.octagonalRing(7.36, 9.82, 8.24, .94, .72)
+        });
+    EquipmentModels.text(output, folder.resolve("stone.obj"), mesh.obj());
+    EquipmentModels.text(
+        output,
+        folder.resolve("equipment.mtl"),
+        "newmtl stone\nKa 0 0 0\nKd 1 1 1\nmap_Kd overgeared:item/equipment/rock\n");
+  }
+
   static void addResources(Path assets, Map<Path, byte[]> output) throws IOException {
+    knappingStone(assets, output);
     Map<String, JsonObject> models = new LinkedHashMap<>();
     for (String root : ROOTS) addState(assets, output, models, root, root);
     HeldItemModels.add(assets, output, models);
@@ -171,6 +193,13 @@ final class FieldEquipmentModels {
     }
     HeldItemModels.anchorHeld(
         transforms, new Vector3f(pose.x, pose.y, pose.z), new Vector3f(0, -1.2f, 1.2f));
+    if (root.equals("quark:bottled_cloud")) {
+      var first = new JsonObject();
+      for (var entry : transforms.entrySet())
+        if (entry.getKey().startsWith("firstperson")) first.add(entry.getKey(), entry.getValue());
+      HeldItemModels.anchorHeld(
+          first, new Vector3f(pose.x, pose.y, pose.z), new Vector3f(0, 2.4f, 1.2f));
+    }
     if (journal) {
       // Mirror the edge held by the fingers while retaining the left-hand placement.
       HeldItemModels.anchorHeld(
@@ -832,9 +861,9 @@ final class FieldEquipmentModels {
       fly(mesh, 7.15, 6.64, 9.06);
       fly(mesh, 8.9, 8.42, 7.65);
     } else if (cloud) {
-      puff(mesh, "content", 6.67, 4.05, 7.9, 1.55);
-      puff(mesh, "detail", 8.09, 4.46, 8.34, 1.78);
-      puff(mesh, "content", 9.33, 4.1, 7.68, 1.27);
+      puff(mesh, "content", 6.67, 6.45, 7.9, 1.55);
+      puff(mesh, "detail", 8.09, 7.26, 8.34, 1.78);
+      puff(mesh, "content", 9.33, 6.5, 7.68, 1.27);
     } else {
       for (var entry :
           GalosphereEquipmentModels.regions("galosphere:spectre_flare").entrySet().stream()

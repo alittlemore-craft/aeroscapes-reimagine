@@ -280,11 +280,31 @@ public final class SkyLifeContractTest {
             "mods/aeroscapes-reimagine/src/main/resources/data/aeroscapes_reimagine/advancement/sky_journal");
     JsonObject all = read(directory.resolve("all_whales.json"));
     Set<String> forms = all.getAsJsonObject("criteria").keySet();
-    Set<String> expected = new HashSet<>();
-    for (var variety : WhaleVariant.values()) if (!variety.isEndForm()) expected.add(variety.id());
+    Set<String> expected =
+        Set.of(
+            "stone",
+            "moss",
+            "rooted",
+            "fungal",
+            "granite",
+            "chalk",
+            "dripstone",
+            "basalt",
+            "lava",
+            "sandstone",
+            "reef",
+            "snow",
+            "cloud");
+    require(
+        all.getAsJsonObject("rewards").get("experience").getAsInt() == 200,
+        "The original thirteen photos still earn 200 XP");
+    require(!all.has("requirements"), "Each original form counts as a separate requirement");
     require(forms.equals(expected), "The existing challenge retains its original whale forms");
     for (var variety : WhaleVariant.values()) {
       JsonObject advancement = read(directory.resolve("whale_" + variety.id() + ".json"));
+      require(
+          advancement.getAsJsonObject("rewards").get("experience").getAsInt() == 20,
+          "Individual photo reward: " + variety.id());
       JsonArray conditions =
           advancement
               .getAsJsonObject("criteria")
@@ -300,6 +320,23 @@ public final class SkyLifeContractTest {
       require(text.contains(WhalePreviewCommands.PREVIEW_TAG), "Previews are excluded");
       if (variety.isEndForm())
         require(text.contains("minecraft:the_end"), "New whale captures happen in the End");
+      else if (!expected.contains(variety.id()))
+        require(
+            text.contains(variety.isNetherForm() ? "minecraft:the_nether" : "minecraft:overworld"),
+            "Form must be photographed in its home dimension: " + variety.id());
+    }
+    for (String behavior : List.of("pod_reply", "escort")) {
+      var goal = read(directory.resolve("whale_" + behavior + ".json"));
+      require(
+          goal.getAsJsonObject("rewards").get("experience").getAsInt() == 20,
+          "Behavior reward: " + behavior);
+      require(
+          goal.getAsJsonObject("criteria")
+              .getAsJsonObject("whale")
+              .get("trigger")
+              .getAsString()
+              .equals("minecraft:impossible"),
+          "No passive photo predicate can award " + behavior);
     }
     Path languages =
         root.resolve(

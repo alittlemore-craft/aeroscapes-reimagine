@@ -100,5 +100,23 @@
     "y": 68,
     "definition": "knockback_2",
     "root": false
+  },
+  "firm_grip": {
+    "x": -264,
+    "y": -116,
+    "definition": "firm_grip",
+    "root": false
+  },
+  "light_step": {
+    "x": -264,
+    "y": -68,
+    "definition": "light_step",
+    "root": false
+  },
+  "climber": {
+    "x": -264,
+    "y": -20,
+    "definition": "climber",
+    "root": false
   }
 }

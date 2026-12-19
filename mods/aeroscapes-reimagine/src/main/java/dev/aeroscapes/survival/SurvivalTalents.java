@@ -25,6 +25,14 @@ public final class SurvivalTalents {
   private static final ResourceLocation STAMINA_RECOVERY_MODIFIER =
       ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", "survival_stamina_recovery");
 
+  private static final ResourceLocation FIRM_GRIP_MODIFIER =
+      ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", "survival_firm_grip");
+  private static final ResourceLocation LIGHT_STEP_MODIFIER =
+      ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", "survival_light_step");
+  private static final ResourceLocation CLIMBER_MODIFIER =
+      ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", "survival_climber");
+  private static final ResourceLocation GROUND_JUMP_MODIFIER =
+      ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", "survival_ground_jump");
   private static final ResourceLocation STAMINA_EFFICIENCY_MODIFIER =
       ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", "survival_stamina_efficiency");
 
@@ -96,6 +104,26 @@ public final class SurvivalTalents {
         STAMINA_EFFICIENCY_MODIFIER,
         staminaCost(player) - 1,
         AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+    updateStaminaModifier(
+        player.getAttribute(StaminaReserve.HOOK_COST),
+        FIRM_GRIP_MODIFIER,
+        learned(player, "firm_grip") ? -0.1 : 0,
+        AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+    updateStaminaModifier(
+        player.getAttribute(StaminaReserve.MOVEMENT_COST),
+        LIGHT_STEP_MODIFIER,
+        learned(player, "light_step") ? -0.1 : 0,
+        AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+    updateStaminaModifier(
+        player.getAttribute(StaminaReserve.CLIMB_COST),
+        CLIMBER_MODIFIER,
+        learned(player, "climber") ? -0.1 : 0,
+        AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+    updateStaminaModifier(
+        player.getAttribute(StaminaReserve.JUMP_COST),
+        GROUND_JUMP_MODIFIER,
+        5,
+        AttributeModifier.Operation.ADD_VALUE);
     if (capacityChanged) {
       StaminaReserve stamina = StaminaReserve.get(player);
       double maximum = stamina.maxStamina();

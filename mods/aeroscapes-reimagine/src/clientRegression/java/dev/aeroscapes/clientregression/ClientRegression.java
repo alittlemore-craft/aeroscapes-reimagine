@@ -31,6 +31,10 @@ public final class ClientRegression {
   private static final String PREFIX = "aeroscapes.clientRegression.";
   private static final List<Scenario> SCENARIOS =
       List.of(
+          new Scenario("1.5.0", "ledge", LedgeClientCase::add, Scope.EXPLICIT),
+          new Scenario("1.5.0", "ledge-rescue", LedgeRescueCase::add, Scope.EXPLICIT),
+          new Scenario("1.5.0", "moving-ledge", MovingDeckLedgeCase::add, Scope.EXPLICIT),
+          new Scenario("1.5.0", "chisel", ChiselConfigurationCase::add, Scope.EXPLICIT),
           new Scenario("1.4.5", "evasion-deck", EvasionDeckClientCase::add, Scope.EXPLICIT),
           new Scenario("1.4.5", "evasion-crouch", EvasionDeckClientCase::addCrouch, Scope.EXPLICIT),
           new Scenario("1.4.2", "weather", WeatherClientCase::add, Scope.EXPLICIT),

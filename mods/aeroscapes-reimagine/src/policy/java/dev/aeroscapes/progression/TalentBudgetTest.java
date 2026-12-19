@@ -48,7 +48,13 @@ public final class TalentBudgetTest {
             && SurvivalProgression.pointsAtLevel(26, 0) == 19
             && SurvivalProgression.pointsAtLevel(49, 0) < SurvivalProgression.POINT_CAP
             && SurvivalProgression.pointsAtLevel(50, 0) == SurvivalProgression.POINT_CAP
-            && SurvivalProgression.pointsAtLevel(26, 37) == SurvivalProgression.POINT_CAP,
+            && SurvivalProgression.pointsAtLevel(26, 37) == 56
+            && SurvivalProgression.pointsAtLevel(26, 45) == SurvivalProgression.POINT_CAP
+            && SurvivalProgression.pointsAtLevel(23, 0) < 17
+            && SurvivalProgression.pointsAtLevel(24, 0) == 17
+            && SurvivalProgression.pointsAtLevel(28, 0) < 23
+            && SurvivalProgression.pointsAtLevel(29, 0) >= 23
+            && SurvivalProgression.pointsAtLevel(51, 0) == SurvivalProgression.POINT_CAP,
         "Survival progress funds the first purchase, a mature build, and the complete catalogue");
     for (String bank : List.of("combat", "ranger")) {
       int cap = caps.get(bank);

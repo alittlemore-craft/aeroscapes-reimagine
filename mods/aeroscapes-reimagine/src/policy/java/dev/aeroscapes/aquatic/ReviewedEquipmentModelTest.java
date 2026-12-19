@@ -176,7 +176,12 @@ public final class ReviewedEquipmentModelTest {
             "knappable_rock"));
     for (String item : items) {
       String id = "overgeared:" + item;
-      var faces = VanillaEquipmentModelTest.bakeCuboids(read(assets, id));
+      var model = read(assets, id);
+      var faces =
+          model.has("loader")
+              ? VanillaEquipmentModelTest.bakeObj(model, assets)
+              : VanillaEquipmentModelTest.bakeCuboids(model);
+      if (item.equals("knappable_rock")) VanillaEquipmentModelTest.closedSurface(id, faces);
       require(!faces.isEmpty(), "Visible baked geometry: " + id);
       VanillaEquipmentModelTest.noOverlaps(id, faces);
     }

@@ -68,7 +68,7 @@ public final class HeldViewport {
       skin.mulLocal(skinRoot);
       var punchy =
           atPalm
-              ? HeldEquipmentGrip.palm(root, arm, left, slim)
+              ? HeldEquipmentGrip.palm(stack, root, arm, left, slim)
               : ConstructionPlacementTest.neutralPunchy(itemArm, left, kind);
       punchy = HeldEquipmentGrip.smallItemGrip(stack, punchy, refined);
       transforms.getTransform(context).apply(left, punchy);

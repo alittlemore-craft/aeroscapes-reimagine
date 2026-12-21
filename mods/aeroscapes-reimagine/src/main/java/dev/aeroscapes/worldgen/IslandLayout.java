@@ -2,6 +2,7 @@ package dev.aeroscapes.worldgen;
 
 /** Seeded, bounded island geometry shared by terrain and local-water placement. */
 public record IslandLayout(long seed) {
+  private static final int SUPERLARGE_RADIUS = 400;
   static final int SMALL_CELL_SIZE = 256;
   static final int LARGE_CELL_SIZE = 1536;
   private static final long LARGE_SALT = 0x576da367de7L;
@@ -169,7 +170,7 @@ public record IslandLayout(long seed) {
   }
 
   private static boolean superlargeCandidate(long key) {
-    return Math.max(largeRadius(key + 3), largeRadius(key + 4)) >= 400;
+    return Math.max(largeRadius(key + 3), largeRadius(key + 4)) >= SUPERLARGE_RADIUS;
   }
 
   private boolean isolatedLargeIsland(int x, int z, long key) {
@@ -256,6 +257,10 @@ public record IslandLayout(long seed) {
                     (dz - offsetZ) / (radiusZ * (width + random(key + 50 + lobe) * 0.16))));
       }
       return closest + 0.12 * noise(key, x, z, 57, 33);
+    }
+
+    public boolean superlarge() {
+      return Math.max(radiusX, radiusZ) >= SUPERLARGE_RADIUS;
     }
 
     public double peak(int x, int z) {

@@ -10,7 +10,9 @@ import dev.aeroscapes.testship.TestShips;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import dev.simulated_team.simulated.content.blocks.steering_wheel.SteeringWheelBlockEntity;
+import io.github.alittlemorecraft.smoke_screens.AimedBlink;
 import io.github.alittlemorecraft.smoke_screens.SmokeArrows;
+import io.github.alittlemorecraft.smoke_screens.ThrownKnife;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -24,6 +26,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
@@ -37,7 +40,7 @@ import org.joml.Vector3d;
 final class EvasionTestShipRegression {
   private static final BlockPos HOME = new BlockPos(8, 166, 8);
   private static final UUID PILOT = UUID.fromString("711bb94f-21e0-4d1b-8898-8bdcf1a454cd");
-  private static final ResourceLocation FUEL = ResourceLocation.parse("smoke_screens:smoke_medium");
+  private static final ResourceLocation FUEL = ResourceLocation.parse("evasion:smoke_medium");
   private static final int SAMPLE_INTERVAL = 8;
   private static final int BASIC_SMOKE_TICKS = 600;
   private static final int ADVANCED_SMOKE_TICKS = 1200;
@@ -98,6 +101,8 @@ final class EvasionTestShipRegression {
   private TestShipPlayerSession session;
   private ServerSubLevel ship;
   private Phase phase = Phase.SETUP;
+  private ThrownKnife deckKnife;
+  private Vec3 knifeStart;
   private int elapsed;
   private int totalTicks;
   private long firstPuffAt;
@@ -290,7 +295,56 @@ final class EvasionTestShipRegression {
     advance(Phase.MOVE);
   }
 
+  private Vec3 deck() {
+    var walk = ship.getPlot().getCenterBlock().offset(3, 1, -4);
+    return ship.logicalPose().transformPosition(Vec3.atBottomCenterOf(walk));
+  }
+
+  private void testMovingDeck() {
+    var target = deck();
+    try (var shooter =
+        TestShipPlayerSession.create(
+            level, UUID.randomUUID(), "DeckRanger", target.add(0, .5, 0), null)) {
+      var player = shooter.player;
+      player.setXRot(90);
+      player.setOnGround(false);
+      var aim = AimedBlink.aim(player, 1, 1);
+      require(
+          aim.valid() && aim.supported() && aim.point().distanceTo(target) < .1,
+          "Blink must find the moving weather deck under the player: " + aim + " above " + target);
+      require(AimedBlink.blink(player, 1, aim.point(), true), "Blink to the moving deck");
+      shooter.acknowledgeTeleport();
+      require(
+          player.onGround() && player.position().distanceTo(target) < .1,
+          "Land on the moving deck");
+      var knife =
+          BuiltInRegistries.ITEM
+              .get(ResourceLocation.parse("evasion:throwing_knife"))
+              .getDefaultInstance();
+      player.setItemInHand(InteractionHand.MAIN_HAND, knife);
+      knife.use(level, player, InteractionHand.MAIN_HAND);
+      var knives = level.getEntitiesOfClass(ThrownKnife.class, player.getBoundingBox().inflate(3));
+      require(knives.size() == 1 && knife.isEmpty(), "Throw one knife into the deck");
+      deckKnife = knives.getFirst();
+      for (int tick = 0; tick < 4 && !deckKnife.embedded(); tick++) deckKnife.tick();
+      knifeStart = deckKnife.position();
+      require(
+          deckKnife.embedded() && knifeStart.distanceTo(target) < .35,
+          "Knife must stick to the moving deck, found " + knifeStart + " near " + target);
+    }
+  }
+
   private void move() throws IllegalAccessException, CommandSyntaxException {
+    if (elapsed == 240) testMovingDeck();
+    if (elapsed == 400) {
+      require(
+          deckKnife.embedded()
+              && !deckKnife.isRemoved()
+              && deckKnife.position().distanceTo(knifeStart) > 8
+              && deckKnife.position().distanceTo(deck()) < .65,
+          "Knife must remain fixed on the moving weather deck");
+      deckKnife.discard();
+    }
     var present = clouds();
     long tick = level.getGameTime();
     for (var cloud : present) {

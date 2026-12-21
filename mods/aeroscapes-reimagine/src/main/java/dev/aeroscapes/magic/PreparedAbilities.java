@@ -194,6 +194,18 @@ public final class PreparedAbilities {
     sync(player, true, sequence);
   }
 
+  static void escape(
+      ServerPlayer player,
+      MartialTechnique expected,
+      int side,
+      @org.jetbrains.annotations.Nullable AbilityNetwork.Blink blink) {
+    if (Ledges.hanging(player)) return;
+    var ready = preparation(player);
+    if (!ready.slots().get(ready.selected()).equals(expected.id())) return;
+    MartialTechniques.activate(player, expected, side, blink);
+    sync(player, false);
+  }
+
   public static void cast(ServerPlayer player) {
     if (Ledges.hanging(player)) return;
     Preparation prepared = preparation(player);
@@ -205,6 +217,8 @@ public final class PreparedAbilities {
     var innate = InnateAbility.byId(id);
     var technique = MartialTechnique.byId(id);
     if (technique != null) {
+      if (technique == MartialTechnique.AIMED_BLINK || technique == MartialTechnique.SLIPSTEP)
+        return;
       MartialTechniques.activate(player, technique);
       sync(player, false);
       return;

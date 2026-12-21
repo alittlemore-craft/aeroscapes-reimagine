@@ -802,9 +802,11 @@ public final class TalentScreen extends Screen {
     graphics.pose().popPose();
     if (state == Skill.State.UNLOCKED) {
       graphics.pose().pushPose();
-      graphics.pose().translate(0, 0, 200);
-      graphics.fill(x + 2, y + 2, x + radius, y + radius, 0xff162331);
-      graphics.drawString(font, "✓", x + 4, y + 3, GOLD, false);
+      // Leave all 16 icon columns visible, including rank marks at the bottom.
+      graphics.pose().translate(x + 8, y + 6, 200);
+      graphics.fill(0, 0, radius - 7, radius - 5, 0xff162331);
+      graphics.pose().scale(.75f, .75f, 1);
+      graphics.drawString(font, "✓", 0, 1, GOLD, false);
       graphics.pose().popPose();
     }
     if (hovered)

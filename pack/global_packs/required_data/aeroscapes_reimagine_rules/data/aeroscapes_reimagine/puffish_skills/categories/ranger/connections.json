@@ -120,6 +120,26 @@
       [
         "poisoner_brewing_affinity",
         "poisoner_long_splash"
+      ],
+      [
+        "disengage",
+        "slipstep"
+      ],
+      [
+        "slipstep",
+        "side_slipstep"
+      ],
+      [
+        "disengage",
+        "aimed_blink"
+      ],
+      [
+        "aimed_blink",
+        "aimed_blink_ii"
+      ],
+      [
+        "aimed_blink_ii",
+        "aimed_blink_iii"
       ]
     ]
   }

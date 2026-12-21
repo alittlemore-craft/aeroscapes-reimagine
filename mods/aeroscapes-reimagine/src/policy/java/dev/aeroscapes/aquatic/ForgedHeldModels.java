@@ -35,6 +35,11 @@ final class ForgedHeldModels {
       add(assets, output, metal + "_hammer", hammer("minecraft:block/" + block + "_block", false));
     }
     addNether(assets, output);
+    for (var finish : Finish.values()) {
+      output.put(
+          assets.resolve("aeroscapes_reimagine/textures/item/equipment/" + finish.tile() + ".png"),
+          finish.paint());
+    }
     var cultist =
         tool(
             "axe",
@@ -81,6 +86,9 @@ final class ForgedHeldModels {
       String item,
       JsonObject mesh,
       String... additionalContexts) {
+    if (namespace.equals("betterend") || namespace.equals("betternether")) {
+      Finish.apply(item, mesh);
+    }
     Path root = assets.resolve(namespace);
     String held = "item/equipment/held/" + item;
     EquipmentModels.text(output, root.resolve("models/" + held + ".json"), mesh.toString());
@@ -108,6 +116,117 @@ final class ForgedHeldModels {
     model.addProperty("type", "minecraft:model");
     model.addProperty("model", namespace + ":" + path);
     return model;
+  }
+
+  private enum Finish {
+    AETERNIUM(0x11201f, 0x253937, 0x647b78, 0x94a7a4, 0xc8cecd, 0xe6f0eb),
+    THALLASIUM(0x21495e, 0x326481, 0x378099, 0x54b0bf, 0x89ddd5, 0xcff9e2),
+    CINCINNASITE(0x673416, 0x9a5418, 0xd08718, 0xfba616, 0xffbf52, 0xffdf95),
+    IRON(0x43404a, 0x686473, 0x93919a, 0xbcbac1, 0xe0dfe5, 0xffffff),
+    GOLDEN(0x824614, 0xad6620, 0xdd9623, 0xf7be29, 0xffe64e, 0xfff7ae),
+    DIAMOND(0x104a51, 0x116568, 0x1b9696, 0x31c8c6, 0x66e7de, 0xc5fff8),
+    NETHERITE(0x211b20, 0x30272c, 0x443a3b, 0x564749, 0x716164, 0x99868a);
+
+    private final int[] tones;
+
+    Finish(int... tones) {
+      this.tones = tones;
+    }
+
+    String tile() {
+      return "forge_" + name().toLowerCase(java.util.Locale.ROOT);
+    }
+
+    // Four strips share the same pixel scale across the head, bevel, collar and end face.
+    byte[] paint() throws IOException {
+      var image = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+      for (int y = 0; y < 16; y++) {
+        for (int x = 0; x < 16; x++) {
+          int glint = Math.floorMod(x + y, 9);
+          int tone =
+              switch (y / 4) {
+                case 0 -> glint < 2 ? 4 : glint < 6 ? 3 : 2;
+                case 1 -> glint == 6 ? 4 : 5;
+                case 2 -> glint < 4 ? 0 : 1;
+                default -> y == 12 || y == 15 ? 2 : glint < 3 ? 5 : 4;
+              };
+          if (this == CINCINNASITE && y < 4) {
+            tone =
+                switch (x % 8) {
+                  case 0, 7 -> 2;
+                  case 1, 6 -> y == 2 ? 3 : 4;
+                  default -> y == 1 || y == 2 ? 3 : 4;
+                };
+          }
+          image.setRGB(x, y, 0xff000000 | tones[tone]);
+        }
+      }
+      var bytes = new ByteArrayOutputStream();
+      ImageIO.write(image, "PNG", bytes);
+      return bytes.toByteArray();
+    }
+
+    static void apply(String item, JsonObject model) {
+      var textures = model.getAsJsonObject("textures");
+      if (!textures.has("metal") || item.endsWith("_diamond")) return;
+      boolean hammer = item.endsWith("_hammer");
+      for (var finish : values()) {
+        if (!item.startsWith(finish.name().toLowerCase(java.util.Locale.ROOT) + "_")) continue;
+        String path = "aeroscapes_reimagine:item/equipment/" + finish.tile();
+        textures.addProperty("metal", path);
+        if (textures.has("edge")) textures.addProperty("edge", path);
+        var elements = model.getAsJsonArray("elements");
+        boolean swordGuard = item.equals("aeternium_sword");
+        if (swordGuard) {
+          textures.addProperty("inlay", "betterend:block/terminite_block");
+          box(elements, "inlay", 7.14, 6.6, 6.58, 8.86, 8.17, 6.77, 5, 5, 7, 8);
+          box(elements, "inlay", 7.14, 6.6, 9.23, 8.86, 8.17, 9.42, 5, 5, 7, 8);
+        } else if (item.equals("thallasium_shovel")) {
+          edge(elements, 6.9, -.12, 6.9, 9.1, 1.1, 9.1);
+        }
+        int index = 0;
+        for (var element : elements) {
+          var part = element.getAsJsonObject();
+          var from = part.getAsJsonArray("from");
+          var to = part.getAsJsonArray("to");
+          var faces = part.getAsJsonObject("faces");
+          int piece = index++;
+          String key = faces.getAsJsonObject("north").get("texture").getAsString();
+          if (!key.equals("#metal") && !key.equals("#edge")) continue;
+          boolean bright = key.equals("#edge") || hammer && (piece == 6 || piece == 7);
+          boolean dark =
+              swordGuard && piece >= 2 && piece <= 4
+                  || hammer && (piece == 2 || piece == 4 || piece == 5)
+                  || !hammer
+                      && (piece == 1 || from.get(1).getAsDouble() < 2)
+                      && finish == AETERNIUM;
+          for (String face : faces.keySet()) {
+            boolean side = face.equals("east") || face.equals("west");
+            boolean top = face.equals("up") || face.equals("down");
+            int u = side ? 2 : 0;
+            int v = top ? 2 : 1;
+            float width = to.get(u).getAsFloat() - from.get(u).getAsFloat();
+            float height = to.get(v).getAsFloat() - from.get(v).getAsFloat();
+            int row = dark ? 8 : bright ? 4 : hammer && side ? 12 : 0;
+            if (hammer && bright && side) row = 12;
+            float left = from.get(u).getAsFloat();
+            float right = left + width;
+            if (face.equals("north") || face.equals("east")) {
+              float tmp = left;
+              left = right;
+              right = tmp;
+            }
+            var uv = new JsonArray();
+            uv.add(left);
+            uv.add(row);
+            uv.add(right);
+            uv.add(row + Math.min(4, Math.max(1, height)));
+            faces.getAsJsonObject(face).add("uv", uv);
+          }
+        }
+        return;
+      }
+    }
   }
 
   private static JsonObject hammer(String metal, boolean aeternium) {

@@ -38,8 +38,7 @@ final class EvasionTestShip {
   static final String MARKER = "evasion";
   static final String MACHINERY_GALLERY = "evasion_machinery_gallery";
   static final String MESSAGE = "message.aeroscapes_reimagine.test_ship.";
-  private static final ResourceLocation MEDIUM =
-      ResourceLocation.parse("smoke_screens:smoke_medium");
+  private static final ResourceLocation MEDIUM = ResourceLocation.parse("evasion:smoke_medium");
   private static final ResourceLocation CLUTCH = ResourceLocation.parse("create:clutch");
   private static final int COOLDOWN = 8;
   private static final int PHASE = 4;
@@ -113,7 +112,7 @@ final class EvasionTestShip {
 
   static boolean available() {
     var mods = ModList.get();
-    return mods.isLoaded("smoke_screens")
+    return mods.isLoaded("evasion")
         && mods.isLoaded("create")
         && mods.isLoaded("aeronautics")
         && mods.isLoaded("simulated")
@@ -207,8 +206,7 @@ final class EvasionTestShip {
       var origin = hardware.generator();
       String type = lane.advanced ? "advanced_smoke_generator" : "smoke_generator";
       blocks.put(
-          origin,
-          block("smoke_screens:" + type).setValue(BlockStateProperties.FACING, Direction.NORTH));
+          origin, block("evasion:" + type).setValue(BlockStateProperties.FACING, Direction.NORTH));
       blocks.put(
           hardware.clutch(),
           block(CLUTCH.toString())

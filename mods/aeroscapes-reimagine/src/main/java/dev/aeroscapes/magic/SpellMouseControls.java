@@ -9,6 +9,7 @@ import dev.simulated_team.simulated.SimulatedClient;
 import dev.simulated_team.simulated.util.hold_interaction.HoldInteractionManager;
 import io.github.alittlemorecraft.endurance.hook.HookClient;
 import io.github.alittlemorecraft.endurance.ledge.Ledges;
+import io.github.alittlemorecraft.smoke_screens.AimedBlink;
 import net.minecraft.Util;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -41,6 +42,7 @@ public final class SpellMouseControls {
     var game = Minecraft.getInstance();
     return Input.press == null
         && Input.canUse(game, ability)
+        && (!MartialTechnique.AIMED_BLINK.id().equals(ability) || AimedBlink.canAim(game.player))
         && (game.mouseHandler.isMouseGrabbed() || AbilityWheel.active())
         && !(binding.getKey().equals(Input.MIDDLE_BUTTON)
             && (Screen.hasControlDown() || Input.creativePickOwnsButton(game)));
@@ -69,15 +71,51 @@ public final class SpellMouseControls {
 
   @SubscribeEvent
   public static void initializeScreen(ScreenEvent.Init.Post event) {
+    cancelBlink();
     if (ModList.get().isLoaded("irons_spellbooks")) Input.cancel(Minecraft.getInstance(), false);
   }
 
   @SubscribeEvent
   public static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
+    cancelBlink();
     if (ModList.get().isLoaded("irons_spellbooks")) Input.cancel(Minecraft.getInstance(), false);
   }
 
+  public static void blink(int rank) {
+    var player = Minecraft.getInstance().player;
+    if (player == null || !AimedBlink.canAim(player)) {
+      cancelBlink();
+      return;
+    }
+    if (Input.aiming == null) {
+      Input.aiming = player;
+      io.github.alittlemorecraft.smoke_screens.client.BlinkPreview.setRank(rank);
+      return;
+    }
+    var target = io.github.alittlemorecraft.smoke_screens.client.BlinkPreview.target();
+    cancelBlink();
+    if (target != null && target.valid()) {
+      net.neoforged.neoforge.network.PacketDistributor.sendToServer(
+          new AbilityNetwork.Blink(target.point(), target.supported()));
+    }
+  }
+
+  public static boolean escapePressed() {
+    if (!cancelBlink()) return false;
+    Input.cancel(Minecraft.getInstance(), true);
+    return true;
+  }
+
+  private static boolean cancelBlink() {
+    if (Input.aiming == null) return false;
+    Input.aiming = null;
+
+    io.github.alittlemorecraft.smoke_screens.client.BlinkPreview.setRank(0);
+    return true;
+  }
+
   private static final class Input {
+    private static LocalPlayer aiming;
     private static final InputConstants.Key MIDDLE_BUTTON =
         InputConstants.Type.MOUSE.getOrCreate(GLFW.GLFW_MOUSE_BUTTON_MIDDLE);
     private static final SpellMouseGesture GESTURE = new SpellMouseGesture();
@@ -117,6 +155,17 @@ public final class SpellMouseControls {
     }
 
     private static void update(Minecraft game) {
+      if (aiming != null
+          && (game.player != aiming
+              || !AimedBlink.canAim(aiming)
+              || AbilityWheel.active()
+              || !MartialTechnique.AIMED_BLINK.id().equals(selectedAbility())
+              || !canUse(game, selectedAbility())
+              || !game.mouseHandler.isMouseGrabbed()
+              || AbilityClient.selected() == null
+              || AbilityClient.selected().level() <= 0)) {
+        cancelBlink();
+      }
       if (press == null) return;
       if (!canContinue(game)) {
         cancel(game, true);
@@ -126,6 +175,7 @@ public final class SpellMouseControls {
           && !game.options.hideGui
           && GLFW.glfwGetMouseButton(game.getWindow().getWindow(), GLFW.GLFW_MOUSE_BUTTON_MIDDLE)
               == GLFW.GLFW_PRESS) {
+        cancelBlink();
         AbilityWheel.open();
         if (AbilityWheel.active()) GESTURE.wheelOpened();
       }

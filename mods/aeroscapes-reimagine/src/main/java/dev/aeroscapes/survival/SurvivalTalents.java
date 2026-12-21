@@ -31,8 +31,7 @@ public final class SurvivalTalents {
       ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", "survival_light_step");
   private static final ResourceLocation CLIMBER_MODIFIER =
       ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", "survival_climber");
-  private static final ResourceLocation GROUND_JUMP_MODIFIER =
-      ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", "survival_ground_jump");
+  private static final String JUMP_MIGRATED = "aeroscapes_reimagine:endurance_jump_050";
   private static final ResourceLocation STAMINA_EFFICIENCY_MODIFIER =
       ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", "survival_stamina_efficiency");
 
@@ -119,16 +118,26 @@ public final class SurvivalTalents {
         CLIMBER_MODIFIER,
         learned(player, "climber") ? -0.1 : 0,
         AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-    updateStaminaModifier(
-        player.getAttribute(StaminaReserve.JUMP_COST),
-        GROUND_JUMP_MODIFIER,
-        5,
-        AttributeModifier.Operation.ADD_VALUE);
+    migrateJumpCost(player);
     if (capacityChanged) {
       StaminaReserve stamina = StaminaReserve.get(player);
       double maximum = stamina.maxStamina();
       if (stamina.stamina() > maximum) stamina.setStamina(maximum);
     }
+  }
+
+  private static void migrateJumpCost(ServerPlayer player) {
+    var data = player.getPersistentData();
+    var persisted = data.getCompound(Player.PERSISTED_NBT_TAG);
+    if (persisted.getBoolean(JUMP_MIGRATED)) return;
+    // Earlier pack characters saved a zero base beneath a transient +5 modifier.
+    var cost = player.getAttribute(StaminaReserve.JUMP_COST);
+    if (cost == null) return;
+    if (cost.getBaseValue() == 0 && RaceIdentity.race(player) != null) {
+      cost.setBaseValue(StaminaReserve.JUMP_COST.value().getDefaultValue());
+    }
+    persisted.putBoolean(JUMP_MIGRATED, true);
+    data.put(Player.PERSISTED_NBT_TAG, persisted);
   }
 
   private static boolean updateStaminaModifier(

@@ -18,6 +18,8 @@ public enum MartialTechnique {
   TRIPLE_SHOT("triple_shot", 100, 220),
   DISENGAGE("disengage", 30, 100),
   DASH("dash", 50, 100),
+  SLIPSTEP("slipstep", 0, 100),
+  AIMED_BLINK("aimed_blink", 0, 320),
   FLANK_STRIKE("flank_strike", 60, 120),
   SHIELD_SHOVE("shield_shove", 0, 100),
   OFFENSIVE_STANCE("offensive_stance", 100, 440),

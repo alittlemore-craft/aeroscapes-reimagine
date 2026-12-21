@@ -166,7 +166,7 @@ config = "aeroscapes_reimagine.betterend.mixins.json"
 [[dependencies.aeroscapes_reimagine]]
 modId = "endurance"
 type = "required"
-versionRange = "[0.4.0]"
+versionRange = "[0.5.0]"
 ordering = "AFTER"
 side = "BOTH"
 
@@ -236,23 +236,23 @@ config = "aeroscapes_reimagine.residents.mixins.json"
 config = "aeroscapes_reimagine.electricity.mixins.json"
 
 [[dependencies.aeroscapes_reimagine]]
-modId = "smoke_screens"
+modId = "evasion"
 type = "required"
-versionRange = "[0.1.0.alpha.6]"
+versionRange = "[0.1.0.alpha.7]"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.aeroscapes_reimagine]]
 modId = "sky_fauna"
 type = "required"
-versionRange = "[0.1.0.alpha.6]"
+versionRange = "[0.1.0.alpha.7]"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.aeroscapes_reimagine]]
 modId = "held_models"
 type = "required"
-versionRange = "[0.1.0.alpha.7]"
+versionRange = "[0.1.0.alpha.8]"
 ordering = "AFTER"
 side = "CLIENT"
 

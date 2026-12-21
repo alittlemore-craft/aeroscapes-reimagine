@@ -50,5 +50,5 @@
   "puffish_skills.aeroscapes_reimagine.survival.light_step.title": "Light Step",
   "puffish_skills.aeroscapes_reimagine.survival.light_step.description": "Uses 10% less stamina for sprinting, ground jumps and swimming.",
   "puffish_skills.aeroscapes_reimagine.survival.climber.title": "Climber",
-  "puffish_skills.aeroscapes_reimagine.survival.climber.description": "Uses 10% less stamina on ledges and ladders, when vaulting and when helping another player climb."
+  "puffish_skills.aeroscapes_reimagine.survival.climber.description": "Uses 10% less stamina when hanging from ropes or ledges, climbing ropes or ladders, moving along ledges, vaulting or helping another player climb."
 }

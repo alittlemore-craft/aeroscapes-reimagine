@@ -15,6 +15,9 @@ public abstract class AbilityWheelKeyboardMixin {
   private void aeroscapes$selectWheel(
       long window, int key, int scanCode, int action, int modifiers, CallbackInfo callback) {
     if (window == Minecraft.getInstance().getWindow().getWindow()
-        && AbilityKeys.wheelKey(key, action)) callback.cancel();
+        && (key == org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE
+                && action == org.lwjgl.glfw.GLFW.GLFW_PRESS
+                && dev.aeroscapes.magic.SpellMouseControls.escapePressed()
+            || AbilityKeys.wheelKey(key, action))) callback.cancel();
   }
 }

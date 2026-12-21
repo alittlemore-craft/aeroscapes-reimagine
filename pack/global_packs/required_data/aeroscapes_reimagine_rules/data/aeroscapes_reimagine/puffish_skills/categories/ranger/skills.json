@@ -220,5 +220,30 @@
     "x": 424,
     "y": -10,
     "definition": "poisoner_long_splash"
+  },
+  "slipstep": {
+    "x": 10,
+    "y": 21,
+    "definition": "slipstep"
+  },
+  "side_slipstep": {
+    "x": 36,
+    "y": 90,
+    "definition": "side_slipstep"
+  },
+  "aimed_blink": {
+    "x": -13,
+    "y": -37,
+    "definition": "aimed_blink"
+  },
+  "aimed_blink_ii": {
+    "x": -43,
+    "y": 20,
+    "definition": "aimed_blink_ii"
+  },
+  "aimed_blink_iii": {
+    "x": -14,
+    "y": 78,
+    "definition": "aimed_blink_iii"
   }
 }

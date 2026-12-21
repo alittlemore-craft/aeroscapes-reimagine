@@ -112,5 +112,16 @@
   "aeroscapes_reimagine.technique.poisoner_bow_shot.name": "Ядовитый выстрел",
   "aeroscapes_reimagine.technique.poisoner_bow_shot.description": "Активируйте приём с обычным луком и обычной стрелой. При полном натяжении лук выстрелит сам. Даже с «Бесконечностью» расходуется одна стрела. Прямое попадание может отравить одну цель.",
   "aeroscapes_reimagine.technique.poisoner_prepared_hit.name": "Подготовленный яд",
-  "aeroscapes_reimagine.technique.poisoner_prepared_hit.description": "Следующий прямой удар в ближнем бою накладывает Отравление II. Промах и полностью заблокированный удар сохраняют заряд до восьми секунд."
+  "aeroscapes_reimagine.technique.poisoner_prepared_hit.description": "Следующий прямой удар в ближнем бою накладывает Отравление II. Промах и полностью заблокированный удар сохраняют заряд до восьми секунд.",
+  "aeroscapes_reimagine.technique.slipstep.name": "Ускользание",
+  "aeroscapes_reimagine.technique.slipstep.description": "Переместитесь по земле на расстояние до 10 блоков, оставив за собой дым. Чтобы уйти назад, присядьте. Перезарядка 5 секунд.",
+  "aeroscapes_reimagine.technique.side_slipstep.name": "Боковое ускользание",
+  "aeroscapes_reimagine.technique.side_slipstep.description": "Удерживайте движение влево или вправо при ускользании, чтобы уйти в сторону на расстояние до 5 блоков. Перезарядка общая.",
+  "aeroscapes_reimagine.abilities.aimed_blink_controls": "Нажмите среднюю кнопку мыши для прицеливания и ещё раз для скачка. Esc отменяет прицеливание. Цельтесь в край уступа для подъёма или в воздух для скачка на полную дальность. Янтарная метка предупреждает о падении. Если висите на крюке, сначала отцепитесь.",
+  "aeroscapes_reimagine.technique.aimed_blink.name": "Прицельный скачок",
+  "aeroscapes_reimagine.technique.aimed_blink.description": "Нажмите среднюю кнопку мыши для прицеливания и ещё раз для скачка. Esc отменяет прицеливание. Цельтесь в край уступа для подъёма или в воздух для скачка на полную дальность. Янтарная метка предупреждает о падении. Если висите на крюке, сначала отцепитесь. Дальность 16 блоков. Перезарядка 16 секунд.",
+  "aeroscapes_reimagine.technique.aimed_blink_ii.name": "Прицельный скачок II",
+  "aeroscapes_reimagine.technique.aimed_blink_ii.description": "Дальность скачка увеличивается до 20 блоков, перезарядка сокращается до 14 секунд.",
+  "aeroscapes_reimagine.technique.aimed_blink_iii.name": "Прицельный скачок III",
+  "aeroscapes_reimagine.technique.aimed_blink_iii.description": "Дальность скачка увеличивается до 24 блоков, перезарядка сокращается до 12 секунд."
 }

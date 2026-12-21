@@ -72,6 +72,20 @@ final class SurvivalTalentRegression {
             "Choose a Dwarf Warrior");
         // Age native spawn protection before measuring incoming damage and knockback.
         for (int tick = 0; tick < 60; tick++) player.tick();
+        var jump = player.getAttribute(StaminaReserve.JUMP_COST);
+        close(jump.getBaseValue(), 5, "Endurance supplies the base cost");
+        var persisted =
+            player
+                .getPersistentData()
+                .getCompound(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG);
+        persisted.remove("aeroscapes_reimagine:endurance_jump_050");
+        jump.setBaseValue(0);
+        SurvivalTalents.refreshStamina(player);
+        close(jump.getValue(), 5, "Legacy pack zero migrates without doubling");
+        jump.setBaseValue(0);
+        SurvivalTalents.refreshStamina(player);
+        close(jump.getValue(), 0, "An explicit override survives talent refresh");
+        jump.setBaseValue(5);
         verifyMovementPractice(player);
         verifyPractice(player);
         tickStamina(player);

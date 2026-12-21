@@ -176,7 +176,7 @@
       "hide": true,
       "catalysts": [],
       "pattern": [
-        "^smoke_screens:inject/slipstep_dungeon$"
+        "^evasion:inject/slipstep_dungeon$"
       ]
     },
     {

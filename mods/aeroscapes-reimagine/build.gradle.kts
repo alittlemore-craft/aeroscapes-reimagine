@@ -258,9 +258,9 @@ val extractStandaloneAssets =
   }
 
 dependencies {
-  compileOnly("io.github.alittlemorecraft:evasion-neoforge-1.21.1:0.1.0.alpha.6@jar")
-  standaloneModels("io.github.alittlemorecraft:sky_fauna-neoforge-1.21.1:0.1.0.alpha.6@jar")
-  standaloneModels("io.github.alittlemorecraft:held_models-neoforge-1.21.1:0.1.0.alpha.7@jar")
+  compileOnly("io.github.alittlemorecraft:evasion-neoforge-1.21.1:0.1.0.alpha.7@jar")
+  standaloneModels("io.github.alittlemorecraft:sky_fauna-neoforge-1.21.1:0.1.0.alpha.7@jar")
+  standaloneModels("io.github.alittlemorecraft:held_models-neoforge-1.21.1:0.1.0.alpha.8@jar")
   compileOnly(files(standaloneModels))
   compileOnly("maven.modrinth:modonomicon:OKyLanIn") { isTransitive = false }
   compileOnly("maven.modrinth:aeronautics-delivery-quests:GBzcF6Il") { isTransitive = false }
@@ -342,7 +342,7 @@ dependencies {
   explorationApi("curse.maven:legendary-survival-overhaul-840254:8597620")
   explorationApi("curse.maven:nutritional-balance-448222:7980604")
   compileOnly(files(explorationApi))
-  compileOnly("io.github.alittlemorecraft:endurance-neoforge-1.21.1:0.4.0@jar")
+  compileOnly("io.github.alittlemorecraft:endurance-neoforge-1.21.1:0.5.0@jar")
   compileOnly("org.jetbrains.kotlin:kotlin-stdlib:2.3.0") { isTransitive = false }
   // Compile-only API: classes match the pinned Modrinth runtime; only MANIFEST.MF differs.
   compileOnly("com.github.glitchfiend:TerraBlender-neoforge:1.21.1-4.1.0.8") {

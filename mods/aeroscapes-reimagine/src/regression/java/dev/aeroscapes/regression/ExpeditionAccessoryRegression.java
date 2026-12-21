@@ -10,6 +10,7 @@ import dev.aeroscapes.races.Profession;
 import dev.aeroscapes.races.Race;
 import dev.aeroscapes.races.RaceIdentity;
 import harmonised.pmmo.api.APIUtils;
+import io.github.alittlemorecraft.smoke_screens.SmokeProjectile;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.registries.MobEffectRegistry;
 import java.util.List;
@@ -23,6 +24,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.CraftingMenu;
@@ -37,25 +39,14 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import top.theillusivec4.curios.api.CuriosApi;
 
-@EventBusSubscriber(modid = "aeroscapes_regression")
 public final class ExpeditionAccessoryRegression {
   private ExpeditionAccessoryRegression() {}
 
-  @SubscribeEvent
-  public static void onServerStarted(ServerStartedEvent event) {
-    if (!Boolean.getBoolean("aeroscapes.regression.expedition_accessories")) return;
-    verify(event.getServer().overworld());
-    com.mojang.logging.LogUtils.getLogger().info("Expedition accessories regression passed");
-  }
-
-  private static void verify(ServerLevel level) {
+  static void verify(ServerLevel level) {
     try (var session =
         TestShipPlayerSession.create(
             level,
@@ -82,8 +73,15 @@ public final class ExpeditionAccessoryRegression {
       craftNecklace(player, ClickType.SWAP, true, 700);
       verifyFrostwardCraft(level, player);
       verifyLoot(level, player);
-      verifyBorrowedSpell(player, session, ExceptionalAccessory.INVISIBILITY);
-      verifyBorrowedSpell(player, session, ExceptionalAccessory.FROSTWAVE);
+      ProgressionRegression.listPlayer(level, player, true);
+      try {
+        MagicData.getPlayerMagicData(player).setServerPlayer(player);
+        MagicData.getPlayerMagicData(player).getSyncedData();
+        verifyBorrowedSpell(player, session, ExceptionalAccessory.INVISIBILITY);
+        verifyBorrowedSpell(player, session, ExceptionalAccessory.FROSTWAVE);
+      } finally {
+        ProgressionRegression.listPlayer(level, player, false);
+      }
       verifyBreath(level, player);
     }
   }
@@ -144,6 +142,22 @@ public final class ExpeditionAccessoryRegression {
     PreparedAbilities.edit(player, 0, accessory.id);
     PreparedAbilities.select(player, 0);
     require(!SpellKnowledge.hasFocus(player), "Test cast uses no spellbook");
+    if (accessory == ExceptionalAccessory.INVISIBILITY) {
+      require(!SpellKnowledge.hasAccess(player), "A new Warrior starts without magic access");
+      require(
+          PreparedAbilities.preparation(player).slots().getFirst().equals(accessory.id)
+              && !accessory.equipped(player).isEmpty(),
+          "Real exceptional ring equipped and prepared");
+      float initial = magic.getMana();
+      PreparedAbilities.cast(player);
+      require(
+          !magic.isCasting()
+              && initial == magic.getMana()
+              && PreparedAbilities.cooldownTicks(player, spell) == 0,
+          "Access denial spends neither mana nor cooldown");
+      AbilitiesRegression.unlock(player, "magic_mastery_1");
+      require(SpellKnowledge.hasAccess(player), "Granted Magic Access");
+    }
     float mana = magic.getMana();
     PreparedAbilities.cast(player);
     require(
@@ -168,8 +182,67 @@ public final class ExpeditionAccessoryRegression {
     require(
         !magic.isCasting() && PreparedAbilities.cooldownTicks(player, spell) == cooldown,
         "Switching rings cannot bypass the shared cooldown");
+    if (accessory == ExceptionalAccessory.INVISIBILITY) verifyRingPowder(player, magic);
     curios.setEquippedCurio("ring", 0, ItemStack.EMPTY);
     PreparedAbilities.edit(player, 0, "");
+  }
+
+  private static void verifyRingPowder(ServerPlayer player, MagicData magic) {
+    var ring = ExceptionalAccessory.INVISIBILITY;
+    var spell = ring.spell();
+    var level = player.serverLevel();
+    var floor = player.blockPosition().below();
+    var block = level.getBlockState(floor);
+    var hand = player.getMainHandItem();
+    float pitch = player.getXRot();
+    try {
+      magic.getPlayerCooldowns().removeCooldown(spell.getSpellId());
+      PreparedAbilities.cast(player);
+      AbilitiesRegression.complete(player);
+      require(
+          player.hasEffect(MobEffectRegistry.TRUE_INVISIBILITY), "The replacement ring can cast");
+      level.setBlockAndUpdate(floor, Blocks.STONE.defaultBlockState());
+      var powder = new ItemStack(item("evasion:revealing_powder"));
+      player.setItemInHand(InteractionHand.MAIN_HAND, powder);
+      player.setXRot(90);
+      powder.use(level, player, InteractionHand.MAIN_HAND);
+      var doses =
+          level.getEntitiesOfClass(
+              SmokeProjectile.class,
+              player.getBoundingBox().inflate(2),
+              projectile -> projectile.getOwner() == player);
+      require(doses.size() == 1 && powder.isEmpty(), "Throw one dose at the floor");
+      var dose = doses.getFirst();
+      for (int tick = 0; tick < 5 && !dose.isRemoved(); tick++) dose.tick();
+      NeoForge.EVENT_BUS.post(new PlayerTickEvent.Post(player));
+      require(
+          dose.isRemoved()
+              && !player.hasEffect(MobEffectRegistry.TRUE_INVISIBILITY)
+              && !ring.equipped(player).isEmpty()
+              && PreparedAbilities.cooldownTicks(player, spell) > 0,
+          "Powder dispels borrowed invisibility without removing the ring or clearing cooldown");
+      // Three casts cost more than the initial reserve. Isolate cooldown from regeneration.
+      magic.setMana(1000);
+      float available = magic.getMana();
+      int shared = PreparedAbilities.cooldownTicks(player, spell);
+      PreparedAbilities.cast(player);
+      require(
+          !magic.isCasting()
+              && magic.getMana() == available
+              && PreparedAbilities.cooldownTicks(player, spell) == shared,
+          "Cannot bypass shared recovery after powder");
+      magic.getPlayerCooldowns().removeCooldown(spell.getSpellId());
+      PreparedAbilities.cast(player);
+      require(magic.isCasting(), "The same mana is sufficient after cooldown");
+      AbilitiesRegression.complete(player);
+      require(
+          magic.getMana() < available && player.hasEffect(MobEffectRegistry.TRUE_INVISIBILITY),
+          "A fresh ring cast succeeds after the burst");
+    } finally {
+      player.setItemInHand(InteractionHand.MAIN_HAND, hand);
+      player.setXRot(pitch);
+      level.setBlockAndUpdate(floor, block);
+    }
   }
 
   private static void verifyBreath(ServerLevel level, ServerPlayer player) {

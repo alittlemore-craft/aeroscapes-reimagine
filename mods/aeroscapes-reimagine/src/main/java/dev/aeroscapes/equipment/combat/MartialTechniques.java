@@ -3,6 +3,7 @@ package dev.aeroscapes.equipment.combat;
 import dev.aeroscapes.magic.AbilityNetwork;
 import dev.aeroscapes.magic.SpellKnowledge;
 import dev.aeroscapes.races.ClassProgression;
+import io.github.alittlemorecraft.smoke_screens.AimedBlink;
 import java.lang.ref.WeakReference;
 import java.util.Comparator;
 import java.util.List;
@@ -114,6 +115,19 @@ public final class MartialTechniques {
     return player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getCompound(COOLDOWNS);
   }
 
+  private static int blinkRank(ServerPlayer player) {
+    if (ClassProgression.hasCombatTalent(player, "aimed_blink_iii")) return 3;
+    return ClassProgression.hasCombatTalent(player, "aimed_blink_ii") ? 2 : 1;
+  }
+
+  private static int duration(ServerPlayer player, MartialTechnique technique) {
+    if (technique.beastmaster())
+      return BeastmasterCompanions.cooldownDuration(player, technique.talent());
+    return technique == MartialTechnique.AIMED_BLINK
+        ? 360 - 40 * blinkRank(player)
+        : technique.cooldownTicks();
+  }
+
   private static int cooldown(ServerPlayer player, MartialTechnique technique) {
     if (technique.beastmaster())
       return BeastmasterCompanions.cooldownTicks(player, technique.talent());
@@ -126,7 +140,7 @@ public final class MartialTechniques {
 
   static void startCooldown(ServerPlayer player, MartialTechnique technique) {
     CompoundTag cooldowns = cooldowns(player);
-    cooldowns.putLong(technique.cooldownKey(), now(player) + technique.cooldownTicks());
+    cooldowns.putLong(technique.cooldownKey(), now(player) + duration(player, technique));
     var persistent = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
     persistent.put(COOLDOWNS, cooldowns);
     player.getPersistentData().put(Player.PERSISTED_NBT_TAG, persistent);
@@ -143,20 +157,26 @@ public final class MartialTechniques {
           new AbilityNetwork.Entry(
               technique.id(),
               MartialTechnique.GROUP,
-              learned ? 1 : 0,
-              1,
-              1,
+              learned ? (technique == MartialTechnique.AIMED_BLINK ? blinkRank(player) : 1) : 0,
+              technique == MartialTechnique.AIMED_BLINK ? 3 : 1,
+              technique == MartialTechnique.AIMED_BLINK ? 3 : 1,
               reason.isEmpty(),
               status.isEmpty() ? reason : status,
               remaining,
-              technique.beastmaster()
-                  ? BeastmasterCompanions.cooldownDuration(player, technique.talent())
-                  : technique.cooldownTicks(),
+              duration(player, technique),
               0));
     }
   }
 
   public static void activate(ServerPlayer player, MartialTechnique technique) {
+    activate(player, technique, 0, null);
+  }
+
+  public static void activate(
+      ServerPlayer player,
+      MartialTechnique technique,
+      int side,
+      @org.jetbrains.annotations.Nullable AbilityNetwork.Blink blink) {
     if (technique.beastmaster()) {
       BeastmasterCompanions.activate(player, technique.talent());
       return;
@@ -169,6 +189,19 @@ public final class MartialTechniques {
     }
     long end = now(player) + technique.windowTicks();
     switch (technique) {
+      case SLIPSTEP, AIMED_BLINK -> {
+        int direction =
+            ClassProgression.hasCombatTalent(player, "side_slipstep") ? Integer.signum(side) : 0;
+        boolean moved =
+            technique == MartialTechnique.AIMED_BLINK
+                ? blink != null
+                    && AimedBlink.blink(player, blinkRank(player), blink.point(), blink.supported())
+                : io.github.alittlemorecraft.smoke_screens.SlipstepMotion.dash(player, direction);
+        if (!moved) {
+          SpellKnowledge.message(player, "technique_blocked");
+          return;
+        }
+      }
       case DASH, DISENGAGE -> {
         Vec3 forward = Vec3.directionFromRotation(0.0F, player.getYRot());
         if (!step(player, forward.scale(technique == MartialTechnique.DASH ? 6.0 : -5.0))) {
@@ -231,6 +264,8 @@ public final class MartialTechniques {
       case SLOWING_SHOT, MARKING_SHOT, QUICK_SHOT, TRIPLE_SHOT, POISONER_BOW_SHOT ->
           MartialArchery.reason(player, technique);
       case DASH, DISENGAGE -> footworkReason(player);
+      case SLIPSTEP -> player.onGround() && !player.isPassenger() ? "" : "technique_ground";
+      case AIMED_BLINK -> AimedBlink.canAim(player) ? "" : "technique_unavailable";
       case POISONER_PREPARED_HIT -> "";
       case BEASTMASTER_FOX,
           BEASTMASTER_WOLF,
@@ -280,7 +315,7 @@ public final class MartialTechniques {
       case SLOWING_SHOT, MARKING_SHOT, QUICK_SHOT, TRIPLE_SHOT, POISONER_BOW_SHOT ->
           MartialArchery.status(player, technique);
       case SHIELD_BRACE -> braced(player) ? PRIMED : "";
-      case SHIELD_SHOVE -> "";
+      case SLIPSTEP, AIMED_BLINK, SHIELD_SHOVE -> "";
       case OFFENSIVE_STANCE -> offensiveStance(player) ? PRIMED : "";
       case DUELIST_PARRY -> parryActive(player) ? PRIMED : "";
       case POISONER_PREPARED_HIT -> Poisoner.primed(player) ? PRIMED : "";

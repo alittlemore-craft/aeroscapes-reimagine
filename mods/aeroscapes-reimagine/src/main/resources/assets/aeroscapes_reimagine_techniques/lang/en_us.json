@@ -112,5 +112,16 @@
   "aeroscapes_reimagine.technique.poisoner_bow_shot.name": "Poisoned Shot",
   "aeroscapes_reimagine.technique.poisoner_bow_shot.description": "Cast with a regular bow and an ordinary arrow to fire automatically at full draw. One arrow is spent even with Infinity. A direct hit can poison one target.",
   "aeroscapes_reimagine.technique.poisoner_prepared_hit.name": "Prepared Poison",
-  "aeroscapes_reimagine.technique.poisoner_prepared_hit.description": "Prime your next direct melee hit with Poison II. A miss or a fully blocked hit keeps it ready for up to eight seconds."
+  "aeroscapes_reimagine.technique.poisoner_prepared_hit.description": "Prime your next direct melee hit with Poison II. A miss or a fully blocked hit keeps it ready for up to eight seconds.",
+  "aeroscapes_reimagine.technique.slipstep.name": "Slipstep",
+  "aeroscapes_reimagine.technique.slipstep.description": "Slip up to 10 blocks forward on solid ground, leaving smoke behind. Sneak to go backward. Recharges in 5 seconds.",
+  "aeroscapes_reimagine.technique.side_slipstep.name": "Side Slipstep",
+  "aeroscapes_reimagine.technique.side_slipstep.description": "Hold left or right during Slipstep to move up to 5 blocks sideways. Uses the same cooldown.",
+  "aeroscapes_reimagine.abilities.aimed_blink_controls": "Tap the middle mouse button to aim, then tap again to blink. Esc cancels. Aim at a lip to land on top or into open air to blink the full distance. Amber means the fall continues. Release the hook first if hanging.",
+  "aeroscapes_reimagine.technique.aimed_blink.name": "Aimed Blink",
+  "aeroscapes_reimagine.technique.aimed_blink.description": "Tap the middle mouse button to aim, then tap again to blink. Esc cancels. Aim at a lip to land on top or into open air to blink the full distance. Amber means the fall continues. Release the hook first if hanging. Range 16 blocks. Recharges in 16 seconds.",
+  "aeroscapes_reimagine.technique.aimed_blink_ii.name": "Aimed Blink II",
+  "aeroscapes_reimagine.technique.aimed_blink_ii.description": "Range increases to 20 blocks. Recharges in 14 seconds.",
+  "aeroscapes_reimagine.technique.aimed_blink_iii.name": "Aimed Blink III",
+  "aeroscapes_reimagine.technique.aimed_blink_iii.description": "Range increases to 24 blocks. Recharges in 12 seconds."
 }

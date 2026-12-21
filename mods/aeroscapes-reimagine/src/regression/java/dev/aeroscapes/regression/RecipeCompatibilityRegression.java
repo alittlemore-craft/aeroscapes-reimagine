@@ -1090,7 +1090,7 @@ public final class RecipeCompatibilityRegression {
 
   static void verifySmokeShell(ServerLevel level) {
     var plate = stack("create:iron_sheet");
-    var charge = stack("smoke_screens:smoke_charge");
+    var charge = stack("evasion:smoke_charge");
     var ingredients =
         List.of(
             plate,

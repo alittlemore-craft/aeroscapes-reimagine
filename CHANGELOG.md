@@ -4,6 +4,26 @@ description: Version history.
 status: available
 ---
 
+## 1.6.0
+
+### 1.5.1
+
+- Endurance `0.5.0` adds reusable ropes, iron pitons and sliding rings. Several players can share a rope.
+- Players can grab a rope within two blocks, swing and switch to a nearby rope. They can cross spans inclined up to 45°.
+- Climber reduces stamina costs for hanging from and climbing ropes by 10%.
+- Short characters no longer catch the edge when jumping up one block.
+- Rapid glider descent now defaults to Left Shift.
+- Rangers can learn Slipstep and Aimed Blink independently after Disengage. The Ranger point cap increased from 48 to 59.
+- Aimed Blink has a range of 16, 20 or 24 blocks by rank. The reticle warns of a fall. Blinking into open air preserves fall distance.
+- The Slipstep Phial and all three Blink Phials are unavailable in Survival.
+- Evasion `0.1.0.alpha.7` adds Revealing Powder, which dispels Invisibility and True Invisibility for everyone in range.
+- In Survival, knives stuck in blocks can be recovered for one minute.
+- The Evasion command namespace changed from `smoke_screens` to `evasion`. A world backup is required before updating. Rollback requires that backup and the previous pack version.
+- In Sky Fauna `0.1.0.alpha.7`, a whale tail flick launches players 15 blocks up. The updraft slows descent on a Basic Glider and lifts Woven and Reinforced Gliders.
+- Fresh whale remains contain 72 meat blocks and 18 blubber blocks. Giant whale skeletons generate on the largest islands in new chunks. Ordinary fossils are about half as common.
+- Held Models `0.1.0.alpha.8` adds 3D models for climbing gear, Revealing Powder and Blink Phials. Fixed flickering on trident prongs.
+- Updated the models for hammers and tools made of Aeternium, Thallasium and Cincinnasite.
+
 ## 1.5.0
 
 - Endurance `0.4.0` catches ledges by holding Jump or pressing it again in midair by default. Catch mode and the catch and assist keys are configurable. Controls appear on the first five hangs.

@@ -41,6 +41,23 @@ public final class AbilityNetwork {
             PreparedAbilities.select(player, message.wheel(), message.slot(), message.sequence());
         });
     registrar.playToServer(
+        Blink.TYPE,
+        Blink.CODEC,
+        (message, context) -> {
+          if (context.player() instanceof ServerPlayer player
+              && !dev.aeroscapes.races.RaceIdentity.awaitingChoice(player))
+            PreparedAbilities.escape(player, MartialTechnique.AIMED_BLINK, 0, message);
+        });
+    registrar.playToServer(
+        Slipstep.TYPE,
+        Slipstep.CODEC,
+        (message, context) -> {
+          if (context.player() instanceof ServerPlayer player
+              && !dev.aeroscapes.races.RaceIdentity.awaitingChoice(player)) {
+            PreparedAbilities.escape(player, MartialTechnique.SLIPSTEP, message.side(), null);
+          }
+        });
+    registrar.playToServer(
         Cast.TYPE,
         Cast.CODEC,
         (message, context) -> {
@@ -441,6 +458,35 @@ public final class AbilityNetwork {
 
     @Override
     public Type<Select> type() {
+      return TYPE;
+    }
+  }
+
+  public record Blink(Vec3 point, boolean supported) implements CustomPacketPayload {
+    public static final Type<Blink> TYPE = AbilityNetwork.type("aimed_blink");
+    public static final StreamCodec<RegistryFriendlyByteBuf, Blink> CODEC =
+        StreamCodec.of(
+            (buffer, message) -> {
+              buffer.writeVec3(message.point());
+              buffer.writeBoolean(message.supported());
+            },
+            buffer -> new Blink(buffer.readVec3(), buffer.readBoolean()));
+
+    @Override
+    public Type<Blink> type() {
+      return TYPE;
+    }
+  }
+
+  public record Slipstep(int side) implements CustomPacketPayload {
+    public static final Type<Slipstep> TYPE = AbilityNetwork.type("slipstep");
+    public static final StreamCodec<RegistryFriendlyByteBuf, Slipstep> CODEC =
+        StreamCodec.of(
+            (buffer, message) -> buffer.writeByte(message.side()),
+            buffer -> new Slipstep(buffer.readByte()));
+
+    @Override
+    public Type<Slipstep> type() {
       return TYPE;
     }
   }

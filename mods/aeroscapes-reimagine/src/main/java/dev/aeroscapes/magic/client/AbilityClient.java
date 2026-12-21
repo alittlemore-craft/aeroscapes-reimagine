@@ -299,7 +299,18 @@ public final class AbilityClient {
   }
 
   public static void cast() {
-    PacketDistributor.sendToServer(new AbilityNetwork.Cast());
+    var technique = MartialTechnique.byId(slot(selectedSlot()));
+    if (technique == MartialTechnique.AIMED_BLINK) {
+      var entry = selected();
+      if (entry == null || entry.level() <= 0 || cooldown(entry) > 0) return;
+      dev.aeroscapes.magic.SpellMouseControls.blink(entry.level());
+    } else if (technique == MartialTechnique.SLIPSTEP) {
+      var keys = Minecraft.getInstance().options;
+      int side = Boolean.compare(keys.keyRight.isDown(), keys.keyLeft.isDown());
+      PacketDistributor.sendToServer(new AbilityNetwork.Slipstep(side));
+    } else {
+      PacketDistributor.sendToServer(new AbilityNetwork.Cast());
+    }
   }
 
   public static void edit(int wheel, int slot, String id) {

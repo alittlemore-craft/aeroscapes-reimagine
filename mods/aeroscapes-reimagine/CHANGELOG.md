@@ -2,6 +2,16 @@
 
 [Русский](CHANGELOG.ru.md)
 
+## Pack 1.5.1
+
+- Slipstep and Aimed Blink unlock independently after Disengage. Added Side Slipstep and two Aimed Blink upgrades.
+- The Ranger point cap increased from 48 to 59.
+- With Aimed Blink selected, one middle click starts aiming and a second confirms the destination. Esc cancels aiming.
+- The Slipstep Phial and all three Blink Phials are unavailable in Survival.
+- Climber reduces stamina costs for hanging from and climbing ropes by 10%.
+- Giant whale skeletons generate on the largest islands in new chunks.
+- Updated the models for hammers and tools made of Aeternium, Thallasium and Cincinnasite.
+
 ## Pack 1.5.0
 
 - Firm Grip, Light Step and Climber each cost 3 Survival points and reduce stamina use for their activity by 10%. The point limit is 64. Ground jumps cost 5 stamina before discounts.

@@ -300,7 +300,17 @@ public final class AbilitiesScreen extends Screen {
       paragraphs.add(AbilityClient.name(entry.id()));
       paragraphs.add(AbilityClient.school(entry));
       var technique = MartialTechnique.byId(entry.id());
-      if (technique != null) {
+      if (technique == MartialTechnique.AIMED_BLINK) {
+        if (entry.level() < 2) paragraphs.add(technique.description());
+        else {
+          paragraphs.add(AbilityClient.text("aimed_blink_controls"));
+          paragraphs.add(
+              Component.translatable(
+                  entry.level() == 2
+                      ? "aeroscapes_reimagine.technique.aimed_blink_ii.description"
+                      : "aeroscapes_reimagine.technique.aimed_blink_iii.description"));
+        }
+      } else if (technique != null) {
         paragraphs.add(technique.description());
         if (technique.cooldownTicks() > 0)
           paragraphs.add(AbilityClient.text("technique_cooldown", technique.cooldownTicks() / 20));

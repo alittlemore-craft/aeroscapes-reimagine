@@ -1,5 +1,6 @@
 package dev.aeroscapes.magic.client;
 
+import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
@@ -137,14 +138,18 @@ public final class AbilityWheel {
         id.isEmpty()
             ? AbilityClient.text(selected < 0 ? "wheel_hint" : "empty")
             : AbilityClient.name(id);
-    graphics.drawCenteredString(game.font, name, centerX, centerY + 86, AbilityWidgets.GOLD);
     var entry = AbilityClient.entry(id);
-    if (entry != null) {
-      int y = centerY + 99;
-      for (var line : AbilityClient.statusLines(entry)) {
-        graphics.drawCenteredString(game.font, line, centerX, y, AbilityWidgets.TEXT);
-        y += game.font.lineHeight + 1;
-      }
+    var lines = entry == null ? List.<Component>of() : AbilityClient.statusLines(entry);
+    int lineHeight = game.font.lineHeight + 1;
+    int height = 13 + lines.size() * lineHeight;
+    // Keep the entire caption clear of the bottom HUD, including the mana bar.
+    int y = centerY + 86;
+    if (y + height > graphics.guiHeight() - 68) y = centerY - 82 - height;
+    graphics.drawCenteredString(game.font, name, centerX, y, AbilityWidgets.GOLD);
+    y += 13;
+    for (var line : lines) {
+      graphics.drawCenteredString(game.font, line, centerX, y, AbilityWidgets.TEXT);
+      y += lineHeight;
     }
   }
 }

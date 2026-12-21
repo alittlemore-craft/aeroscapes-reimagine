@@ -21,6 +21,7 @@ import dev.aeroscapes.races.Race;
 import dev.aeroscapes.races.RaceIdentity;
 import harmonised.pmmo.api.APIUtils;
 import harmonised.pmmo.storage.Experience.XpLevel;
+import io.github.alittlemorecraft.smoke_screens.AimedBlink;
 import io.github.alittlemorecraft.smoke_screens.SmokeArrows;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.item.weapons.AutoloaderCrossbow;
@@ -135,6 +136,7 @@ final class MartialClassRegression {
         }
       }
     }
+    verifyEscapes(level, pos);
     verifyDash(level, pos);
     verifyDisengage(level, pos, 5);
     verifyDisengage(level, pos, 3);
@@ -273,6 +275,119 @@ final class MartialClassRegression {
                 .orElseThrow()
             == Skill.State.UNLOCKED,
         "Fixture unlocks " + skill);
+  }
+
+  private static void verifyEscapes(ServerLevel level, Vec3 position) {
+    var blink = MartialTechnique.AIMED_BLINK;
+    var slip = MartialTechnique.SLIPSTEP;
+    for (CharacterClass role : CharacterClass.selectable()) {
+      try (var session =
+          TestShipPlayerSession.create(level, UUID.randomUUID(), "EscapeFixture", position, null)) {
+        var player = session.player;
+        ProgressionRegression.listPlayer(level, player, true);
+        try {
+          PlayerLifecycleEvents.onPlayerLogin(new PlayerEvent.PlayerLoggedInEvent(player));
+          require(
+              RaceIdentity.choose(
+                  player,
+                  Race.HUMAN,
+                  0,
+                  role,
+                  role.starters().getFirst(),
+                  Profession.BLACKSMITH,
+                  "material_repair"),
+              "Choose class for escape test");
+          var skills = SkillsMod.getInstance();
+          skills.setPoints(
+              player, RANGER, ResourceLocation.parse("aeroscapes_reimagine:escapes"), 20, true);
+          int rank = 0;
+          for (String node :
+              List.of(
+                  "quick_recovery",
+                  "disengage",
+                  "aimed_blink",
+                  "aimed_blink_ii",
+                  "aimed_blink_iii",
+                  "slipstep",
+                  "side_slipstep")) {
+            if (skills.getSkillState(player, RANGER, node).orElseThrow() != Skill.State.UNLOCKED)
+              skills.tryUnlockSkill(player, RANGER, node, false);
+            require(
+                skills.getSkillState(player, RANGER, node).orElseThrow() == Skill.State.UNLOCKED,
+                role + " can purchase " + node);
+            if (node.startsWith("aimed_blink")) {
+              rank++;
+              PreparedAbilities.sync(player, true);
+              var entry = techniqueEntry(session, blink);
+              require(
+                  entry.level() == rank && entry.cooldownDurationTicks() == 360 - rank * 40,
+                  "Blink rank and recovery");
+              require(
+                  !MartialTechniques.learned(player, slip),
+                  "Blink does not grant or require Slipstep");
+            }
+          }
+          for (int wheel = 0; wheel < 3; wheel++) {
+            PreparedAbilities.edit(player, wheel, 0, blink.id());
+            PreparedAbilities.edit(player, wheel, 1, slip.id());
+            PreparedAbilities.select(player, wheel, 0);
+            var slots = PreparedAbilities.preparation(player).slots();
+            require(
+                slots.get(0).equals(blink.id()) && slots.get(1).equals(slip.id()),
+                "Prepare both escapes on wheel " + wheel);
+            PreparedAbilities.cast(player);
+            require(
+                cooldown(session, blink) == 0 && player.position().equals(position),
+                "Untargeted cast cannot blink");
+          }
+          session.look(0, 0);
+          var wall = BlockPos.containing(player.getEyePosition()).south(22);
+          var previous = level.getBlockState(wall);
+          var cap = level.getBlockState(wall.above());
+          level.setBlockAndUpdate(wall, Blocks.STONE.defaultBlockState());
+          level.setBlockAndUpdate(wall.above(), Blocks.STONE.defaultBlockState());
+          try {
+            var target = AimedBlink.aim(player, 3, 1);
+            var shorter = AimedBlink.aim(player, 2, 1);
+            require(
+                target.valid()
+                    && !target.supported()
+                    && target.point().z > wall.getZ() - 1
+                    && target.point().z < wall.getZ()
+                    && shorter.valid()
+                    && !shorter.supported()
+                    && shorter.point().distanceToSqr(position.add(0, 0, 20)) < 1e-8,
+                "Rank II ends in air at its limit while rank III reaches the wall");
+            var request = new AbilityNetwork.Blink(target.point(), false);
+            if (role == CharacterClass.RANGER)
+              EvasionEquipmentRegression.verifySuspendedBlink(
+                  session,
+                  target,
+                  () -> {
+                    session.receivePlayPayload(request, "6");
+                    var denied = techniqueEntry(session, blink);
+                    require(
+                        denied.cooldownTicks() == 0
+                            && denied.reason().equals("technique_unavailable"),
+                        "Hanging disables prepared Blink without spending cooldown");
+                  });
+            session.receivePlayPayload(request, "6");
+            PreparedAbilities.sync(player, true);
+            require(
+                player.position().distanceTo(position) > 20
+                    && cooldown(session, blink) == 240
+                    && cooldown(session, slip) == 0
+                    && cooldown(session, MartialTechnique.DISENGAGE) == 0,
+                "Aimed Blink III without a phial leaves both escapes ready");
+          } finally {
+            level.setBlockAndUpdate(wall.above(), cap);
+            level.setBlockAndUpdate(wall, previous);
+          }
+        } finally {
+          ProgressionRegression.listPlayer(level, player, false);
+        }
+      }
+    }
   }
 
   private static void verifyDash(ServerLevel level, Vec3 position) {
@@ -1249,9 +1364,7 @@ final class MartialClassRegression {
   private static ItemStack smokeAmmo() {
     var arrow = Items.ARROW.getDefaultInstance();
     CustomData.update(
-        DataComponents.CUSTOM_DATA,
-        arrow,
-        data -> data.putBoolean("aeroscapes_reimagine:smoke_arrow", true));
+        DataComponents.CUSTOM_DATA, arrow, data -> data.putBoolean("evasion:smoke_arrow", true));
     return arrow;
   }
 
@@ -1278,7 +1391,7 @@ final class MartialClassRegression {
   }
 
   static ItemStack craftSmokeArrow(ServerLevel level) {
-    var recipeId = ResourceLocation.parse("aeroscapes_reimagine:smoke_arrow");
+    var recipeId = ResourceLocation.parse("evasion:smoke_arrow");
     var packing =
         CraftingInput.of(
             2,

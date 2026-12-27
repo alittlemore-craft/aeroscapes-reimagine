@@ -27,7 +27,7 @@ jobs:
           enable-cache: true
           cache-local-path: .cache/uv
           cache-dependency-glob: tools/pack/uv.lock
-      - run: make sync verify
+      - run: make seed-map-ci sync verify
         env:
           # Use the same recompiled NeoForge classes as local builds.
           GRADLE: >-

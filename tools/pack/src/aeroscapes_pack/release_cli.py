@@ -14,8 +14,14 @@ from aeroscapes_pack.github_release import checksum, file_checksum, publish_rele
 from aeroscapes_pack.local_client_zip import verify_client_zip
 from aeroscapes_pack.models import Project, load_artifacts
 from aeroscapes_pack.pack import check_project, verify_mrpack
-from aeroscapes_pack.release import release_changelog_sections, version_key
+from aeroscapes_pack.release import (
+    DOCS_SITE,
+    release_changelog_sections,
+    release_media,
+    version_key,
+)
 from aeroscapes_pack.release_client_zip import MAX_RELEASE_ASSET_BYTES, release_zip_name
+from aeroscapes_pack.release_seed_map import PACKAGES, check_map_package, check_map_target
 from aeroscapes_pack.runtime import executable, run_command
 
 
@@ -50,12 +56,12 @@ def release_body(
         commits.append(
             f"- [{sha[:7]}](https://github.com/{github.repository}/commit/{sha}) {subject}"
         )
-    site = "https://alittlemore-craft.github.io/docs/"
     body = (
+        f"{release_media(project.root, version)}"
         f"## English\n\n{english}\n\n## Русский\n\n{russian}\n\n"
         f"## Pull requests\n\n{generated}\n\n## Commits\n\n"
         + "\n".join(commits)
-        + f"\n\n[Changelog]({site}en/changelog/) · [Documentation]({site})\n"
+        + f"\n\n[Changelog]({DOCS_SITE}en/changelog/) · [Documentation]({DOCS_SITE})\n"
         + f"\n<!-- aeroscapes-ci-commit:{commit} -->\n"
     )
     if len(body.encode()) > 120_000:
@@ -97,9 +103,11 @@ def ci_artifact_path(github: GitHub, run_id: int, expected: str) -> str:
     return f"/actions/artifacts/{artifact_id}/zip"
 
 
-def checked_artifact(github: GitHub, run_id: int, attempt: int, name: str) -> bytes:
+def checked_artifact(
+    github: GitHub, run_id: int, attempt: int, name: str, *, prefix: str = "release"
+) -> bytes:
     """Read only the immutable artifact belonging to the successful CI attempt."""
-    expected = f"release-{run_id}-{attempt}"
+    expected = f"{prefix}-{run_id}-{attempt}"
     content = github.request("GET", ci_artifact_path(github, run_id, expected))
     if content is None:
         raise PackError(f"CI artifact {expected} could not be downloaded")
@@ -107,10 +115,23 @@ def checked_artifact(github: GitHub, run_id: int, attempt: int, name: str) -> by
         names = archive.namelist()
         if len(names) != 2 or set(names) != {name, name + ".sha256"}:
             raise PackError("Unexpected files in the verified CI artifact")
+        if archive.getinfo(name + ".sha256").file_size > 256:
+            raise PackError("Oversized artifact checksum")
+        if name in PACKAGES and archive.getinfo(name).file_size > 128 * 1024**2:
+            raise PackError("Oversized seed-map download")
         result = archive.read(name)
         if archive.read(name + ".sha256") != checksum(name, result):
             raise PackError("CI artifact checksum differs")
         return result
+
+
+def checked_map_packages(github: GitHub, run_id: int, attempt: int) -> dict[str, bytes]:
+    packages: dict[str, bytes] = {}
+    for name in PACKAGES:
+        content = checked_artifact(github, run_id, attempt, name, prefix=name)
+        check_map_package(name, content)
+        packages[name] = content
+    return packages
 
 
 def checked_client_zip(github: GitHub, run_id: int, attempt: int, target: Path) -> None:
@@ -153,10 +174,15 @@ def publish_checked_run(
             client_zip = Path(directory) / client_name
             checked_client_zip(github, run_id, attempt, client_zip)
             verify_client_zip(client_zip, source)
+        packages = None
+        if check_map_target(source_project.root, version):
+            packages = checked_map_packages(github, run_id, attempt)
         github.ensure_immutable_enabled()
         existing = next((item for item in github.releases() if item.tag == f"v{version}"), None)
         body = (
             "" if existing else release_body(source_project, github, version, commit, project.root)
         )
-        result = publish_release(github, version, commit, artifact, body, client_zip=client_zip)
+        result = publish_release(
+            github, version, commit, artifact, body, client_zip=client_zip, map_packages=packages
+        )
         return f"GitHub release {version}: {result}"

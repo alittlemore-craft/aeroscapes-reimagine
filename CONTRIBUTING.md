@@ -4,6 +4,11 @@ Use the root [Makefile](Makefile) from the repository root. Gameplay data belong
 
 ## Environment
 
+Use Rust 1.100.1 with rustfmt and Clippy for the [desktop map](tools/seed-map/README.md).
+Run `make seed-map-check` for a focused check and `make seed-map-package` for
+the native package. The Linux AppImage needs squashfs-tools. For a new pack
+version check the generator profile and update the app target before release.
+
 Python 3.14.10 is selected by [`tools/pack/.python-version`](tools/pack/.python-version). [`pyproject.toml`](tools/pack/pyproject.toml) owns Python dependencies and quality config; [`uv.lock`](tools/pack/uv.lock) pins packages and hashes. uv manages the ignored `tools/pack/.venv/`. Root Make sets `UV_CACHE_DIR`, `UV_PYTHON_INSTALL_DIR` and `UV_PYTHON_BIN_DIR` beneath `.cache/uv/`; no requirements-file or global Python-package workflow exists.
 
 Set `JAVA_HOME` and `JAVA_HOME_25_X64` to Corretto 25 and `JAVA_HOME_21_X64` to Zulu 21. Use the exact archives pinned in [`toolchain.json`](toolchain.json) when rebuilding bundled JARs. CI passes `-Porg.gradle.java.installations.auto-detect=false` to use the pinned JDKs and compares every rebuilt JAR byte for byte. The companion mod keeps its Gradle wrapper, tooling versions and dependency verification in [`mods/aeroscapes-reimagine/`](mods/aeroscapes-reimagine/). Compilation uses `-Xlint:all -Werror`. Checks include Spotless, PMD and policy tests. Gradle verifies dependency hashes and caches downloads under `.cache/gradle/`.
@@ -13,6 +18,8 @@ The companion and standalone mods enable Minecraft API recompilation explicitly.
 Player documentation and its site checks live in [ALittleMore Craft Docs](https://github.com/alittlemore-craft/docs). See its [published site](https://alittlemore-craft.github.io/docs/).
 
 Go 1.27.4 runs the pinned actionlint module in [`tools/actions/`](tools/actions/) during `make verify`; its manifest and checksum lock own those tooling dependencies. Packwiz bootstrap/refresh/export also needs Go. Packwiz's commit and download installer hashes live in [`toolchain.json`](toolchain.json). `make verify` does not invoke Minecraft. Tool execution and headless checks target the current POSIX environment; Windows and extra Python versions are not supported claims.
+
+The offline [seed-map](tools/seed-map/README.md) desktop app uses its own Rust toolchain and lockfile. Run `make seed-map` and `make seed-map-check` independently. The [structure survey](tools/seed-map/tools/survey/README.md) is for disposable test servers only. Neither the app nor its diagnostic jar belongs in the game archive.
 
 ## Supported commands
 

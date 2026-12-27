@@ -7,6 +7,8 @@ from pathlib import Path
 
 from aeroscapes_pack.data import PackError, array, field, json_value, table
 
+DOCS_SITE = "https://alittlemore-craft.github.io/docs/"
+
 
 def archive_fingerprint(path: Path) -> str:
     with zipfile.ZipFile(path) as archive:
@@ -108,6 +110,37 @@ def release_changelog_sections(root: Path, version: str) -> tuple[str, str]:
         changelog_section(english.read_text(encoding="utf-8"), version),
         changelog_section(russian.read_text(encoding="utf-8"), version),
     )
+
+
+def release_media(root: Path, version: str) -> str:
+    """Render only the media selected for this exact checked version."""
+    import re
+
+    version_key(version)
+    pointer = root / "tools/pack/release-media" / f"{version}.txt"
+    if not pointer.exists():
+        return ""
+    lines = pointer.read_text(encoding="utf-8").splitlines()
+    if len(lines) not in (2, 3):
+        raise PackError(f"Expected image URL, alt text and optional gallery anchor in {pointer}")
+    image, alt, *video = lines
+    if not re.fullmatch(
+        r"https://raw\.githubusercontent\.com/alittlemore-craft/[a-z0-9-]+/[0-9a-f]{40}/"
+        r"(?:[\w-]+/)*[\w-]+\.(?:png|jpe?g|webp)",
+        image,
+    ):
+        raise PackError(f"Expected a project image pinned to a full commit in {pointer}")
+    if not alt.strip() or not re.fullmatch(r"[\w ,.'’·-]+", alt):
+        raise PackError(f"Expected plain image alt text in {pointer}")
+    english = f"{DOCS_SITE}en/changelog/#release-{version}"
+    russian = f"{DOCS_SITE}ru/changelog/#release-{version}"
+    links = f"[Release highlights]({english}) · [Обзор версии]({russian})"
+    if video:
+        if not re.fullmatch(r"[a-z0-9-]+", video[0]):
+            raise PackError(f"Invalid gallery anchor in {pointer}")
+        links += f" · [Video]({DOCS_SITE}en/gallery/#{video[0]})"
+        links += f" · [Видео]({DOCS_SITE}ru/gallery/#{video[0]})"
+    return f"[![{alt}]({image})]({english})\n\n{links}\n\n"
 
 
 def release_decision(version: str, published: tuple[str, ...], matches: bool | None) -> str:

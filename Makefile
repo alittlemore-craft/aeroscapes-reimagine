@@ -14,6 +14,23 @@ export GOCACHE := $(CURDIR)/.cache/go-build
 export GOMODCACHE := $(CURDIR)/.cache/go-mod
 export JAVA_HOME
 
+.PHONY: seed-map seed-map-check seed-map-profile seed-map-compare
+seed-map:
+	cd tools/seed-map && cargo build --release --locked
+
+seed-map-check:
+	cd tools/seed-map && cargo fmt --check
+	cd tools/seed-map && cargo test --release --locked
+	cd tools/seed-map && cargo clippy --release --locked --all-targets -- -D warnings
+
+seed-map-profile:
+	@test -n "$(SURVEY)" || { echo "Set SURVEY to the server's seed-map-survey directory"; exit 2; }
+	$(UV_RUN) aeroscapes-pack seed-map structures --directory "$(SURVEY)" --target tools/seed-map
+
+seed-map-compare:
+	@test -n "$(SURVEYS)" || { echo "Set SURVEYS to the survey directories"; exit 2; }
+	cargo run --manifest-path tools/seed-map/Cargo.toml --release --locked --example jigsaw -- $(SURVEYS)
+
 ci-java:
 	tools/ci/install-java.sh
 
@@ -22,7 +39,7 @@ pack-sync:
 
 sync: pack-sync
 
-verify: quality check test modrinth-profile-check
+verify: quality check test modrinth-profile-check seed-map-check
 
 quality: lint typecheck security deadcode yaml workflows companion-check
 
@@ -116,3 +133,10 @@ release-curseforge:
 .PHONY: build-release-client-zip
 build-release-client-zip:
 	$(UV_RUN) aeroscapes-pack build-release-client-zip
+
+.PHONY: seed-map-ci seed-map-package
+seed-map-ci:
+	bash tools/seed-map/packaging/package.sh setup
+
+seed-map-package: seed-map
+	cd tools/seed-map && bash packaging/package.sh

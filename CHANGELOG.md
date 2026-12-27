@@ -4,6 +4,12 @@ description: Version history.
 status: available
 ---
 
+## 1.7.0
+
+### 1.6.1
+
+- The experimental `seed-map` 0.1.0 desktop app shows Overworld islands, heights and biomes from a seed. It predicts starts for 96 of 125 structure sets. Separate downloads are available for Windows, macOS and Linux.
+
 ## 1.6.0
 
 - Endurance `0.6.0` adds climbing picks, safety tethers, zipline trolleys and stopper rings. A tether catches an exhausted climber and wears while the climber hangs and recovers stamina.

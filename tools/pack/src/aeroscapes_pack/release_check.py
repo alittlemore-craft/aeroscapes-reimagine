@@ -13,9 +13,11 @@ from aeroscapes_pack.release import (
     archive_fingerprint,
     release_changelog_sections,
     release_decision,
+    release_media,
     require_release_title,
     version_key,
 )
+from aeroscapes_pack.release_seed_map import check_map_target
 
 
 def integration_title(event_name: str, payload: object, repository: str) -> str | None:
@@ -87,7 +89,9 @@ def main() -> int:
         artifact = project.root / "dist" / f"aeroscapes-reimagine-{version}.mrpack"
         github = GitHub(repository, os.environ.get("GITHUB_TOKEN", ""))
         if check_candidate(github, version, artifact, title):
+            check_map_target(project.root, version)
             release_changelog_sections(project.root, version)
+            release_media(project.root, version)
             print(f"Release integration checked: {version}")
         else:
             print(f"Export matches published {version}: no new pack release")

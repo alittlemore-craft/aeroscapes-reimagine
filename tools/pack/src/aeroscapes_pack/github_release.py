@@ -9,6 +9,7 @@ from typing import Protocol
 from aeroscapes_pack.data import PackError
 from aeroscapes_pack.files import digest
 from aeroscapes_pack.release import archive_fingerprint, release_decision, version_key
+from aeroscapes_pack.release_seed_map import PACKAGES
 
 
 @dataclass(frozen=True, slots=True)
@@ -68,6 +69,25 @@ def ensure_client_zip_assets(store: ReleaseStore, release: Release, archive: Pat
         raise PackError(f"Release {release.tag} has no matching client ZIP checksum")
 
 
+def ensure_map_assets(store: ReleaseStore, release: Release, packages: dict[str, bytes]) -> None:
+    for name, content in packages.items():
+        remote = store.asset_digest(release, name)
+        if remote is None and release.draft:
+            store.upload(release, name, content)
+            remote = store.asset_digest(release, name)
+        # Rebuilding after a documentation-only push can change ZIP timestamps.
+        # The original immutable download must still match its own checksum.
+        if remote is None or (release.draft and remote != hashlib.sha256(content).hexdigest()):
+            raise PackError(f"Missing or different seed-map package {name}")
+        expected = checksum_line(name, remote)
+        sidecar = name + ".sha256"
+        current = store.asset(release, sidecar)
+        if current is None and release.draft:
+            store.upload(release, sidecar, expected)
+        elif current != expected:
+            raise PackError(f"Invalid seed-map checksum for {name}")
+
+
 def publish_release(
     store: ReleaseStore,
     version: str,
@@ -76,8 +96,11 @@ def publish_release(
     body: str,
     *,
     client_zip: Path | None = None,
+    map_packages: dict[str, bytes] | None = None,
 ) -> str:
     version_key(version)
+    if map_packages is not None and set(map_packages) != set(PACKAGES):
+        raise PackError("Incomplete seed-map package set")
     tag = f"v{version}"
     releases = store.releases()
     matching = [release for release in releases if release.tag == tag]
@@ -106,6 +129,8 @@ def publish_release(
         release_decision(version, published, matches)
         if client_zip is not None:
             ensure_client_zip_assets(store, current, client_zip)
+        if map_packages is not None:
+            ensure_map_assets(store, current, map_packages)
         return "skipped"
     release_decision(version, published, None)
     tagged = store.tag_commit(tag)
@@ -132,6 +157,8 @@ def publish_release(
         raise PackError(f"Draft {tag} contains an invalid checksum; do not overwrite it")
     if client_zip is not None:
         ensure_client_zip_assets(store, current, client_zip)
+    if map_packages is not None:
+        ensure_map_assets(store, current, map_packages)
     tagged = store.tag_commit(tag)
     if tagged is None:
         store.create_tag(tag, commit)

@@ -199,6 +199,27 @@ def test_release_recovers_draft_without_replacing_verified_asset(tmp_path: Path)
     assert fresh.release is not None
     assert not fresh.release.prerelease
 
+    from aeroscapes_pack.release_seed_map import PACKAGES
+
+    desktop = Store()
+    downloads = {name: name.encode() for name in PACKAGES}
+    with pytest.raises(PackError, match="Incomplete"):
+        publish_release(desktop, "1.6.1", "d" * 40, artifact, "notes", map_packages={"one": b"x"})
+    assert desktop.release is None
+    desktop.release = Release(2, "v1.6.1", True, False, "d" * 40)
+    desktop.assets[PACKAGES[0]] = downloads[PACKAGES[0]]
+    assert (
+        publish_release(desktop, "1.6.1", "d" * 40, artifact, "notes", map_packages=downloads)
+        == "published"
+    )
+    assert desktop.release.immutable
+    for name in PACKAGES:
+        assert desktop.assets[name] == downloads[name]
+        assert desktop.assets[name + ".sha256"].endswith(f"  {name}\n".encode())
+    del desktop.assets[PACKAGES[1]]
+    with pytest.raises(PackError, match="seed-map"):
+        publish_release(desktop, "1.6.1", "e" * 40, artifact, "notes", map_packages=downloads)
+
 
 @pytest.mark.parametrize("historical", [False, True])
 def test_release_notes_use_only_target_section_from_checked_snapshot(
@@ -238,7 +259,14 @@ def test_release_notes_use_only_target_section_from_checked_snapshot(
         "git",
         lambda _root, *args: "b" * 40 + "\tfeat: [0.2.0] atmosphere" if args[0] == "log" else "",
     )
+    media = tmp_path / "tools/pack/release-media"
+    media.mkdir(parents=True)
+    image = f"https://raw.githubusercontent.com/alittlemore-craft/docs/{'a' * 40}/media/ice.png"
+    pointer = f"{image}\nClimbing · Подъём\n"
+    (media / "0.1.1.txt").write_text(pointer)
     body = release_cli.release_body(Project(tmp_path), github, "0.2.0", "b" * 40, tmp_path)
+    assert body.startswith("## English\n")
+    assert image not in body
     assert "- Current en" in body
     assert "- Current ru" in body
     assert "Previous" not in body
@@ -246,3 +274,39 @@ def test_release_notes_use_only_target_section_from_checked_snapshot(
     assert "https://github.com/owner/repo/commit/" + "b" * 40 in body
     assert "[Changelog](https://alittlemore-craft.github.io/docs/en/changelog/)" in body
     assert "[Documentation](https://alittlemore-craft.github.io/docs/)" in body
+
+    (media / "0.2.0.txt").write_text(pointer + "giant-whale\n")
+    illustrated = release_cli.release_body(Project(tmp_path), github, "0.2.0", "b" * 40, tmp_path)
+    assert illustrated.endswith(body)
+    site = "https://alittlemore-craft.github.io/docs/"
+    assert illustrated.startswith(
+        f"[![Climbing · Подъём]({image})]({site}en/changelog/#release-0.2.0)"
+    )
+    assert f"({site}ru/changelog/#release-0.2.0)" in illustrated
+    for locale in ("en", "ru"):
+        assert f"({site}{locale}/gallery/#giant-whale)" in illustrated
+
+
+def test_release_image_without_video_and_invalid_pointers(tmp_path: Path) -> None:
+    from aeroscapes_pack.release import release_media
+
+    path = tmp_path / "tools/pack/release-media/0.2.0.txt"
+    path.parent.mkdir(parents=True)
+    commit = "a" * 40
+    image = f"https://raw.githubusercontent.com/alittlemore-craft/docs/{commit}/cover.webp"
+    path.write_text(f"{image}\nWhale · Кит\n")
+    media = release_media(tmp_path, "0.2.0")
+    assert image in media
+    assert "gallery/" not in media
+
+    for invalid in (
+        image,
+        image.replace(commit, "main") + "\nWhale",
+        image.replace("https:", "http:") + "\nWhale",
+        image.replace("docs/", "docs/../") + "\nWhale",
+        f"{image}\nWhale](oops)",
+        f"{image}\nWhale\nbad)anchor",
+    ):
+        path.write_text(invalid)
+        with pytest.raises(PackError, match="0.2.0.txt"):
+            release_media(tmp_path, "0.2.0")

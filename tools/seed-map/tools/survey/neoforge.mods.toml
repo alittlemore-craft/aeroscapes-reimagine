@@ -1,0 +1,8 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "GPL-3.0-or-later"
+
+[[mods]]
+modId = "start_survey"
+version = "0.0.1"
+displayName = "Seed Map Structure Survey"

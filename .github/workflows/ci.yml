@@ -14,3 +14,5 @@ jobs:
   build:
     needs: check
     uses: ./.github/workflows/build.yml
+  seed-map:
+    uses: ./.github/workflows/seed-map.yml

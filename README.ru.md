@@ -10,24 +10,32 @@
 
 Одиночное выживание на парящих островах. Соберите воздушный корабль в мастерской на краю утёса и отправьтесь в полёт рядом с небесными китами.
 
-![Деревянный воздушный корабль оставляет за собой дымовую завесу](https://raw.githubusercontent.com/alittlemore-craft/docs/main/tools/docs/src/assets/evasion/airship.png)
+![Струя дыма из сопла генератора](media/plume.webp)
 
 - 🛩️ **Корабли и мастерские.** Механизмы Create автоматизируют производство. С Create Aeronautics построенный из блоков корабль становится летающей базой.
-- 🪢 **Альпинизм и полёты.** В Endurance есть крюки-кошки, ледорубы, верёвочные переправы, зиплайны и парапланы.
 
-![Киты с вишнями и глициниями на спинах летят над островами на закате](https://raw.githubusercontent.com/alittlemore-craft/docs/main/tools/docs/src/assets/sky-fauna/crossing.jpeg)
+| Подъём по ледяной стене | Спуск по зиплайну |
+| --- | --- |
+| ![Ледорубы на ледяной стене](media/picks.webp) | ![Альпинист держится за блок-ролик на спуске](media/trolley.webp) |
 
-- 🐋 **Жизнь над облаками.** На спинах китов из Sky Fauna растут целые рощи. Снимки с камеры Exposure пополняют небесный фотожурнал.
+- 🪢 **Альпинизм и полёты.** Поднимитесь по ледяной стене с двумя ледорубами, натяните верёвку между опорами и спуститесь на блок-ролике. В Endurance также есть крюки-кошки и парапланы.
+
+![Цветущие вишни на спине кита над деревней](media/orchard.webp)
+
+- 🐋 **Жизнь над облаками.** На спинах китов из Sky Fauna растут целые рощи. Снимки с камеры Exposure пополняют [небесный фотожурнал](https://alittlemore-craft.github.io/docs/ru/experience/building-and-daily-life/#фотография-и-музыка).
+
+[Смотреть переправу](https://alittlemore-craft.github.io/docs/ru/gallery/#film-alpine) · [Галерея](https://alittlemore-craft.github.io/docs/ru/gallery/) · [Что нового](https://alittlemore-craft.github.io/docs/ru/changelog/)
+
 - 🧭 **Экспедиции.** В лагерях изыскателей встречаются указания на рудные жилы. Среди островов скрываются руины и заброшенные корабли.
 
-![Деревянный дом в скале на краю парящего острова](https://raw.githubusercontent.com/alittlemore-craft/docs/main/tools/docs/src/assets/screenshots/cliffside-house.webp)
+![Мостки между домами небесной деревни](media/skyTown.webp)
 
 - 🌱 **Дом на острове.** Для обустройства поселения есть скрещивание культур, кухня Farmer’s Delight, новые породы дерева и мебель.
 - ✨ **Развитие персонажа.** Раса, класс, таланты, перековка снаряжения и свитки заклинаний влияют на исследование мира и бой.
 
 **Minecraft Java Edition 1.21.1 · NeoForge · Java 25**
 
-[Скачать сборку](https://github.com/alittlemore-craft/aeroscapes-reimagine/releases) · [Установка](https://alittlemore-craft.github.io/docs/ru/install/) · [Галерея](https://alittlemore-craft.github.io/docs/ru/gallery/)
+[Скачать сборку](https://github.com/alittlemore-craft/aeroscapes-reimagine/releases) · [Установка](https://alittlemore-craft.github.io/docs/ru/install/)
 
 Проверка сборки продолжается. [Сообщить об ошибке](https://github.com/alittlemore-craft/aeroscapes-reimagine/issues/new?template=bug.yml)
 
@@ -35,7 +43,9 @@ Reimagine использует часть данных Isabel’s Aeroscapes и 
 
 <!-- description:end -->
 
-[Документация](https://alittlemore-craft.github.io/docs/ru/) · [История изменений](https://alittlemore-craft.github.io/docs/ru/changelog/) · [Предложить идею](https://alittlemore-craft.github.io/docs/ru/suggestions/) · [Руководство разработчика](CONTRIBUTING.md)
+[Карта мира по сиду в приложении seed-map](https://alittlemore-craft.github.io/docs/ru/experience/world/seed-map/)
+
+[Документация](https://alittlemore-craft.github.io/docs/ru/) · [Предложить идею](https://alittlemore-craft.github.io/docs/ru/suggestions/) · [Руководство разработчика](CONTRIBUTING.md)
 
 [Сообщить об ошибке или предложить улучшение](https://github.com/alittlemore-craft/aeroscapes-reimagine/issues/new/choose) · [Доска проекта](https://github.com/orgs/alittlemore-craft/projects/2)
 

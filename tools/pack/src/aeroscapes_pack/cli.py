@@ -16,11 +16,13 @@ from aeroscapes_pack.pack import SourcePack, check_project, verify_mrpack
 from aeroscapes_pack.release import archive_fingerprint
 from aeroscapes_pack.release_client_zip import build_release_zip
 from aeroscapes_pack.runtime import install_server, packwiz, run_packwiz
+from aeroscapes_pack.seed_map import generate as generate_seed_map
 from aeroscapes_pack.source_archive import write_source_archive
 
 
 class Options(argparse.Namespace):
     command: str
+    layer: str
     root: Path | None = None
     target: Path | None = None
     java: str | None = None
@@ -36,6 +38,10 @@ def arguments(argv: Sequence[str] | None) -> Options:
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ("bootstrap", "refresh", "check", "build", "source-archive"):
         commands.add_parser(name)
+    seed_map = commands.add_parser("seed-map", help="Rebuild a seed-map profile from a survey")
+    seed_map.add_argument("layer", choices=("structures", "biomes"))
+    seed_map.add_argument("--directory", type=Path, required=True)
+    seed_map.add_argument("--target", type=Path, required=True)
     server = commands.add_parser("test-server", help="Install a disposable loopback data test")
     server.add_argument("--target", type=Path, required=True)
     server.add_argument("--java")
@@ -93,6 +99,11 @@ def build(project: Project, source: SourcePack) -> None:
 
 
 def execute(options: Options, project: Project) -> None:
+    if options.command == "seed-map":
+        if options.directory is None or options.target is None:
+            raise PackError("Provide --directory and --target")
+        generate_seed_map(options.directory, options.target, options.layer)
+        return
     if options.command == "source-archive":
         print(f"Corresponding source: {write_source_archive(project)}")
         return

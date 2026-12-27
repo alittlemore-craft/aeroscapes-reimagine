@@ -1,0 +1,25 @@
+[package]
+name = "seed-map"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+description = "Offline island map for Aeroscapes Reimagine"
+
+[dependencies]
+flate2 = "=1.1.11"
+serde_json = "=1.0.128"
+eframe = { version = "=0.32.3", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+ring = { version = "=0.17.14", default-features = false }
+
+[profile.dev]
+debug = 0
+
+[profile.dev.package.seed-map]
+opt-level = 3
+
+[profile.release]
+strip = "debuginfo"
+
+[profile.release.package."*"]
+opt-level = 2

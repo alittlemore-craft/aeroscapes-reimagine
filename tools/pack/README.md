@@ -77,6 +77,21 @@ A corrective push can keep the same target and accumulated notes: the queue skip
 the failed predecessor and processes the successful correction. Preserve the
 number in the final merge/squash title as well as the PR title.
 
+For a release with a visible change, add an optional
+[`release-media/<version>.txt`](release-media/1.6.0.txt) to the same commit.
+Use the exact pack version without `v`. Put each field on its own line.
+
+1. An HTTPS `raw.githubusercontent.com/alittlemore-craft/` image URL pinned
+   to a published 40-character commit SHA (PNG, JPEG or WebP).
+2. Plain English and Russian alt text on one line.
+3. Optionally, a shared gallery video anchor without the leading `#`.
+
+Check both language versions of `changelog/#release-<version>` and any video
+links before publishing. CI validates the file locally. GitHub shows the
+linked image above both lists of changes. Modrinth reuses the GitHub notes.
+Omit the file for text-only notes. The 1.6.0 example leaves the published
+release unchanged.
+
 ### Full client ZIP
 
 [`metadata/release-client-zip.toml`](../../metadata/release-client-zip.toml)
@@ -372,3 +387,17 @@ assembly, preserved engine burn time, glued blocks and an unglued control.
 Complete resource acquisition, client controls, flight and the owner's
 save/reload checks remain separate work. A passing marker is not owner
 acceptance of the survival route.
+
+### Desktop downloads
+
+Starting with pack 1.6.1, Verify pack also builds seed-map on three native
+runners. Each main push retains the Windows x64 ZIP, macOS arm64 app ZIP
+and Linux x86_64 AppImage as separate artifacts. Each artifact contains
+the package and its SHA-256 file. Its name includes the run ID and attempt.
+If a job fails, rerun the entire workflow so all downloads belong to one
+successful attempt.
+
+The release queue checks the pack target, expected executables, architecture
+and hashes before opening the GitHub draft. The draft must contain the full
+set before publication. A retry can fill in missing files. It never replaces
+an existing download. The application runs separately from the game.

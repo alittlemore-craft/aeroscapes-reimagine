@@ -6,11 +6,17 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 /** Connected noisy chambers limited to the city's twelve-block terrain halo. */
 public final class CityCavern {
+  private final boolean cabin;
   private final BoundingBox bounds;
   private final List<BoundingBox> parts;
   private final Column[] columns = new Column[256];
 
   public CityCavern(List<BoundingBox> parts) {
+    this(parts, false);
+  }
+
+  CityCavern(List<BoundingBox> parts, boolean cabin) {
+    this.cabin = cabin;
     this.parts = List.copyOf(parts);
     bounds = BoundingBox.encapsulatingBoxes(parts).orElseThrow();
   }
@@ -50,6 +56,15 @@ public final class CityCavern {
     int index = (x & 15) | ((z & 15) << 4);
     Column column = columns[index];
     if (column == null || column.x() != x || column.z() != z) {
+      if (cabin) {
+        int dx = Math.max(0, Math.max(bounds.minX() - x, x - bounds.maxX()));
+        int dz = Math.max(0, Math.max(bounds.minZ() - z, z - bounds.maxZ()));
+        double distance = Math.sqrt(dx * dx + dz * dz);
+        double roof = bounds.maxY() + 4.5 - Math.max(0, distance - 2) * 2;
+        column = new Column(x, z, bounds.minY() - 0.5, roof);
+        columns[index] = column;
+        return column;
+      }
       double ceiling = -2048;
       double bottom = 2048;
       long seed = ChunkPos.asLong(bounds.minX(), bounds.minZ());

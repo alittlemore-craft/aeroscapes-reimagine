@@ -197,6 +197,7 @@ public final class IslandStopStructure extends Structure {
             position -> {
               var chunk = level.getChunk(position.x, position.z, ChunkStatus.CARVERS, false);
               if (chunk == null || chunk.getPersistedStatus() == ChunkStatus.FULL) return;
+              SupportedStructure.finishCabins(level, chunk);
               for (var start : chunk.getAllStarts().values()) {
                 if (start.isValid()
                     && start.getPieces().getFirst() instanceof Piece piece

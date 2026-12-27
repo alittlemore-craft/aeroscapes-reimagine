@@ -22,7 +22,8 @@ final class ReviewedEquipmentModels {
   private ReviewedEquipmentModels() {}
 
   static boolean supports(String id) {
-    return id.equals("naturalist:capture_net")
+    return HeldFishMesh.ITEMS.contains(id)
+        || id.equals("naturalist:capture_net")
         || id.startsWith("spawn:casting_net")
         || id.startsWith("tide:starlight_bow")
         || FieldEquipmentMeshes.supports(id)
@@ -72,6 +73,19 @@ final class ReviewedEquipmentModels {
     for (String id : models.keySet()) {
       if (!supports(id)) continue;
       EquipmentObjMesh mesh = new EquipmentObjMesh();
+      if (HeldFishMesh.ITEMS.contains(id)) {
+        String key = material(id, "surface");
+        materials
+            .append("newmtl ")
+            .append(key)
+            .append("\nKa 0 0 0\nKd 1 1 1\nmap_Kd ")
+            .append(models.get(id).getAsJsonObject("textures").get("surface").getAsString())
+            .append("\n\n");
+        HeldFishMesh.build(mesh, key, models.get(id));
+        output.put(
+            directory.resolve(name(id) + ".obj"), mesh.obj().getBytes(StandardCharsets.UTF_8));
+        continue;
+      }
       if (FieldEquipmentMeshes.supports(id)) {
         FieldEquipmentMeshes.build(mesh, id, models.get(id), materials);
         output.put(

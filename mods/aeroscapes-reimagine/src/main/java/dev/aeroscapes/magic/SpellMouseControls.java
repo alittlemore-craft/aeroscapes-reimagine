@@ -9,6 +9,7 @@ import dev.simulated_team.simulated.SimulatedClient;
 import dev.simulated_team.simulated.util.hold_interaction.HoldInteractionManager;
 import io.github.alittlemorecraft.endurance.hook.HookClient;
 import io.github.alittlemorecraft.endurance.ledge.Ledges;
+import io.github.alittlemorecraft.endurance.rope.RopeClient;
 import io.github.alittlemorecraft.smoke_screens.AimedBlink;
 import net.minecraft.Util;
 import net.minecraft.client.KeyMapping;
@@ -230,8 +231,8 @@ public final class SpellMouseControls {
     private static boolean creativePickOwnsButton(Minecraft game) {
       return game.player.getAbilities().instabuild
           && game.options.keyPickItem.isActiveAndMatches(MIDDLE_BUTTON)
-          && game.hitResult != null
-          && game.hitResult.getType() != HitResult.Type.MISS;
+          && (RopeClient.hasPickTarget()
+              || game.hitResult != null && game.hitResult.getType() != HitResult.Type.MISS);
     }
 
     private static boolean anotherBindingOwnsButton(Minecraft game) {

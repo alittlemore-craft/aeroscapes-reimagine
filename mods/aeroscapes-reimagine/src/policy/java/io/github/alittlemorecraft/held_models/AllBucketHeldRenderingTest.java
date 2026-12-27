@@ -3,8 +3,8 @@ package io.github.alittlemorecraft.held_models;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexMultiConsumer;
-import dev.aeroscapes.equipment.held.PackBucketAdapters;
-import dev.aeroscapes.equipment.held.PunchyBucketGrip;
+import io.github.alittlemorecraft.held_models.compat.ProviderBuckets;
+import io.github.alittlemorecraft.held_models.compat.PunchyBucketGrip;
 import java.io.IOException;
 import java.lang.reflect.Proxy;
 import java.util.List;
@@ -149,30 +149,28 @@ public final class AllBucketHeldRenderingTest {
                 new int[IQuadTransformer.STRIDE * 4], -1, Direction.UP, sprite, true, false);
         var nativeState = fixture(List.of(quad), new AtomicInteger(), false);
         require(
-            PackBucketAdapters.milkFillAmount(nativeState) == expected[stage],
+            ProviderBuckets.milkFillAmount(nativeState) == expected[stage],
             "Resolved drinking state retains diminishing milk volume: " + stage);
       }
     }
     require(
-        PackBucketAdapters.milkFillAmount(fixture(List.of(), new AtomicInteger(), false)) == 5000,
+        ProviderBuckets.milkFillAmount(fixture(List.of(), new AtomicInteger(), false)) == 5000,
         "Unstarted milk bucket remains full");
   }
 
   private static void anglerLight() {
     var data = new CompoundTag();
     require(
-        PackBucketAdapters.anglerLight(data) == 4,
+        ProviderBuckets.anglerLight(data) == 4,
         "An ordinary inflated captured angler emits bulb light");
     data.putShort("Air", (short) 295);
     require(
-        PackBucketAdapters.anglerLight(data) == 4,
+        ProviderBuckets.anglerLight(data) == 4,
         "Raw air data ignored by the native bucket loader cannot invent a deflated state");
     data.putShort("Air", (short) 296);
-    require(
-        PackBucketAdapters.anglerLight(data) == 4, "Ordinary captured anglers retain bulb light");
+    require(ProviderBuckets.anglerLight(data) == 4, "Ordinary captured anglers retain bulb light");
     data.putFloat("Health", 0);
-    require(
-        PackBucketAdapters.anglerLight(data) == 0, "A dead captured angler does not emit light");
+    require(ProviderBuckets.anglerLight(data) == 0, "A dead captured angler does not emit light");
   }
 
   private static void nativeBoundary() throws IOException {

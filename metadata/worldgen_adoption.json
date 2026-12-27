@@ -380,9 +380,9 @@
       "source": "data/aeroscapes/worldgen/configured_feature/basalt_pillar.json",
       "source_sha256": "381308058e6905313779e3798a097c4daefaedc056ed2722bca18a7d1b2f3819",
       "output": "data/aeroscapes/worldgen/configured_feature/basalt_pillar.json",
-      "sha256": "cf4431875cfc64bf542a5aa0ff0ab48aefcadcd4cf92e951a333c9f47d725f17",
+      "sha256": "959092e27b5e0c47fbf1caf1796c31f077c97c5661be1d8359a94b6eb76e9fb7",
       "mode": "adapted",
-      "reason": "Set only basalt max_ground_drop to 16; preserve original placement frequency, radius, height, materials and noise providers."
+      "reason": "Set max_ground_drop to 16 and preserve bone blocks during both basalt passes. Keep placement frequency, radius, height, materials and noise providers unchanged."
     },
     {
       "source": "data/aeroscapes/worldgen/configured_feature/delta.json",
@@ -404,9 +404,9 @@
       "source": "data/aeroscapes/worldgen/configured_feature/moss_patch_ceiling.json",
       "source_sha256": "5e67e39a4247161af03715096471cedae540cdb2992da33963ac0f261dad5ec2",
       "output": "data/aeroscapes/worldgen/configured_feature/moss_patch_ceiling.json",
-      "sha256": "5e67e39a4247161af03715096471cedae540cdb2992da33963ac0f261dad5ec2",
-      "mode": "exact",
-      "reason": "Retain published worldgen behavior"
+      "sha256": "c9bd276d150c4f939ec0812b517ac7e473a3bae289f5555b87fed00a8a610a56",
+      "mode": "adapted",
+      "reason": "Keep vegetation patches from replacing built masonry when Immersive Weathering expands the moss replacement tag."
     },
     {
       "source": "data/aeroscapes/worldgen/configured_feature/ores/ore_aerolite.json",
@@ -508,81 +508,81 @@
       "source": "data/aeroscapes/worldgen/configured_feature/overhang/patch_overhang_features_badlands.json",
       "source_sha256": "e57e053d3f9a35c0ceb13a6dc59ff563c4b05efd6af9330252c7b2cd09c1a2cf",
       "output": "data/aeroscapes/worldgen/configured_feature/overhang/patch_overhang_features_badlands.json",
-      "sha256": "e57e053d3f9a35c0ceb13a6dc59ff563c4b05efd6af9330252c7b2cd09c1a2cf",
-      "mode": "exact",
-      "reason": "Retain published worldgen behavior"
+      "sha256": "35709650150ab4b940acf05171e540a9ecd093ec8c23a08217df57cd588600a8",
+      "mode": "adapted",
+      "reason": "Keep vegetation patches from replacing built masonry when Immersive Weathering expands the moss replacement tag."
     },
     {
       "source": "data/aeroscapes/worldgen/configured_feature/overhang/patch_overhang_features_desert.json",
       "source_sha256": "b8dc7a40e597d04b4163af087bbc37be75a9eb4ecdcdbdc4d42f397fa357b1e3",
       "output": "data/aeroscapes/worldgen/configured_feature/overhang/patch_overhang_features_desert.json",
-      "sha256": "b8dc7a40e597d04b4163af087bbc37be75a9eb4ecdcdbdc4d42f397fa357b1e3",
-      "mode": "exact",
-      "reason": "Retain published worldgen behavior"
+      "sha256": "83ee11b12c12de945d7463926ed7930bc8071686722a26179750698a99a78633",
+      "mode": "adapted",
+      "reason": "Keep vegetation patches from replacing built masonry when Immersive Weathering expands the moss replacement tag."
     },
     {
       "source": "data/aeroscapes/worldgen/configured_feature/overhang/patch_overhang_features_forest.json",
       "source_sha256": "afeee98f7dc37df88d02d2f379b5b59b2d5f213a1ffd6e58e96bb604846e8426",
       "output": "data/aeroscapes/worldgen/configured_feature/overhang/patch_overhang_features_forest.json",
-      "sha256": "afeee98f7dc37df88d02d2f379b5b59b2d5f213a1ffd6e58e96bb604846e8426",
-      "mode": "exact",
-      "reason": "Retain published worldgen behavior"
+      "sha256": "8bf1d371df56cd6804b47e3985bd7b810c679edd1eb157d20008641a9a0adeb0",
+      "mode": "adapted",
+      "reason": "Keep vegetation patches from replacing built masonry when Immersive Weathering expands the moss replacement tag."
     },
     {
       "source": "data/aeroscapes/worldgen/configured_feature/overhang/patch_overhang_features_jungle.json",
       "source_sha256": "f0a30e1a96508163d3b55ccc8b349781645c5a819383a01e67dd798b4cbab999",
       "output": "data/aeroscapes/worldgen/configured_feature/overhang/patch_overhang_features_jungle.json",
-      "sha256": "f0a30e1a96508163d3b55ccc8b349781645c5a819383a01e67dd798b4cbab999",
-      "mode": "exact",
-      "reason": "Retain published worldgen behavior"
+      "sha256": "59a6ac728147807257ccec6e32d3e8ee7de63d176b5f8020cfe73769a7acb721",
+      "mode": "adapted",
+      "reason": "Keep vegetation patches from replacing built masonry when Immersive Weathering expands the moss replacement tag."
     },
     {
       "source": "data/aeroscapes/worldgen/configured_feature/overhang/patch_overhang_features_old_growth_taiga.json",
       "source_sha256": "7dfdb1d466b38e2e343a12b01b9b244664bb1626e63e416d102a874f4734eb71",
       "output": "data/aeroscapes/worldgen/configured_feature/overhang/patch_overhang_features_old_growth_taiga.json",
-      "sha256": "7dfdb1d466b38e2e343a12b01b9b244664bb1626e63e416d102a874f4734eb71",
-      "mode": "exact",
-      "reason": "Retain published worldgen behavior"
+      "sha256": "9976b5c95ba294bb5a47b43ba904ee3c02b25001cdf0b1ad31eb90e97172cc72",
+      "mode": "adapted",
+      "reason": "Keep vegetation patches from replacing built masonry when Immersive Weathering expands the moss replacement tag."
     },
     {
       "source": "data/aeroscapes/worldgen/configured_feature/overhang/patch_overhang_features_plains.json",
       "source_sha256": "a9007d3143f8600ba193579c1725b0ced730e271f7cc2a8b395b7ccb4554e8f7",
       "output": "data/aeroscapes/worldgen/configured_feature/overhang/patch_overhang_features_plains.json",
-      "sha256": "a9007d3143f8600ba193579c1725b0ced730e271f7cc2a8b395b7ccb4554e8f7",
-      "mode": "exact",
-      "reason": "Retain published worldgen behavior"
+      "sha256": "b25fe87f218ac4867d88f37895593937327be8229bc840a8196cb252dacebf85",
+      "mode": "adapted",
+      "reason": "Keep vegetation patches from replacing built masonry when Immersive Weathering expands the moss replacement tag."
     },
     {
       "source": "data/aeroscapes/worldgen/configured_feature/overhang/patch_overhang_features_sparse_forest.json",
       "source_sha256": "0535f2cb46f3a15217f319b4b1f24b71929c6b63c0759072fdeb0c6b78731048",
       "output": "data/aeroscapes/worldgen/configured_feature/overhang/patch_overhang_features_sparse_forest.json",
-      "sha256": "0535f2cb46f3a15217f319b4b1f24b71929c6b63c0759072fdeb0c6b78731048",
-      "mode": "exact",
-      "reason": "Retain published worldgen behavior"
+      "sha256": "a7601dfef5374a49461a0f4de02f469b9b507bbd4bc09a10774fd2f122b9e7f3",
+      "mode": "adapted",
+      "reason": "Keep vegetation patches from replacing built masonry when Immersive Weathering expands the moss replacement tag."
     },
     {
       "source": "data/aeroscapes/worldgen/configured_feature/overhang/patch_overhang_features_swamp.json",
       "source_sha256": "625d02619a21cfa15fad36504c964fe1f76b61b0f38df27bd8359ded5a652e5e",
       "output": "data/aeroscapes/worldgen/configured_feature/overhang/patch_overhang_features_swamp.json",
-      "sha256": "625d02619a21cfa15fad36504c964fe1f76b61b0f38df27bd8359ded5a652e5e",
-      "mode": "exact",
-      "reason": "Retain published worldgen behavior"
+      "sha256": "a522dd299618f8801d89d870a9239b4dcee577fff6c0f89af8f603c59168420a",
+      "mode": "adapted",
+      "reason": "Keep vegetation patches from replacing built masonry when Immersive Weathering expands the moss replacement tag."
     },
     {
       "source": "data/aeroscapes/worldgen/configured_feature/overhang/patch_overhang_features_taiga.json",
       "source_sha256": "f6baf801dafc80691d0b679b1d06d221e67f5765d80bf9440df1025519352d58",
       "output": "data/aeroscapes/worldgen/configured_feature/overhang/patch_overhang_features_taiga.json",
-      "sha256": "f6baf801dafc80691d0b679b1d06d221e67f5765d80bf9440df1025519352d58",
-      "mode": "exact",
-      "reason": "Retain published worldgen behavior"
+      "sha256": "015376900d72f315e232125f39a7e5f3aadbc4c985642d9481f19fd43f86d9c4",
+      "mode": "adapted",
+      "reason": "Keep vegetation patches from replacing built masonry when Immersive Weathering expands the moss replacement tag."
     },
     {
       "source": "data/aeroscapes/worldgen/configured_feature/overhang/patch_overhang_features_void.json",
       "source_sha256": "3e5d6d853f65b21e70554c851eaf1df8923ff3c79406890869f6389e59231666",
       "output": "data/aeroscapes/worldgen/configured_feature/overhang/patch_overhang_features_void.json",
-      "sha256": "3e5d6d853f65b21e70554c851eaf1df8923ff3c79406890869f6389e59231666",
-      "mode": "exact",
-      "reason": "Retain published worldgen behavior"
+      "sha256": "7b9aa3fb8bea3eaf1b8cc399277b6c66b6444bf11562512a95a2b24fde326ead",
+      "mode": "adapted",
+      "reason": "Keep vegetation patches from replacing built masonry when Immersive Weathering expands the moss replacement tag."
     },
     {
       "source": "data/aeroscapes/worldgen/configured_feature/pointed_basalt_cluster.json",
@@ -1599,7 +1599,7 @@
       "source": "net/isabel/aeroscapes/world/level/levelgen/pillar/PillarFeature.class",
       "source_sha256": "881d61c9c00eb68fa317ba2d352f7f514ff5f01c7221284a00c1e309b0b32a00",
       "output": "mods/aeroscapes-reimagine/src/main/java/dev/aeroscapes/worldgen/feature/PillarFeature.java",
-      "sha256": "7f2383791bf0c7306b8ef5d91e870bd63ca14875c83723bff10478b04269f7c7",
+      "sha256": "3136dabf11ba2f0b3f062c3d132f6d9b6b5ffd569afc3bcf9751165aa74106a7",
       "mode": "reference",
       "reason": "Behavior comparison with the pinned original class; the current Java was reimplemented using Aero Islands as reference. Hashes do not establish copying. Owned shape/material/vine stages retain the reference taper and default callers; optional footprint ground-drop validation prevents basalt bridges across island gaps. Modified basalt position sets intentionally change later per-position RNG draws."
     },

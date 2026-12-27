@@ -1,0 +1,13 @@
+{
+  "id": "aeroscapes_reimagine:safety_tether_epic",
+  "verifiers": [
+    {
+      "tag": "aeroscapes_reimagine:equipment_quality/safety_tether"
+    }
+  ],
+  "weight": 1,
+  "style": {
+    "color": "light_purple"
+  },
+  "attributes": []
+}

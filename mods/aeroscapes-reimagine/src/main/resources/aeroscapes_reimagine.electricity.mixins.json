@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "dev.aeroscapes.mixin.engineering.electricity",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["VintageLaserPowerMixin"],
+  "mixins": ["RedstoneLinkLivenessMixin", "VintageLaserPowerMixin"],
   "injectors": {"defaultRequire": 1},
   "plugin": "dev.aeroscapes.atmosphere.AtmosphereMixinPlugin"
 }

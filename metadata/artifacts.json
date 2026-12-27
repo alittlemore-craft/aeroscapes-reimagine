@@ -15383,12 +15383,12 @@
     "slug": "endurance",
     "name": "A Little More: Endurance",
     "project_id": "github:alittlemore-craft/endurance",
-    "version_id": "v0.5.0",
-    "version": "0.5.0",
-    "filename": "endurance-neoforge-1.21.1-0.5.0.jar",
-    "sha512": "3dde93f41382d8a68c1c04c4666ea3b8a29dcb03e27ead7578cfe54027ad0b55df3785bdf1f9611d81fb2f5ce4fb8f7a636a49cbcb71b41ef59ed9119910a888",
-    "sha1": "f2b8dc91ccdd0667e7185dcdc93866a651f4cbbc",
-    "file_size": 2166423,
+    "version_id": "v0.6.0",
+    "version": "0.6.0",
+    "filename": "endurance-neoforge-1.21.1-0.6.0.jar",
+    "sha512": "7845c6650cc7d14a44f615ffc271ea5cf84167c662f87d3c4c7a71aac157f08868ea19944170d05eae3772d36b9763267dd06a88d1d1b887fea86020f3d5241b",
+    "sha1": "d1170dd324aae723b700070bc981f6fd8d167f80",
+    "file_size": 2357606,
     "release_type": "release",
     "side": "both",
     "kind": "mod",
@@ -15401,28 +15401,28 @@
     "license": {
       "id": "GPL-3.0-or-later",
       "name": "GNU General Public License v3.0 or later",
-      "url": "https://github.com/alittlemore-craft/endurance/blob/v0.5.0/LICENSE"
+      "url": "https://github.com/alittlemore-craft/endurance/blob/v0.6.0/LICENSE"
     },
-    "source_url": "https://github.com/alittlemore-craft/endurance/tree/v0.5.0",
+    "source_url": "https://github.com/alittlemore-craft/endurance/tree/v0.6.0",
     "dependencies": [],
     "status": "included",
     "origin": "Standalone Endurance release on GitHub",
     "distribution": "download",
     "source": {
       "type": "github",
-      "url": "https://github.com/alittlemore-craft/endurance/releases/download/v0.5.0/endurance-neoforge-1.21.1-0.5.0.jar"
+      "url": "https://github.com/alittlemore-craft/endurance/releases/download/v0.6.0/endurance-neoforge-1.21.1-0.6.0.jar"
     }
   },
   {
     "slug": "evasion",
     "name": "A Little More: Evasion",
     "project_id": "github:alittlemore-craft/evasion",
-    "version_id": "v0.1.0.alpha.7",
-    "version": "0.1.0.alpha.7",
-    "filename": "evasion-neoforge-1.21.1-0.1.0.alpha.7.jar",
-    "sha512": "3e45f0be54cf2a088577babe9b0e301181da5cd234ea46675ab004e8f8bb44c185d56c9a3d479757edb9f0e5f250cfe7156e614643e823d007769286de3c0126",
-    "sha1": "705dc0af313863130eb0b7277db603419dafa814",
-    "file_size": 1006211,
+    "version_id": "v0.1.0.alpha.8",
+    "version": "0.1.0.alpha.8",
+    "filename": "evasion-neoforge-1.21.1-0.1.0.alpha.8.jar",
+    "sha512": "1f2261736fb0bee0af7edce788a81c0bd4752bcb2f8ef3a92963290d8210c502b7cdd9dbc3ca6c7934ade8938fad2733eeb1f7515d9f26493e1bf712ad2402b1",
+    "sha1": "599f537f4a82b8d3a8741d051f9e9003211ca3a9",
+    "file_size": 2548009,
     "release_type": "alpha",
     "side": "both",
     "kind": "mod",
@@ -15435,16 +15435,16 @@
     "license": {
       "id": "GPL-3.0-or-later",
       "name": "GNU General Public License v3.0 or later",
-      "url": "https://github.com/alittlemore-craft/evasion/blob/v0.1.0.alpha.7/LICENSE"
+      "url": "https://github.com/alittlemore-craft/evasion/blob/v0.1.0.alpha.8/LICENSE"
     },
-    "source_url": "https://github.com/alittlemore-craft/evasion/tree/v0.1.0.alpha.7",
+    "source_url": "https://github.com/alittlemore-craft/evasion/tree/v0.1.0.alpha.8",
     "dependencies": [],
     "status": "included",
     "origin": "Standalone Evasion prerelease on GitHub",
     "distribution": "download",
     "source": {
       "type": "github",
-      "url": "https://github.com/alittlemore-craft/evasion/releases/download/v0.1.0.alpha.7/evasion-neoforge-1.21.1-0.1.0.alpha.7.jar"
+      "url": "https://github.com/alittlemore-craft/evasion/releases/download/v0.1.0.alpha.8/evasion-neoforge-1.21.1-0.1.0.alpha.8.jar"
     },
     "exception": "The Evasion prerelease provides smoke equipment and optional Create Big Cannons support for small clouds."
   },
@@ -15452,12 +15452,12 @@
     "slug": "held-models",
     "name": "A Little More: Held Models",
     "project_id": "github:alittlemore-craft/held-models",
-    "version_id": "v0.1.0.alpha.8",
-    "version": "0.1.0.alpha.8",
-    "filename": "held_models-neoforge-1.21.1-0.1.0.alpha.8.jar",
-    "sha512": "7da62eeb369667a038ccd9b847a5a7549d76b7c4d8c297628c00b16ca0b5fdc8308c4d2316dd4b3762d92e3630113fa1b2cfd14577e0b895ca57c1f5d2744e1d",
-    "sha1": "7870b1cb9404ac36f487238e0351ed4e30928592",
-    "file_size": 3062254,
+    "version_id": "v0.1.0.alpha.9",
+    "version": "0.1.0.alpha.9",
+    "filename": "held_models-neoforge-1.21.1-0.1.0.alpha.9.jar",
+    "sha512": "a9127bc1353fda18e4d6096c687664a7912d9cc077f98dab17098a188f904438707db7d5402eacdf3851853e5eb3345950a2ff3d4287cbaecfd7c5ae56c649b4",
+    "sha1": "ef7b7667df94a7bab4f908634aa86e535a3852fc",
+    "file_size": 11047079,
     "release_type": "alpha",
     "side": "client",
     "kind": "mod",
@@ -15470,9 +15470,9 @@
     "license": {
       "id": "GPL-3.0-or-later",
       "name": "GNU General Public License v3.0 or later",
-      "url": "https://github.com/alittlemore-craft/held-models/blob/v0.1.0.alpha.8/LICENSE"
+      "url": "https://github.com/alittlemore-craft/held-models/blob/v0.1.0.alpha.9/LICENSE"
     },
-    "source_url": "https://github.com/alittlemore-craft/held-models/tree/v0.1.0.alpha.8",
+    "source_url": "https://github.com/alittlemore-craft/held-models/tree/v0.1.0.alpha.9",
     "dependencies": [
       {
         "project_id": "qjlkcVfy",
@@ -15490,7 +15490,7 @@
     "distribution": "download",
     "source": {
       "type": "github",
-      "url": "https://github.com/alittlemore-craft/held-models/releases/download/v0.1.0.alpha.8/held_models-neoforge-1.21.1-0.1.0.alpha.8.jar"
+      "url": "https://github.com/alittlemore-craft/held-models/releases/download/v0.1.0.alpha.9/held_models-neoforge-1.21.1-0.1.0.alpha.9.jar"
     },
     "exception": "The pack uses the standalone Held Models alpha for its original hand models and support for Punchy and Tide."
   },
@@ -15498,12 +15498,12 @@
     "slug": "sky-fauna",
     "name": "A Little More: Sky Fauna",
     "project_id": "github:alittlemore-craft/sky-fauna",
-    "version_id": "v0.1.0.alpha.7",
-    "version": "0.1.0.alpha.7",
-    "filename": "sky_fauna-neoforge-1.21.1-0.1.0.alpha.7.jar",
-    "sha512": "7aac7f348ba82fc053aaac6a5b2a08cd00d843857307cb6861c2861085ec7c7d6c4290471a4ab15e5255cb5b7b08c08e9a648a8c940ff0d818ef0d7c94558a87",
-    "sha1": "c3cc156cbd5487a5da23f282627b13b9627cda7d",
-    "file_size": 2220934,
+    "version_id": "v0.1.0.alpha.8",
+    "version": "0.1.0.alpha.8",
+    "filename": "sky_fauna-neoforge-1.21.1-0.1.0.alpha.8.jar",
+    "sha512": "7b82ccc1f62f448ba34f918daaf9602c2830446339c8bbc0ab5a0e4986e684653eb8da18267eb2dd166f5c18900d4f9d958abe7584b3123686642254e3c1b38e",
+    "sha1": "e3521b11b4b718730bc7085b6e82f1b121d46ce1",
+    "file_size": 2328337,
     "release_type": "alpha",
     "side": "both",
     "kind": "mod",
@@ -15516,16 +15516,16 @@
     "license": {
       "id": "GPL-3.0-or-later",
       "name": "GNU General Public License v3.0 or later",
-      "url": "https://github.com/alittlemore-craft/sky-fauna/blob/v0.1.0.alpha.7/LICENSE"
+      "url": "https://github.com/alittlemore-craft/sky-fauna/blob/v0.1.0.alpha.8/LICENSE"
     },
-    "source_url": "https://github.com/alittlemore-craft/sky-fauna/tree/v0.1.0.alpha.7",
+    "source_url": "https://github.com/alittlemore-craft/sky-fauna/tree/v0.1.0.alpha.8",
     "dependencies": [],
     "status": "included",
     "origin": "Standalone Sky Fauna prerelease on GitHub",
     "distribution": "download",
     "source": {
       "type": "github",
-      "url": "https://github.com/alittlemore-craft/sky-fauna/releases/download/v0.1.0.alpha.7/sky_fauna-neoforge-1.21.1-0.1.0.alpha.7.jar"
+      "url": "https://github.com/alittlemore-craft/sky-fauna/releases/download/v0.1.0.alpha.8/sky_fauna-neoforge-1.21.1-0.1.0.alpha.8.jar"
     },
     "exception": "The Sky Fauna alpha provides the pack’s sky animals, including whales that respond to music."
   }

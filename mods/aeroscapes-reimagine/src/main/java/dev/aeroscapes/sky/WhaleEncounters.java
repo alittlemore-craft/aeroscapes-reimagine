@@ -104,6 +104,7 @@ public final class WhaleEncounters {
             .subtract(observer);
     float observerYaw = (float) Math.toDegrees(Math.atan2(-aim.x, aim.z));
     int attempts = nether ? NETHER_ATTEMPTS : end ? END_ATTEMPTS : 4;
+    var size = Whales.encounterSize(random);
     for (int attempt = 0; attempt < attempts; attempt++) {
       double angle = angle(random.nextDouble() * Math.TAU, observerYaw);
       int minimumDistance = WhaleEncounterConfig.spawnDistanceMin();
@@ -133,6 +134,7 @@ public final class WhaleEncounters {
       var whale = Whales.SKY_WHALE.get().create(level);
       if (whale == null) return null;
       float yaw = (float) Math.toDegrees(angle) - 90.0F;
+      whale.setSizeClass(size);
       whale.moveTo(x, y, z, yaw, 0.0F);
       whale.yBodyRot = yaw;
       whale.yBodyRotO = yaw;
@@ -143,7 +145,9 @@ public final class WhaleEncounters {
           whale, level, level.getCurrentDifficultyAt(position), MobSpawnType.NATURAL, null);
       whale.setVariant(variety);
       if (WhaleEncounterConfig.forcePersistent()) whale.setPersistenceRequired();
-      return level.addFreshEntity(whale) ? whale : null;
+      if (!level.addFreshEntity(whale)) return null;
+      Whales.tryAddCalf(level, whale, random);
+      return whale;
     }
     return null;
   }

@@ -1,0 +1,13 @@
+{
+  "id": "aeroscapes_reimagine:zipline_trolley_exceptional",
+  "verifiers": [
+    {
+      "tag": "aeroscapes_reimagine:equipment_quality/zipline_trolley"
+    }
+  ],
+  "weight": 1,
+  "style": {
+    "color": "aqua"
+  },
+  "attributes": []
+}

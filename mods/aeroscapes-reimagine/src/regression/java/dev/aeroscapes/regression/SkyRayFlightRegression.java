@@ -23,9 +23,10 @@ final class SkyRayFlightRegression {
       int count = FaunaEncounters.spawnNear(level, observer, RandomSource.create(seed), false);
       List<SkyRay> rays = level.getEntitiesOfClass(SkyRay.class, neighborhood);
       try {
-        require(count == rays.size() && count <= 2, "A ray encounter admits at most one calf");
-        if (count != 2) continue;
-        var adult = rays.stream().filter(ray -> !ray.isCalf()).findFirst().orElseThrow();
+        require(count == rays.size(), "Every natural ray is present");
+        if (count == 0) continue;
+        var adult = verifyFormation(rays);
+        if (rays.stream().noneMatch(SkyRay::isCalf)) continue;
         var calf = rays.stream().filter(SkyRay::isCalf).findFirst().orElseThrow();
         require(calf.getSpawnType() == MobSpawnType.NATURAL, "Calf was naturally spawned");
         require(calf.getBbWidth() < adult.getBbWidth(), "Calf body shrank with its visible form");
@@ -41,6 +42,38 @@ final class SkyRayFlightRegression {
       }
     }
     throw new IllegalStateException("No ray family in the fixed natural encounter sample");
+  }
+
+  static SkyRay verifyFormation(List<SkyRay> rays) {
+    var adults = rays.stream().filter(ray -> !ray.isCalf()).toList();
+    require(
+        !adults.isEmpty() && adults.size() <= 3 && rays.size() - adults.size() <= 1,
+        "A flight contains one to three adults and at most one calf");
+    var leader =
+        adults.stream()
+            .filter(ray -> ray.saveWithoutId(new CompoundTag()).getInt("FlightSlot") == 0)
+            .findFirst()
+            .orElseThrow();
+    var slots = new java.util.HashSet<Integer>();
+    for (var ray : rays) {
+      var tag = ray.saveWithoutId(new CompoundTag());
+      require(
+          ray.getSpawnType() == MobSpawnType.NATURAL, "All rays spawn through natural placement");
+      if (ray.isCalf()) {
+        require(leader.getUUID().equals(tag.getUUID("RayParent")), "The calf follows the lead ray");
+      } else {
+        require(
+            leader.getUUID().equals(tag.getUUID("FlightLeader"))
+                && slots.add(tag.getInt("FlightSlot")),
+            "Adults occupy separate lanes in a single flight");
+      }
+      for (var other : rays)
+        if (other != ray)
+          require(
+              !ray.clearanceBounds().intersects(other.clearanceBounds()),
+              "No overlapping wings at spawn");
+    }
+    return leader;
   }
 
   private static void verifyFollow(ServerLevel level, SkyRay adult, SkyRay calf) {

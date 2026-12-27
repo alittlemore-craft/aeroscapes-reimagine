@@ -35,6 +35,13 @@ public final class ClientRegression {
           new Scenario("1.5.0", "ledge-rescue", LedgeRescueCase::add, Scope.EXPLICIT),
           new Scenario("1.5.0", "moving-ledge", MovingDeckLedgeCase::add, Scope.EXPLICIT),
           new Scenario("1.5.0", "chisel", ChiselConfigurationCase::add, Scope.EXPLICIT),
+          new Scenario("1.6.0", "sky-fauna", SkyFaunaClientCase::add, Scope.EXPLICIT),
+          new Scenario("1.6.0", "sky-fauna-tail", SkyFaunaClientCase::tail, Scope.EXPLICIT),
+          new Scenario("1.6.0", "sky-fauna-motion", SkyFaunaClientCase::motion, Scope.EXPLICIT),
+          new Scenario("1.6.0", "climbing-gear", ClimbingGearClientCase::add, Scope.EXPLICIT),
+          new Scenario("1.6.0", "ponder-lessons", PonderLessonsCase::add, Scope.EXPLICIT),
+          new Scenario(
+              "1.6.0", "evasion-generator", EvasionGeneratorClientCase::add, Scope.EXPLICIT),
           new Scenario("1.4.5", "evasion-deck", EvasionDeckClientCase::add, Scope.EXPLICIT),
           new Scenario("1.4.5", "evasion-crouch", EvasionDeckClientCase::addCrouch, Scope.EXPLICIT),
           new Scenario("1.4.2", "weather", WeatherClientCase::add, Scope.EXPLICIT),

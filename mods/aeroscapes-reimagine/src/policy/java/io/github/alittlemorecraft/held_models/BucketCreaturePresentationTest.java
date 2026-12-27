@@ -6,7 +6,7 @@ import com.li64.tide.registries.entities.models.FishModel;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.ninni.spawn.client.model.entity.fish.SeahorseModel;
-import dev.aeroscapes.equipment.held.PackBucketAdapters;
+import io.github.alittlemorecraft.held_models.compat.ProviderBuckets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -31,7 +31,7 @@ public final class BucketCreaturePresentationTest {
     LoadingModList.of(List.of(), List.of(), List.of(), List.of(), Map.of());
     SharedConstants.tryDetectVersion();
     Bootstrap.bootStrap();
-    PackBucketAdapters.register();
+    ProviderBuckets.register();
     floatingCreatures();
     nativeDuckling();
     nativeSlime();
@@ -106,7 +106,7 @@ public final class BucketCreaturePresentationTest {
     var pose = new PoseStack();
     pose.mulPose(Axis.ZP.rotationDegrees(BucketCreatures.lean(type)));
     pose.mulPose(Axis.XP.rotationDegrees(BucketCreatures.roll(type)));
-    var bounds = swordfish(PackBucketAdapters.creaturePose(type).referenceTick(), pose);
+    var bounds = swordfish(ProviderBuckets.creaturePose(type).referenceTick(), pose);
     var placement =
         BucketCreatures.perchedPlacement(bounds, 9F / 16, -.22F, BucketCreatures.depth(type));
     require(placement.scale() > .15F, "The native fish retains a readable miniature body");

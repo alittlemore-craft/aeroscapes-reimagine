@@ -1,6 +1,0 @@
-{
-  "parent": "hotstuff:block/link_relay",
-  "textures": {
-    "particle": "hotstuff:block/link_relay_particle"
-  }
-}

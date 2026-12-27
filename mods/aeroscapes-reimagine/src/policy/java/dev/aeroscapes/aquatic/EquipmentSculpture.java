@@ -98,9 +98,10 @@ final class EquipmentSculpture {
       case CAPTURE_NET -> net();
       case COIL -> coil();
       case KNIFE -> knife();
-      case DIAL, DEPTH_METER, MONSTROMETER, WATCH, ENDER_EYE -> dial();
+      case DIAL, MONSTROMETER, ENDER_EYE -> dial();
+      case WATCH, DEPTH_METER, FISH_FINDER -> tideInstrument();
       case CLIMATE_GAUGE -> thermometer();
-      case MULTIMETER, TERMINAL, FISH_FINDER -> instrument();
+      case MULTIMETER, TERMINAL -> instrument();
       case PROJECTOR -> projector();
       case BOOK, CLIPBOARD, SCHEMATIC, TABLET, ALTIMETER -> document();
       case NEEDLES -> needles();
@@ -115,10 +116,9 @@ final class EquipmentSculpture {
       case CRYSTAL -> crystal();
       case LUNCHBOX -> lunchbox();
       case CORAL, SHELL -> aquaticTool();
-      case FISH -> rectifiedSurface(0);
       case BRUSH -> brush();
       case HAMMER, SPADE, SAW, CHISEL, WRENCH -> workshop();
-      case BOOMERANG, CLAW, GRAPPLE, SLUDGE ->
+      case FISH, BOOMERANG, CLAW, GRAPPLE, SLUDGE ->
           throw new IllegalStateException("Missing held mesh for " + id);
       case DART -> dart();
       case BOMB -> bomb();
@@ -329,7 +329,7 @@ final class EquipmentSculpture {
     }
   }
 
-  private void rectifiedSurface(double minimumAlong) throws IOException {
+  static boolean[][] silhouette(JsonObject model, double minimumAlong) throws IOException {
     var textures = model.getAsJsonObject("textures");
     String reference = textures.get("layer0").getAsString();
     while (reference.startsWith("#"))
@@ -355,6 +355,11 @@ final class EquipmentSculpture {
           }
         mask[row][column] = coverage >= 4;
       }
+    return mask;
+  }
+
+  private void rectifiedSurface(double minimumAlong) throws IOException {
+    boolean[][] mask = silhouette(model, minimumAlong);
     for (int row = 0; row < PROFILE_GRID; row++) {
       int column = 0;
       while (column < PROFILE_GRID) {
@@ -363,11 +368,9 @@ final class EquipmentSculpture {
           continue;
         }
         double y = PROFILE_MAX - (row + .5) / 2;
-        double depth = surfaceDepth(PROFILE_MIN + (column + .5) / 2, y, mask, row, column);
+        double depth = surfaceDepth(mask, row, column);
         int end = column + 1;
-        while (end < PROFILE_GRID
-            && mask[row][end]
-            && surfaceDepth(PROFILE_MIN + (end + .5) / 2, y, mask, row, end) == depth) end++;
+        while (end < PROFILE_GRID && mask[row][end] && surfaceDepth(mask, row, end) == depth) end++;
         int before = parts.size();
         box(
             "body",
@@ -399,8 +402,7 @@ final class EquipmentSculpture {
     }
   }
 
-  private double surfaceDepth(double x, double y, boolean[][] mask, int row, int column) {
-    double along = y + (8 * Math.sqrt(2) - 8), across = x - 8;
+  private double surfaceDepth(boolean[][] mask, int row, int column) {
     double edge = 2;
     for (int dy = -3; dy <= 3; dy++)
       for (int dx = -3; dx <= 3; dx++) {
@@ -410,11 +412,6 @@ final class EquipmentSculpture {
       }
     double depth =
         switch (profile) {
-          case FISH ->
-              .35
-                  + 3.6
-                      * Math.sqrt(Math.max(0, 1 - Math.pow((along - 10.5) / 5.5, 2)))
-                      * Math.sqrt(Math.max(0, 1 - Math.pow((across - .8) / 2.5, 2)));
           case CORAL -> Math.min(2.4, .65 + edge * .8);
           case SHELL -> Math.min(2.1, .5 + edge * .55);
           case BRUSH -> Math.min(2.5, .8 + edge * .8);
@@ -478,29 +475,68 @@ final class EquipmentSculpture {
     strand("rope", 8.1, 4.1, 5.1, 11, 1.7, 7, .28);
   }
 
+  private void tideInstrument() {
+    switch (profile) {
+      case WATCH -> {
+        hoop("rope", 9, 11.3, 8, 3, .35, .45);
+        box("rope", 6.7, 8.2, 7.43, 8.5, 9.56, 8.57);
+        box("body", 7, 8.7, 7.3, 8.2, 9.3, 8.7);
+        casing("body", 6, 6, 6.9, 9.1, 3.68);
+        casing("gold", 6, 6, 9.1, 9.26, 3.35);
+        screen(6, 6, 9.26, 1.14, 6, 10, 1, 2, 2, 1);
+      }
+      case DEPTH_METER -> {
+        double[] widths = {5.5, 5.5, 5.5, 5.5, 5.1, 4.5, 3.7, 2.4};
+        for (int i = 0; i < widths.length; i++)
+          box("body", 8 - widths[i], 4 + i * .85, 6.8, 8 + widths[i], 4 + (i + 1) * .85, 9.2);
+        box("edge", 2.5, 4, 9.2, 13.5, 4.65, 9.47);
+        screen(8, 7.34, 9.2, .82, 8, 8, 2, 4, 5, 5, 5, 5);
+      }
+      case FISH_FINDER -> {
+        box("dark", 3.9, 11, 7.3, 4.7, 16, 8.2);
+        box("body", 3.69, 11.38, 7.2, 4.91, 12.8, 8.3);
+        casing("body", 8, 8, 6.7, 9.3, 5.5);
+        casing("dark", 8, 8, 9.3, 9.48, 4.4);
+        screen(8, 8, 9.48, 1.1, 8, 9, 2, 3, 3, 3, 3, 2);
+      }
+      default -> throw new IllegalStateException(id);
+    }
+  }
+
+  private void casing(
+      String material, double x, double y, double back, double front, double radius) {
+    double[] widths = {.36, .66, .82, .94, 1, 1, 1, .94, .82, .66, .36};
+    double h = radius * 2 / widths.length;
+    for (int i = 0; i < widths.length; i++) {
+      double w = radius * widths[i];
+      box(material, x - w, y - radius + i * h, back, x + w, y - radius + (i + 1) * h, front);
+    }
+  }
+
+  // One source row per band keeps the native marks square and inside the bezel.
+  private void screen(double x, double y, double z, double scale, int u, int v, int... widths) {
+    for (int i = 0; i < widths.length; i++) {
+      int w = widths[i], row = i - widths.length / 2;
+      face(
+          x - w * scale,
+          y - (row + 1) * scale,
+          z,
+          x + w * scale,
+          y - row * scale,
+          u - w,
+          v + row,
+          u + w,
+          v + row + 1,
+          0);
+    }
+  }
+
   private void dial() {
     if (id.startsWith("legendarysurvivaloverhaul:thermometer")) {
       temperatureDial();
       return;
     }
-    if (profile == EquipmentStyle.DEPTH_METER) {
-      box("body", 2.5, 4, 6.8, 13.5, 7.5, 9.2);
-      box("body", 3.5, 7.5, 6.8, 12.5, 9.5, 9.2);
-      box("body", 5, 9.5, 6.8, 11, 10.8, 9.2);
-      rotated("edge", 3.2, 7.5, 6.7, 4, 10, 9.3, "z", -45, 4, 8, 8);
-      rotated("edge", 12, 7.5, 6.7, 12.8, 10, 9.3, "z", 45, 12, 8, 8);
-      box("edge", 2.5, 4, 9.2, 13.5, 4.7, 9.5);
-      face(4, 4.8, 9.3, 12, 8.8, 4, 6, 12, 12, 0);
-      face(5.2, 8.8, 9.3, 10.8, 9.8, 5.2, 4.5, 10.8, 6, 0);
-      return;
-    }
     double cx = 8, cy = 8, radius = 5.2;
-    if (profile == EquipmentStyle.WATCH) {
-      cx = 6;
-      cy = 6;
-      radius = 3.6;
-      hoop("rope", 9, 11.3, 8, 3, .35, .45);
-    }
     if (profile == EquipmentStyle.MONSTROMETER) radius = 4.8;
     solidDisc("body", cx, cy, 8, radius, 2.2);
     hoop("edge", cx, cy, readable(profile) ? 9.275 : 9.15, radius, .55, .35);
@@ -556,9 +592,7 @@ final class EquipmentSculpture {
   }
 
   private void dialFace(double x, double y, double z, double radius) {
-    double sourceX = profile == EquipmentStyle.WATCH ? 5.5 : 8,
-        sourceY = profile == EquipmentStyle.WATCH ? 10 : 8,
-        sourceRadius = profile == EquipmentStyle.WATCH ? 2.3 : 4;
+    double sourceX = 8, sourceY = 8, sourceRadius = 4;
     for (double[] band :
         new double[][] {{-1, -.7, .45}, {-.7, -.4, .7}, {-.4, .4, 1}, {.4, .7, .7}, {.7, 1, .45}}) {
       double left = x - radius * band[2],
@@ -589,8 +623,7 @@ final class EquipmentSculpture {
   }
 
   private void instrument() {
-    if (profile == EquipmentStyle.FISH_FINDER) solidDisc("body", 8, 8, 8, 5.5, 2.6);
-    else if (id.equals("chipped:multimeter")) box("body", 3, 2.5, 6.7, 13, 13.5, 9.3);
+    if (id.equals("chipped:multimeter")) box("body", 3, 2.5, 6.7, 13, 13.5, 9.3);
     else bevelBox("body", 3, 2.5, 6.7, 13, 13.5, 9.3, .6);
     if (profile == EquipmentStyle.TERMINAL) {
       box("dark", 11.3, 12, 7.6, 12, 16, 8.4);
@@ -620,9 +653,6 @@ final class EquipmentSculpture {
       box("green", 4.5, 10, 9.3, 11.5, 12, 9.45);
       solidDisc("detail", 8, 6.5, 9.4, 2.1, .7);
       rotated("dark", 7.7, 5, 9.8, 8.3, 8, 10, "z", 22.5, 8, 6.5, 10);
-    } else if (profile == EquipmentStyle.FISH_FINDER) {
-      box("dark", 4, 12.5, 7.3, 4.7, 16, 8.2);
-      face(4.2, 4.2, 9.4, 11.8, 11.8, 5, 7, 11, 12, 0);
     }
   }
 
@@ -1246,6 +1276,22 @@ final class EquipmentSculpture {
               new com.google.gson.JsonPrimitive(
                   rotation.get(2).getAsDouble() + (context.endsWith("lefthand") ? 45 : -45)));
           nativeTransform.add("rotation", rotation);
+        }
+        // Punchy uses the third-person offset even when swinging in first person.
+        if (context.startsWith("thirdperson_")) {
+          switch (profile) {
+            case DEPTH_METER -> nativeTransform.add("translation", vector(-1.65, 1.1, 2));
+            case WATCH -> {
+              // The case is two pixels left of the model center, even in the opposite hand.
+              double x = context.endsWith("lefthand") ? -2.6 : -.4;
+              nativeTransform.add("translation", vector(x, 1.85, 2));
+            }
+            case FISH_FINDER ->
+                nativeTransform
+                    .getAsJsonArray("translation")
+                    .set(1, new com.google.gson.JsonPrimitive(.55));
+            default -> {}
+          }
         }
         display.add(context, nativeTransform);
       }

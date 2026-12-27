@@ -104,6 +104,9 @@ public final class WorldgenRegression {
   private static void verify(ServerStartedEvent event) {
     ServerLevel level = event.getServer().overworld();
     require(event.getServer().isDedicatedServer(), "Use only a disposable dedicated server");
+    if (RedstoneLinkUnloadRegression.schedule(event)) return;
+    if (EvasionGeneratorRegression.schedule(event)) return;
+    if (ClimbingGearRegression.schedule(event)) return;
     if (Boolean.getBoolean("aeroscapes.regression.expedition_accessories")) {
       event
           .getServer()
@@ -290,12 +293,10 @@ public final class WorldgenRegression {
     }
     if (Boolean.getBoolean("aeroscapes.regression.whaleVisuals")) {
       SkyArtRegression.verifySpawnClearance(level);
-      try {
-        WhalePreviewRegression.verify(level);
-      } catch (com.mojang.brigadier.exceptions.CommandSyntaxException failure) {
-        throw new IllegalStateException("Whale preview commands failed", failure);
-      }
-      LOGGER.info("Whale anatomy clearance and preview commands regression passed");
+      WhaleFlightArea.previews(level)
+          .whenReady(
+              () -> WhalePreviewRegression.verify(level),
+              () -> LOGGER.info("Whale anatomy clearance and preview commands regression passed"));
       return;
     }
     if (Boolean.getBoolean("aeroscapes.regression.whaleRecipes")) {
@@ -1290,6 +1291,19 @@ public final class WorldgenRegression {
       LocalChunkPacingRegression.start(level);
       return;
     }
+    if (Boolean.getBoolean("aeroscapes.regression.sites152")) {
+      event
+          .getServer()
+          .tell(
+              new TickTask(
+                  event.getServer().getTickCount(),
+                  () -> {
+                    SurfacePlacementRegression.verify(level);
+                    VillagePlacementRegression.verify(level);
+                    LOGGER.info("Terrain sites passed");
+                  }));
+      return;
+    }
     if (System.getProperty("aeroscapes.regression.stageSnapshotFile") != null) {
       event
           .getServer()
@@ -1465,11 +1479,15 @@ public final class WorldgenRegression {
     }
     var expectedBounds = expected.orElseThrow().getPiecesBuilder().getBoundingBox();
     require(
-        start.getBoundingBox().equals(expectedBounds),
+        start.getBoundingBox().equals(structure.adjustBoundingBox(expectedBounds)),
         "Assembly changed between query and placement " + site);
     for (var piece : start.getPieces()) {
       BoundingBox bounds = piece.getBoundingBox();
       BlockPos center = bounds.getCenter();
+      if (site.structure().equals("terralith:underground/oak_cabin")) {
+        SurfacePlacementRegression.cabin(level, bounds);
+        continue;
+      }
       for (BlockPos sample :
           List.of(
               new BlockPos(bounds.minX() - 2, center.getY(), center.getZ()),

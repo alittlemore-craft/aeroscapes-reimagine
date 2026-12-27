@@ -6,7 +6,7 @@ import com.google.gson.JsonParser;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import dev.aeroscapes.equipment.held.HeldEquipmentGrip;
+import io.github.alittlemorecraft.held_models.compat.HeldEquipmentGrip;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;

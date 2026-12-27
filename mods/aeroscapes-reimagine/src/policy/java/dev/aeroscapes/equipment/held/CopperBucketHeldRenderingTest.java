@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.alittlemorecraft.held_models.BucketHeldRendering;
 import io.github.alittlemorecraft.held_models.BucketVolume;
+import io.github.alittlemorecraft.held_models.compat.CopperBucketHeldRendering;
 import java.lang.reflect.Proxy;
 import java.util.Arrays;
 import java.util.List;

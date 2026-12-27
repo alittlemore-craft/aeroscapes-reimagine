@@ -253,14 +253,14 @@ val standaloneAssets = layout.buildDirectory.dir("standalone-assets")
 val extractStandaloneAssets =
   tasks.register<Sync>("extractStandaloneAssets") {
     from(standaloneModels.map { zipTree(it) })
-    include("models/assets/**", "assets/sky_fauna/**")
+    include("models/assets/**", "assets/sky_fauna/**", "assets/endurance/**", "assets/evasion/**")
     into(standaloneAssets)
   }
 
 dependencies {
-  compileOnly("io.github.alittlemorecraft:evasion-neoforge-1.21.1:0.1.0.alpha.7@jar")
-  standaloneModels("io.github.alittlemorecraft:sky_fauna-neoforge-1.21.1:0.1.0.alpha.7@jar")
-  standaloneModels("io.github.alittlemorecraft:held_models-neoforge-1.21.1:0.1.0.alpha.8@jar")
+  standaloneModels("io.github.alittlemorecraft:evasion-neoforge-1.21.1:0.1.0.alpha.8@jar")
+  standaloneModels("io.github.alittlemorecraft:sky_fauna-neoforge-1.21.1:0.1.0.alpha.8@jar")
+  standaloneModels("io.github.alittlemorecraft:held_models-neoforge-1.21.1:0.1.0.alpha.9@jar")
   compileOnly(files(standaloneModels))
   compileOnly("maven.modrinth:modonomicon:OKyLanIn") { isTransitive = false }
   compileOnly("maven.modrinth:aeronautics-delivery-quests:GBzcF6Il") { isTransitive = false }
@@ -342,7 +342,7 @@ dependencies {
   explorationApi("curse.maven:legendary-survival-overhaul-840254:8597620")
   explorationApi("curse.maven:nutritional-balance-448222:7980604")
   compileOnly(files(explorationApi))
-  compileOnly("io.github.alittlemorecraft:endurance-neoforge-1.21.1:0.5.0@jar")
+  standaloneModels("io.github.alittlemorecraft:endurance-neoforge-1.21.1:0.6.0@jar")
   compileOnly("org.jetbrains.kotlin:kotlin-stdlib:2.3.0") { isTransitive = false }
   // Compile-only API: classes match the pinned Modrinth runtime; only MANIFEST.MF differs.
   compileOnly("com.github.glitchfiend:TerraBlender-neoforge:1.21.1-4.1.0.8") {
@@ -419,6 +419,7 @@ dependencies {
 
 val regression =
   sourceSets.create("regression") {
+    java.srcDir("src/fossilRegression/java")
     compileClasspath += sourceSets.main.get().compileClasspath + sourceSets.main.get().output
     runtimeClasspath = output + compileClasspath
   }
@@ -437,6 +438,7 @@ dependencies {
 
 val clientRegression =
   sourceSets.create("clientRegression") {
+    java.srcDir("src/fossilRegression/java")
     compileClasspath = sourceSets.main.get().compileClasspath + sourceSets.main.get().output
   }
 
@@ -699,7 +701,13 @@ val itemModelResourcesTest =
   tasks.register<JavaExec>("itemModelResourcesTest") {
     group = "verification"
     dependsOn(tasks.named(policy.classesTaskName))
-    classpath = policy.runtimeClasspath
+    classpath =
+      policy.runtimeClasspath +
+        files(
+          tasks
+            .named<net.neoforged.nfrtgradle.CreateMinecraftArtifacts>("createMinecraftArtifacts")
+            .flatMap { it.resourcesArtifact },
+        )
     mainClass = "io.github.alittlemorecraft.held_models.ItemModelResourcesTest"
   }
 
@@ -791,6 +799,38 @@ val effectDescriptionPagesTest =
     mainClass = "dev.aeroscapes.atmosphere.EffectDescriptionPagesTest"
   }
 
+// Exercise the same provider resources that the client actually loads from the pinned JAR.
+val equipmentRoot = layout.buildDirectory.dir("equipment-check")
+val equipmentInputs =
+  tasks.register<Sync>("equipmentInputs") {
+    dependsOn(extractStandaloneAssets)
+    into(equipmentRoot)
+    from("../..") {
+      include(
+        "pack/resourcepacks/aeroscapes-reimagine-atmosphere/**",
+        "pack/resourcepacks/aeroscapes-reimagine-refined-compat/**",
+        "mods/aeroscapes-reimagine/src/main/resources/assets/**",
+      )
+    }
+    from(standaloneAssets.map { it.dir("models/assets") }) {
+      into("pack/resourcepacks/aeroscapes-reimagine-refined-compat/assets")
+      exclude(
+        "nutritionalbalance/**",
+        "minecraft/punchy/compat/aeroscapes_minecolonies_tools.json",
+        "minecraft/punchy/animations/aeroscapes_short_blade.animation.json",
+      )
+    }
+    from(standaloneAssets.map { it.dir("models/assets") }) {
+      into("pack/resourcepacks/aeroscapes-reimagine-atmosphere/assets")
+      include(
+        "nutritionalbalance/**",
+        "minecraft/punchy/compat/aeroscapes_minecolonies_tools.json",
+        "minecraft/punchy/animations/aeroscapes_short_blade.animation.json",
+      )
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+  }
+
 val equipmentModelsCheck =
   tasks.register<JavaExec>("equipmentModelsCheck") {
     group = "verification"
@@ -801,7 +841,8 @@ val equipmentModelsCheck =
     dependsOn(tasks.named(policy.classesTaskName), minecraftResources)
     classpath = policy.runtimeClasspath + files(minecraftResources) + files(equipmentAssets)
     mainClass = "dev.aeroscapes.aquatic.EquipmentModels"
-    args(layout.projectDirectory.dir("../..").asFile.absolutePath, "--check")
+    dependsOn(equipmentInputs)
+    args(equipmentRoot.get().asFile.absolutePath, "--check")
     systemProperty("java.awt.headless", "true")
   }
 
@@ -864,7 +905,8 @@ val vanillaEquipmentModelTest =
     classpath += sourceSets.main.get().runtimeClasspath
     mainClass = "dev.aeroscapes.aquatic.VanillaEquipmentModelTest"
     dependsOn(extractStandaloneAssets)
-    args(layout.projectDirectory.dir("../..").asFile.absolutePath)
+    dependsOn(equipmentInputs)
+    args(equipmentRoot.get().asFile.absolutePath)
     args(standaloneAssets.get().dir("models/assets").asFile.absolutePath)
   }
 
@@ -872,6 +914,7 @@ tasks.register<JavaExec>("modelPreview") {
   group = "verification"
   description = "Render held item states and posed fauna to an offline contact sheet"
   val projectRoot = layout.projectDirectory.dir("../..")
+  dependsOn(equipmentInputs)
   dependsOn(tasks.named(policy.classesTaskName), tasks.named("createMinecraftArtifacts"))
   classpath = vanillaEquipmentModelTest.get().classpath
   mainClass = "dev.aeroscapes.aquatic.ModelPreview"
@@ -881,7 +924,8 @@ tasks.register<JavaExec>("modelPreview") {
     providers
       .gradleProperty("previewAssets")
       .getOrElse(
-        projectRoot
+        equipmentRoot
+          .get()
           .dir("pack/resourcepacks/aeroscapes-reimagine-refined-compat/assets")
           .asFile
           .absolutePath,
@@ -917,13 +961,23 @@ val rodModelContractTest =
     mainClass = "dev.aeroscapes.aquatic.RodModelContractTest"
   }
 
+val climbingSurfaceTest =
+  tasks.register<JavaExec>("climbingSurfaceTest") {
+    group = "verification"
+    dependsOn(vanillaEquipmentModelTest)
+    classpath = vanillaEquipmentModelTest.get().classpath
+    mainClass = "dev.aeroscapes.aquatic.ClimbingSurfaceTest"
+    args(standaloneAssets.get().asFile.absolutePath)
+  }
+
 val reviewedEquipmentModelTest =
   tasks.register<JavaExec>("reviewedEquipmentModelTest") {
     group = "verification"
     dependsOn(vanillaEquipmentModelTest)
     classpath = vanillaEquipmentModelTest.get().classpath
     mainClass = "dev.aeroscapes.aquatic.ReviewedEquipmentModelTest"
-    args(layout.projectDirectory.dir("../..").asFile.absolutePath)
+    dependsOn(equipmentInputs)
+    args(equipmentRoot.get().asFile.absolutePath)
   }
 
 val knifeEquipmentModelTest =
@@ -932,7 +986,8 @@ val knifeEquipmentModelTest =
     dependsOn(vanillaEquipmentModelTest)
     classpath = vanillaEquipmentModelTest.get().classpath
     mainClass = "dev.aeroscapes.aquatic.KnifeEquipmentModelTest"
-    args(layout.projectDirectory.dir("../..").asFile.absolutePath)
+    dependsOn(equipmentInputs)
+    args(equipmentRoot.get().asFile.absolutePath)
   }
 
 val constructionEquipmentModelTest =
@@ -941,7 +996,8 @@ val constructionEquipmentModelTest =
     dependsOn(vanillaEquipmentModelTest)
     classpath = vanillaEquipmentModelTest.get().classpath
     mainClass = "dev.aeroscapes.aquatic.ConstructionEquipmentModelTest"
-    args(layout.projectDirectory.dir("../..").asFile.absolutePath)
+    dependsOn(equipmentInputs)
+    args(equipmentRoot.get().asFile.absolutePath)
   }
 
 val aquaticToolModelTest =
@@ -950,7 +1006,8 @@ val aquaticToolModelTest =
     dependsOn(vanillaEquipmentModelTest)
     classpath = vanillaEquipmentModelTest.get().classpath
     mainClass = "dev.aeroscapes.aquatic.AquaticToolModelTest"
-    args(layout.projectDirectory.dir("../..").asFile.absolutePath)
+    dependsOn(equipmentInputs)
+    args(equipmentRoot.get().asFile.absolutePath)
   }
 
 val constructionPlacementTest =
@@ -959,7 +1016,8 @@ val constructionPlacementTest =
     dependsOn(vanillaEquipmentModelTest)
     classpath = vanillaEquipmentModelTest.get().classpath
     mainClass = "dev.aeroscapes.aquatic.ConstructionPlacementTest"
-    args(layout.projectDirectory.dir("../..").asFile.absolutePath)
+    dependsOn(equipmentInputs)
+    args(equipmentRoot.get().asFile.absolutePath)
   }
 
 val farmingEquipmentModelTest =
@@ -968,7 +1026,8 @@ val farmingEquipmentModelTest =
     dependsOn(vanillaEquipmentModelTest)
     classpath = vanillaEquipmentModelTest.get().classpath
     mainClass = "dev.aeroscapes.aquatic.FarmingEquipmentModelTest"
-    args(layout.projectDirectory.dir("../..").asFile.absolutePath)
+    dependsOn(equipmentInputs)
+    args(equipmentRoot.get().asFile.absolutePath)
     providers.gradleProperty("farmingEquipmentPreview").orNull?.let { args(it) }
   }
 
@@ -978,7 +1037,8 @@ val paintingEquipmentModelTest =
     dependsOn(vanillaEquipmentModelTest)
     classpath = vanillaEquipmentModelTest.get().classpath
     mainClass = "dev.aeroscapes.aquatic.PaintingEquipmentModelTest"
-    args(layout.projectDirectory.dir("../..").asFile.absolutePath)
+    dependsOn(equipmentInputs)
+    args(equipmentRoot.get().asFile.absolutePath)
     providers.gradleProperty("paintingEquipmentPreview").orNull?.let { args(it) }
   }
 
@@ -1015,7 +1075,8 @@ val utilityEquipmentModelTest =
     dependsOn(reviewedEquipmentModelTest)
     classpath = vanillaEquipmentModelTest.get().classpath
     mainClass = "dev.aeroscapes.aquatic.UtilityEquipmentModelTest"
-    args(layout.projectDirectory.dir("../..").asFile.absolutePath)
+    dependsOn(equipmentInputs)
+    args(equipmentRoot.get().asFile.absolutePath)
   }
 
 val fieldEquipmentModelTest =
@@ -1024,7 +1085,8 @@ val fieldEquipmentModelTest =
     dependsOn(equipmentModelsCheck)
     classpath = vanillaEquipmentModelTest.get().classpath
     mainClass = "dev.aeroscapes.aquatic.FieldEquipmentModelTest"
-    args(layout.projectDirectory.dir("../..").asFile.absolutePath)
+    dependsOn(equipmentInputs)
+    args(equipmentRoot.get().asFile.absolutePath)
   }
 
 val engineeringContainerModelTest =
@@ -1033,7 +1095,8 @@ val engineeringContainerModelTest =
     dependsOn(equipmentModelsCheck)
     classpath = vanillaEquipmentModelTest.get().classpath
     mainClass = "dev.aeroscapes.aquatic.EngineeringContainerModelTest"
-    args(layout.projectDirectory.dir("../..").asFile.absolutePath)
+    dependsOn(equipmentInputs)
+    args(equipmentRoot.get().asFile.absolutePath)
     providers.gradleProperty("engineeringContainerPreview").orNull?.let { args(it) }
   }
 
@@ -1075,7 +1138,8 @@ val ironHeldModelTest =
     dependsOn(equipmentModelsCheck)
     classpath = vanillaEquipmentModelTest.get().classpath
     mainClass = "dev.aeroscapes.aquatic.IronHeldModelTest"
-    args(layout.projectDirectory.dir("../..").asFile.absolutePath)
+    dependsOn(equipmentInputs)
+    args(equipmentRoot.get().asFile.absolutePath)
     providers.gradleProperty("ironHeldPreview").orNull?.let { args(it) }
   }
 
@@ -1085,7 +1149,8 @@ val hexHeldModelTest =
     dependsOn(equipmentModelsCheck)
     classpath = vanillaEquipmentModelTest.get().classpath
     mainClass = "dev.aeroscapes.aquatic.HexHeldModelTest"
-    args(layout.projectDirectory.dir("../..").asFile.absolutePath)
+    dependsOn(equipmentInputs)
+    args(equipmentRoot.get().asFile.absolutePath)
   }
 
 val dieselEquipmentModelTest =
@@ -1094,7 +1159,8 @@ val dieselEquipmentModelTest =
     dependsOn(equipmentModelsCheck)
     classpath = vanillaEquipmentModelTest.get().classpath
     mainClass = "dev.aeroscapes.aquatic.DieselEquipmentModelTest"
-    args(layout.projectDirectory.dir("../..").asFile.absolutePath)
+    dependsOn(equipmentInputs)
+    args(equipmentRoot.get().asFile.absolutePath)
     providers.gradleProperty("dieselPreview").orNull?.let { args(it) }
   }
 
@@ -1237,7 +1303,8 @@ tasks.register<JavaExec>("generateEquipmentModels") {
   dependsOn(tasks.named(policy.classesTaskName), minecraftResources)
   classpath = policy.runtimeClasspath + files(minecraftResources) + files(equipmentAssets)
   mainClass = "dev.aeroscapes.aquatic.EquipmentModels"
-  args(layout.projectDirectory.dir("../..").asFile.absolutePath)
+  dependsOn(equipmentInputs)
+  args(equipmentRoot.get().asFile.absolutePath)
   systemProperty("java.awt.headless", "true")
 }
 
@@ -1257,6 +1324,7 @@ tasks.check {
     toolModelContractTest,
     equipmentArtworkTest,
     vanillaEquipmentModelTest,
+    climbingSurfaceTest,
     reviewedEquipmentModelTest,
     knifeEquipmentModelTest,
     constructionEquipmentModelTest,

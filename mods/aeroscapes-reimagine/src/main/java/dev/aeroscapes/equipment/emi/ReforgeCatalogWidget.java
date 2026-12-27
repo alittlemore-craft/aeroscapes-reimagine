@@ -71,26 +71,26 @@ final class ReforgeCatalogWidget extends Widget {
                   return new GradeOption(
                       name,
                       percent.format((double) grade.weight() / totalWeight),
-                      grade.outcomes().stream()
-                          .map(outcome -> preview(item, name, outcome))
-                          .toList());
+                      grade.outcomes().stream().map(outcome -> preview(item, outcome)).toList());
                 })
             .toList();
   }
 
-  private static Preview preview(Item item, String grade, Outcome outcome) {
+  private static Preview preview(Item item, Outcome outcome) {
     var stack = item.getDefaultInstance();
     ModifierUtils.applyTierToStack(stack, outcome.id(), outcome.profile());
-    var catalogKey = KEY + "outcome." + outcome.id().getPath();
+    String profile = outcome.id().getPath();
+    var catalogKey = KEY + "outcome." + profile;
     String label =
         Language.getInstance().has(catalogKey)
             ? Component.translatable(catalogKey).getString()
             : Component.translatable(outcome.id() + ".label").getString();
     if (label.endsWith(" ·")) label = label.substring(0, label.length() - 2);
-    String prefix = grade + " · ";
-    if (label.startsWith(prefix)) label = label.substring(prefix.length());
+    // Provider labels may spell the same grade differently from the catalogue.
+    int separator = label.indexOf(" · ");
+    if (separator >= 0) label = label.substring(separator + 3);
     var lines = Minecraft.getInstance().font.split(Component.literal(label), PREVIEW_NAME_WIDTH);
-    return new Preview(label, lines, EmiStack.of(stack));
+    return new Preview(lines, EmiStack.of(stack), profile.startsWith("climbing_pick_"));
   }
 
   @Override
@@ -164,9 +164,16 @@ final class ReforgeCatalogWidget extends Widget {
     for (int index = 0; index < previews.size(); index++) {
       if (previewBounds(index).contains(mouseX, mouseY)) {
         var preview = previews.get(index);
-        var tooltip = new ArrayList<ClientTooltipComponent>();
-        tooltip.add(EmiTooltipComponents.of(Component.literal(preview.name())));
-        tooltip.addAll(preview.stack().getTooltip());
+        var tooltip = new ArrayList<>(preview.stack().getTooltip());
+        if (preview.lines().size() > 2) {
+          int position = Math.min(1, tooltip.size());
+          for (var line : preview.lines())
+            tooltip.add(position++, ClientTooltipComponent.create(line));
+        }
+        if (preview.climbingPick()) {
+          tooltip.add(EmiTooltipComponents.of(Component.translatable(KEY + "pick_pair")));
+          tooltip.add(EmiTooltipComponents.of(Component.translatable(KEY + "pick_single")));
+        }
         return tooltip;
       }
     }
@@ -269,5 +276,5 @@ final class ReforgeCatalogWidget extends Widget {
 
   private record GradeOption(String name, String chance, List<Preview> previews) {}
 
-  private record Preview(String name, List<FormattedCharSequence> lines, EmiStack stack) {}
+  private record Preview(List<FormattedCharSequence> lines, EmiStack stack, boolean climbingPick) {}
 }

@@ -20,7 +20,7 @@ def test_endurance_survival_labels_match_acquisition() -> None:
         f"endurance:{kind}_{item}"
         for kind in ("energizing", "enduring")
         for item in ("mixture", "elixir_1", "elixir_2", "elixir_3")
-    }
+    } | {"endurance:efficiency_elixir"}
     obtainable = (
         config["permanentProgressionEnabled"] and config["permanentProgressionAcquisitionEnabled"]
     )

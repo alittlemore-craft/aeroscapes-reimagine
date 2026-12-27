@@ -1,0 +1,13 @@
+{
+  "id": "aeroscapes_reimagine:zipline_trolley_epic",
+  "verifiers": [
+    {
+      "tag": "aeroscapes_reimagine:equipment_quality/zipline_trolley"
+    }
+  ],
+  "weight": 1,
+  "style": {
+    "color": "light_purple"
+  },
+  "attributes": []
+}

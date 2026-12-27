@@ -144,7 +144,7 @@ public final class LedgeRaceRegression {
       require(
           Math.abs(grip.y + height - top) < .12 && Math.abs(grip.z + radius - lip.getZ()) < .045,
           "Grip does not fit body " + label + " at " + grip);
-      for (int i = 0; i < 38 && Ledges.hanging(player); i++) {
+      for (int i = 0; i < 48 && Ledges.hanging(player); i++) {
         tick(session, PULL);
         require(
             level.noCollision(player, player.getBoundingBox().deflate(1.e-5)),
@@ -230,7 +230,7 @@ public final class LedgeRaceRegression {
     player.setKnownMovement(new Vec3(0, -.14, 0));
     tick(session, PULL);
     require(Ledges.hanging(player), "Missed the front lip of " + state);
-    for (int i = 0; i < 38; i++) {
+    for (int i = 0; i < 48; i++) {
       tick(session, PULL);
       require(
           level.noCollision(player, player.getBoundingBox().deflate(1.e-5)),

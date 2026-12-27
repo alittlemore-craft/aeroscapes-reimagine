@@ -1,6 +1,7 @@
 package dev.aeroscapes.regression;
 
 import dev.aeroscapes.sky.WhaleEncounters;
+import io.github.alittlemorecraft.sky_fauna.Whales;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.Set;
@@ -27,11 +28,21 @@ final class WhaleFlightArea implements AutoCloseable {
     this.level = level;
   }
 
+  static WhaleFlightArea previews(ServerLevel level) {
+    var area = new WhaleFlightArea(level);
+    var origin = level.getSharedSpawnPos();
+    // The preview center is 32 blocks ahead. Clearance includes the full tail on either heading.
+    area.cover(origin.getX() - 64, origin.getZ() - 104, origin.getX() + 64, origin.getZ() + 104);
+    return area;
+  }
+
   static WhaleFlightArea retreat(ServerLevel level) {
     var area = new WhaleFlightArea(level);
     var origin = level.getSharedSpawnPos();
     // The fixture faces south. Include the initial roll, 110 flight steps and steering lookahead.
-    double angle = WhaleEncounters.angle(RandomSource.create(42).nextDouble() * Math.TAU, 0);
+    var random = RandomSource.create(42);
+    Whales.encounterSize(random);
+    double angle = WhaleEncounters.angle(random.nextDouble() * Math.TAU, 0);
     for (int d = 56; d <= 72 + 48; d += 4) {
       int x = origin.getX() + (int) Math.round(Math.cos(angle) * d);
       int z = origin.getZ() + (int) Math.round(Math.sin(angle) * d);

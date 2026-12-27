@@ -15,10 +15,6 @@ public final class AquaticMixinPlugin implements IMixinConfigPlugin {
     String id = targetClassName.startsWith("com.li64.tide.") ? "tide" : "hybrid_aquatic";
     if (targetClassName.startsWith("dev.hybridlabs.hapi.")) id = "hapi";
     if (targetClassName.startsWith("com.teamabnormals.blueprint.")) id = "blueprint";
-    if (targetClassName.startsWith("timmychips.modefiteitemdefinitions.")) id = "modefite";
-    if (targetClassName.startsWith("punchy.")) id = "punchy";
-    if ((id.equals("modefite") || id.equals("punchy")) && !available("tide", "2.1.1")) return false;
-    if (mixinClassName.endsWith("TideRodLineMixin") && !available("punchy", "3.0")) return false;
     if (targetClassName.startsWith("dev.worldgen.lithostitched.")) {
       if (mods.getModFileById("hybrid_aquatic") == null) return false;
       id = "lithostitched";
@@ -29,8 +25,6 @@ public final class AquaticMixinPlugin implements IMixinConfigPlugin {
           case "hapi" -> "1.1.3";
           case "lithostitched" -> "1.8.1";
           case "blueprint" -> "8.1.1";
-          case "modefite" -> "1.0.1+1.21.1";
-          case "punchy" -> "3.0";
           default -> "1.7.4";
         };
     var file = mods.getModFileById(id);
@@ -46,20 +40,6 @@ public final class AquaticMixinPlugin implements IMixinConfigPlugin {
       throw new IllegalStateException("Unsupported aquatic adapter: " + id + " " + actual);
     return !mixinClassName.endsWith("TideEncounterMixin")
         || mods.getModFileById("hybrid_aquatic") != null;
-  }
-
-  private static boolean available(String id, String expected) {
-    var file = FMLLoader.getLoadingModList().getModFileById(id);
-    if (file == null) return false;
-    String actual =
-        file.getMods().stream()
-            .filter(mod -> mod.getModId().equals(id))
-            .map(mod -> mod.getVersion().toString())
-            .findFirst()
-            .orElseThrow();
-    if (!actual.equals(expected))
-      throw new IllegalStateException("Review aquatic equipment adapter for " + id + " " + actual);
-    return true;
   }
 
   @Override

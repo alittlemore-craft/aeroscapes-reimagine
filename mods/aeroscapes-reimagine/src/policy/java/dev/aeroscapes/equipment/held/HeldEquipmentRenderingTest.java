@@ -2,6 +2,7 @@ package dev.aeroscapes.equipment.held;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.alittlemorecraft.held_models.BucketHeldRendering;
+import io.github.alittlemorecraft.held_models.compat.HeldEquipmentRendering;
 import java.lang.reflect.Proxy;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;

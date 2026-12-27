@@ -33,6 +33,7 @@ public final class ReviewedEquipmentModelTest {
     Path assets = packs.resolve("aeroscapes-reimagine-refined-compat/assets");
     JsonObject preview = new JsonObject();
     List<String> ids = new ArrayList<>(READABLE);
+    ids.addAll(HeldFishMesh.ITEMS);
     ids.addAll(
         List.of(
             "hybrid_aquatic:coral_hoe",
@@ -64,7 +65,20 @@ public final class ReviewedEquipmentModelTest {
               "thirdperson_righthand",
               "thirdperson_lefthand"))
         require(model.getAsJsonObject("display").has(hand), "Both held hands: " + id);
+      if (HeldFishMesh.ITEMS.contains(id)) {
+        VanillaEquipmentModelTest.closedSurface(id, faces);
+        for (int direction : new int[] {-1, 1})
+          require(
+              faces.stream()
+                  .anyMatch(
+                      face -> {
+                        float slope = direction * face.normal().z;
+                        return slope > .2f && slope < .9f;
+                      }),
+              "Both flanks taper toward the outline instead of stacked flat rows: " + id);
+      }
       if (READABLE.contains(id)) {
+        if (id.startsWith("tide:") && !id.equals("tide:climate_gauge")) supportedDisplay(id, model);
         VanillaEquipmentModelTest.noOverlaps(id, faces);
         for (boolean left : new boolean[] {false, true}) {
           JsonObject transform =
@@ -156,6 +170,48 @@ public final class ReviewedEquipmentModelTest {
         "Reviewed equipment: "
             + ids.size()
             + " baked states, seven readable displays, articulated bow, deep net and five flat hook component icons passed");
+  }
+
+  private static void supportedDisplay(String id, JsonObject model) {
+    var parts = model.getAsJsonArray("elements");
+    int displays = 0;
+    for (var element : parts) {
+      var row = element.getAsJsonObject();
+      var front = row.getAsJsonObject("faces").getAsJsonObject("south");
+      if (front == null || !front.get("texture").getAsString().equals("#layer0")) continue;
+      displays++;
+      var lo = row.getAsJsonArray("from");
+      var hi = row.getAsJsonArray("to");
+      var uv = front.getAsJsonArray("uv");
+      double width = hi.get(0).getAsDouble() - lo.get(0).getAsDouble();
+      double height = hi.get(1).getAsDouble() - lo.get(1).getAsDouble();
+      double du = Math.abs(uv.get(2).getAsDouble() - uv.get(0).getAsDouble());
+      double dv = Math.abs(uv.get(3).getAsDouble() - uv.get(1).getAsDouble());
+      require(Math.abs(width * dv - height * du) < .001, "Square display pixels: " + id);
+      for (double x = .01; x < width; x += .2)
+        for (double y = .01; y < height; y += .2) {
+          boolean supported = false;
+          for (var candidate : parts) {
+            var body = candidate.getAsJsonObject();
+            if (body == row || body.has("rotation")) continue;
+            var a = body.getAsJsonArray("from");
+            var b = body.getAsJsonArray("to");
+            double gap = hi.get(2).getAsDouble() - b.get(2).getAsDouble();
+            double px = lo.get(0).getAsDouble() + x, py = lo.get(1).getAsDouble() + y;
+            if (gap > 0
+                && gap <= .02
+                && a.get(0).getAsDouble() <= px
+                && px <= b.get(0).getAsDouble()
+                && a.get(1).getAsDouble() <= py
+                && py <= b.get(1).getAsDouble()) {
+              supported = true;
+              break;
+            }
+          }
+          require(supported, "The dial rests on its backing across the entire display: " + id);
+        }
+    }
+    require(displays > 0, "Native display remains visible: " + id);
   }
 
   private static void verifyOvergeared(Path assets) throws IOException {

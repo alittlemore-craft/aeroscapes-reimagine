@@ -1,0 +1,8 @@
+{
+  "values": [
+    "#minecraft:moss_replaceable"
+  ],
+  "remove": [
+    "#aeroscapes_reimagine:weatherable_masonry"
+  ]
+}

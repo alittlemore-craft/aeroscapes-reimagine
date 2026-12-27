@@ -1,12 +1,12 @@
 name = "A Little More: Held Models"
-filename = "held_models-neoforge-1.21.1-0.1.0.alpha.8.jar"
+filename = "held_models-neoforge-1.21.1-0.1.0.alpha.9.jar"
 side = "client"
 
 [download]
-url = "https://github.com/alittlemore-craft/held-models/releases/download/v0.1.0.alpha.8/held_models-neoforge-1.21.1-0.1.0.alpha.8.jar"
+url = "https://github.com/alittlemore-craft/held-models/releases/download/v0.1.0.alpha.9/held_models-neoforge-1.21.1-0.1.0.alpha.9.jar"
 hash-format = "sha512"
-hash = "7da62eeb369667a038ccd9b847a5a7549d76b7c4d8c297628c00b16ca0b5fdc8308c4d2316dd4b3762d92e3630113fa1b2cfd14577e0b895ca57c1f5d2744e1d"
+hash = "a9127bc1353fda18e4d6096c687664a7912d9cc077f98dab17098a188f904438707db7d5402eacdf3851853e5eb3345950a2ff3d4287cbaecfd7c5ae56c649b4"
 
 [source.github]
 repository = "alittlemore-craft/held-models"
-tag = "v0.1.0.alpha.8"
+tag = "v0.1.0.alpha.9"

@@ -35,6 +35,12 @@ public final class EquipmentCatalogRegression {
               + "|CameraItem|InterplanarProjector|InstrumentItem|SpectreBoundSpyglass|KeyItem|GliderItem).*");
   private static final Set<String> CUSTOM_IDS =
       Set.of(
+          "endurance:climbing_pick",
+          "endurance:reinforced_climbing_pick",
+          "endurance:safety_tether",
+          "endurance:reinforced_safety_tether",
+          "endurance:zipline_trolley",
+          "endurance:reinforced_zipline_trolley",
           "chipped:saw",
           "quark:trowel",
           "quark:hammer",

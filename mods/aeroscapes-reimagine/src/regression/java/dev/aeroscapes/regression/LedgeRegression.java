@@ -33,6 +33,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -65,6 +66,7 @@ final class LedgeRegression {
                 .defaultBlockState(),
             2);
       }
+      ladders(level, lip.above(2));
       level.setBlock(lip.north().below(2), Blocks.STONE.defaultBlockState(), 2);
       batchedJump(level, lip, false);
       batchedJump(level, lip, true);
@@ -127,6 +129,46 @@ final class LedgeRegression {
     player.connection.resetPosition();
   }
 
+  private static void ladders(ServerLevel level, BlockPos lip) {
+    var center = Vec3.atBottomCenterOf(lip);
+    try (var session =
+        TestShipPlayerSession.create(level, UUID.randomUUID(), "Rungs", center, null)) {
+      prepareMovement(session);
+      var player = session.player;
+      for (var out : Direction.Plane.HORIZONTAL) {
+        var backing = lip.relative(out.getOpposite());
+        var ladder = Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, out);
+        for (int dy = -1; dy <= 1; dy++) {
+          level.setBlock(backing.above(dy), Blocks.STONE.defaultBlockState(), 2);
+          level.setBlock(lip.above(dy), ladder, 2);
+        }
+        var normal = Vec3.atLowerCornerOf(out.getNormal());
+        var along = Vec3.atLowerCornerOf(out.getClockWise().getNormal());
+        var front = center.add(0, 1 - player.getBbHeight() * .96, 0);
+        for (int sign : new int[] {-1, 1}) {
+          reset(session, lip);
+          player.setPos(front.add(normal.scale(.39 - .3125)).add(along.scale(sign * .52)));
+          player.setYRot(out.getOpposite().toYRot() + sign * 30);
+          tick(session, CATCH);
+          require(!Ledges.hanging(player), "Caught continuous ladder at " + out + " edge " + sign);
+        }
+        var ledge = lip.relative(out.getClockWise());
+        level.setBlock(ledge, Blocks.STONE.defaultBlockState(), 2);
+        reset(session, lip);
+        player.setPos(front.add(normal.scale(.89)).add(along));
+        player.setYRot(out.getOpposite().toYRot());
+        tick(session, CATCH);
+        require(Ledges.hanging(player), "Ladder suppressed adjacent ledge " + out);
+        reset(session, lip);
+        level.setBlock(ledge, Blocks.AIR.defaultBlockState(), 2);
+        for (int dy = -1; dy <= 1; dy++) {
+          level.setBlock(lip.above(dy), Blocks.AIR.defaultBlockState(), 2);
+          level.setBlock(backing.above(dy), Blocks.AIR.defaultBlockState(), 2);
+        }
+      }
+    }
+  }
+
   private static void batchedJump(ServerLevel level, BlockPos lip, boolean reach) {
     var base = Vec3.atLowerCornerOf(lip).add(.5, -1, -.45);
     try (var session =
@@ -153,6 +195,13 @@ final class LedgeRegression {
       }
       require(Ledges.hanging(player), "Missed a reachable lip between server ticks");
       require(state(session).motion() == Motion.HANG, "The catch also launched the climber");
+      for (int i = 1; i <= 10; i++) {
+        tick(session, CATCH);
+        var waiting = state(session);
+        require(
+            waiting.motion() == Motion.HANG && waiting.readiness() == 0 && waiting.progress() == 0,
+            "Solo preparation started during the pause at " + i);
+      }
       for (int i = 1; i <= 10; i++) {
         tick(session, CATCH);
         var preparing = state(session);
@@ -199,7 +248,7 @@ final class LedgeRegression {
       require(Math.abs(player.getY() - base.y - .42) < .001, "Rejected stair approach");
       tick(session, CATCH);
       require(Ledges.hanging(player) && player.getY() >= base.y, "Missed the 1.5 block tread");
-      for (int i = 0; i < 38; i++) {
+      for (int i = 0; i < 48; i++) {
         tick(session, CATCH);
         require(
             level.noCollision(player, player.getBoundingBox().deflate(1.e-5)),
@@ -457,7 +506,7 @@ final class LedgeRegression {
         "The handhold did not follow the wall");
     var ceiling = lip.above(2);
     player.serverLevel().setBlock(ceiling, Blocks.STONE.defaultBlockState(), 2);
-    for (int i = 0; i < 11; i++) tick(climber, CATCH);
+    for (int i = 0; i < 19; i++) tick(climber, CATCH);
     require(state(climber).blocked(), "Blocked grip reported completion");
     tick(climber, RELEASE);
     var cancelled = state(climber);

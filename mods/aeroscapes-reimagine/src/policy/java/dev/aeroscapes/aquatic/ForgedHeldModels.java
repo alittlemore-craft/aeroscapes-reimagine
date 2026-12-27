@@ -35,6 +35,7 @@ final class ForgedHeldModels {
       add(assets, output, metal + "_hammer", hammer("minecraft:block/" + block + "_block", false));
     }
     addNether(assets, output);
+    ForgedHeadPaint.addResources(assets, output);
     for (var finish : Finish.values()) {
       output.put(
           assets.resolve("aeroscapes_reimagine/textures/item/equipment/" + finish.tile() + ".png"),
@@ -87,7 +88,7 @@ final class ForgedHeldModels {
       JsonObject mesh,
       String... additionalContexts) {
     if (namespace.equals("betterend") || namespace.equals("betternether")) {
-      Finish.apply(item, mesh);
+      if (!ForgedHeadPaint.apply(item, mesh)) Finish.apply(item, mesh);
     }
     Path root = assets.resolve(namespace);
     String held = "item/equipment/held/" + item;
@@ -441,6 +442,14 @@ final class ForgedHeldModels {
       display.add(context, transform);
     }
     HeldItemModels.anchorHeld(display, new Vector3f(8, gripY, 8), new Vector3f(0, -.25f, 1.5f));
+    // Punchy's shovel pose turns the depth offset across the fist.
+    if (kind.equals("shovel")) {
+      for (String hand : List.of("thirdperson_righthand", "thirdperson_lefthand")) {
+        var offset = display.getAsJsonObject(hand).getAsJsonArray("translation");
+        offset.set(0, new com.google.gson.JsonPrimitive(-.23));
+        offset.set(2, new com.google.gson.JsonPrimitive(2.12));
+      }
+    }
     return display;
   }
 

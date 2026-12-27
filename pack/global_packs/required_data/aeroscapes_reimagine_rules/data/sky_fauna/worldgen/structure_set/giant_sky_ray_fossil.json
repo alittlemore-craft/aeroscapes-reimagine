@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "sky_fauna:giant_sky_ray_fossil",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 24,
+    "separation": 12,
+    "salt": 36217839
+  }
+}

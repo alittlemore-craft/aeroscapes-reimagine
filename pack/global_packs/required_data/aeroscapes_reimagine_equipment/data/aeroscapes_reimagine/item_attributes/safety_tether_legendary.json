@@ -1,0 +1,13 @@
+{
+  "id": "aeroscapes_reimagine:safety_tether_legendary",
+  "verifiers": [
+    {
+      "tag": "aeroscapes_reimagine:equipment_quality/safety_tether"
+    }
+  ],
+  "weight": 0,
+  "style": {
+    "color": "gold"
+  },
+  "attributes": []
+}

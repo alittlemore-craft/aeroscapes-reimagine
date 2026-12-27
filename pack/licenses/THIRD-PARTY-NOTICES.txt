@@ -621,10 +621,10 @@ META-INF/NOTICE.txt, META-INF/localization-sources.json and corresponding source
 
 Owned equipment artwork: original deterministic Java pixel materials, cuboid
 and OBJ models, GPL-3.0-or-later; generator source accompanies the owned mod.
-Held Models supplies its original vanilla hand geometry, use states and display
-transforms. Pack adapters retain the modeled equipment and use installed vanilla
-and provider resources through their resource identifiers. Exact provider
-attribution remains with the corresponding unchanged downloads.
+Held Models supplies the hand geometry, use states, provider adapters and
+display transforms. Native resources resolve against the installed mods.
+See META-INF/PROVIDER-NOTICES.txt inside Held Models for the artwork credits
+and separate terms. The corresponding provider downloads remain unchanged.
 
 Owned Sun and Moon artwork: original golden Sun and cool blue eight-phase Moon,
 GPL-3.0-or-later. AI-assisted deterministic vector composition uses no third-party

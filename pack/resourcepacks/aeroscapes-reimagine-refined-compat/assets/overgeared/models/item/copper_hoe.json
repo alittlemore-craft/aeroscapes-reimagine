@@ -1,7 +1,0 @@
-{
-  "loader": "neoforge:separate_transforms",
-  "gui_light": "front",
-  "base": {"parent": "minecraft:item/handheld", "textures": {"layer0": "overgeared:item/copper_hoe"}},
-  "textures": {"layer0": "overgeared:item/copper_hoe", "particle": "#layer0"},
-  "perspectives": {"firstperson_righthand": {"parent": "overgeared:item/equipment/held/copper_hoe"}, "firstperson_lefthand": {"parent": "overgeared:item/equipment/held/copper_hoe"}, "thirdperson_righthand": {"parent": "overgeared:item/equipment/held/copper_hoe"}, "thirdperson_lefthand": {"parent": "overgeared:item/equipment/held/copper_hoe"}}
-}

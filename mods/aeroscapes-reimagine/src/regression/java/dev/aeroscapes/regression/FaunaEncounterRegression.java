@@ -88,13 +88,8 @@ public final class FaunaEncounterRegression {
       clock.setGameTime(300);
       opportunities(level);
       var rays = level.getEntitiesOfClass(SkyRay.class, neighborhood);
-      var adult = rays.stream().filter(ray -> !ray.isCalf()).findFirst().orElseThrow();
+      var adult = SkyRayFlightRegression.verifyFormation(rays);
       var jellies = level.getEntitiesOfClass(CloudJelly.class, neighborhood);
-      require(
-          rays.size() <= 2
-              && rays.stream().filter(ray -> !ray.isCalf()).count() == 1
-              && adult.getSpawnType() == MobSpawnType.NATURAL,
-          "Repeated opportunities yield one adult ray with at most one calf");
       verifyColony(jellies);
       require(
           adult.getZ() > observer.z
@@ -147,7 +142,19 @@ public final class FaunaEncounterRegression {
             && jellies.stream().filter(jelly -> jelly.getBbWidth() < 2).count()
                 == jellies.size() - 1,
         "The colony has small and larger bells");
+    var leader =
+        jellies.stream().max(Comparator.comparingDouble(CloudJelly::bellDiameter)).orElseThrow();
+    var slots = new java.util.HashSet<Integer>();
     for (var jelly : jellies) {
+      var saved = jelly.saveWithoutId(new CompoundTag());
+      int slot = saved.getInt("FlightSlot");
+      require(
+          leader.getUUID().equals(saved.getUUID("FlightLeader"))
+              && slots.add(slot)
+              && slot >= 0
+              && slot < jellies.size()
+              && (slot == 0) == (jelly == leader),
+          "Wave starts at the largest bell and reaches every companion once");
       require(
           jelly.getSpawnType() == MobSpawnType.NATURAL && !jelly.isPersistenceRequired(),
           "Colony members retain native natural spawn and cleanup");

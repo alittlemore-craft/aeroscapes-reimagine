@@ -9,10 +9,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.BiFunction;
+import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
@@ -22,8 +25,12 @@ import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.RandomSupport;
@@ -71,6 +78,9 @@ public final class SupportedStructure extends Structure {
     DISCOVERY_DRY_SHELTER,
     TEMPLATE_SEABED,
     GROUNDED_SURFACE,
+    LEVEL_SITE,
+    FORTIFIED_VILLAGE,
+    CABIN_CAVERN,
     CAMP_SURFACE,
     WETLAND_VILLAGE,
     MARINE_SURFACE,
@@ -103,6 +113,11 @@ public final class SupportedStructure extends Structure {
   public static final int DISCOVERY_APPROACH_LENGTH = 3;
   private static final ResourceLocation SALT_ARENA =
       ResourceLocation.parse("galosphere:pink_salt_shrine/boss_arenas/boss_arena");
+  private static final ResourceLocation SMALL_RUIN = ResourceLocation.parse("mvs:small_ruin");
+  private static final ResourceLocation OCEAN_FORTRESS =
+      ResourceLocation.parse("philipsruins:ocean_fortress");
+  private static final ResourceLocation RARE_VILLAGE =
+      ResourceLocation.parse("terralith:rare_village");
   private static final int CAMP_RELIEF = 16;
   public static final int WETLAND_STILT_DEPTH = 12;
   // The pinned surface definitions have start offsets <= 0, except coconut village's +1.
@@ -138,7 +153,7 @@ public final class SupportedStructure extends Structure {
   }
 
   private boolean embedsUnderground() {
-    return terrainCheck == TerrainCheck.CAVERN
+    return needsCavern()
         || terrainCheck == TerrainCheck.ENCLOSED
         || terrainCheck == TerrainCheck.ENCLOSED_FLOOR
         || terrainCheck == TerrainCheck.CORE_ENCLOSED
@@ -149,8 +164,26 @@ public final class SupportedStructure extends Structure {
         || terrainCheck == TerrainCheck.PORTAL_ENCLOSED;
   }
 
+  private boolean overlapsVillageCandidate(GenerationContext context) {
+    if (terrainCheck != TerrainCheck.DISCOVERY_SURFACE
+        && terrainCheck != TerrainCheck.SURFACE_FOOTPRINT) return false;
+    var registries = context.registryAccess();
+    var id = registries.registryOrThrow(Registries.STRUCTURE).getKey(this);
+    // Small ruins also roll in a shared set. Reject just this entry so its peers can retry.
+    if (!SMALL_RUIN.equals(id) && !OCEAN_FORTRESS.equals(id)) return false;
+    var villages = registries.registryOrThrow(Registries.STRUCTURE_SET).getHolder(RARE_VILLAGE);
+    if (villages.isEmpty()) return false;
+    // Test the live random spread and its own village exclusion without accessing nearby chunks.
+    var state =
+        ChunkGeneratorStructureState.createForFlat(
+            context.randomState(), context.seed(), context.biomeSource(), Stream.empty());
+    var chunk = context.chunkPos();
+    return state.hasStructureChunkInRange(villages.orElseThrow(), chunk.x, chunk.z, 3);
+  }
+
   @Override
   protected Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
+    if (overlapsVillageCandidate(context)) return Optional.empty();
     if (placementChance < 1.0F && placementDraw(context) >= placementChance)
       return Optional.empty();
     Optional<GenerationStub> nativeStub =
@@ -213,6 +246,11 @@ public final class SupportedStructure extends Structure {
       return Optional.of(new GenerationStub(stub.position(), Either.right(builder)));
     }
     if (embedsUnderground()) return fitAssembly(context, stub, builder, pieces, columns);
+    if (terrainCheck == TerrainCheck.FORTIFIED_VILLAGE) {
+      if (!supportedSurfaceRoot(context, pieces.pieces().getFirst(), columns)
+          || !VillageTerrain.connected(context, pieces, builder)) return Optional.empty();
+      return Optional.of(new GenerationStub(stub.position(), Either.right(builder)));
+    }
     if (terrainCheck == TerrainCheck.CAMP_SURFACE) {
       StructureTerrain terrain = new StructureTerrain(context);
       if (!supportedSurfaceRoot(context, pieces.pieces().getFirst(), columns)
@@ -226,7 +264,7 @@ public final class SupportedStructure extends Structure {
         return Optional.empty();
       return Optional.of(new GenerationStub(stub.position(), Either.right(builder)));
     }
-    if (terrainCheck == TerrainCheck.GROUNDED_SURFACE)
+    if (terrainCheck == TerrainCheck.GROUNDED_SURFACE || terrainCheck == TerrainCheck.LEVEL_SITE)
       return fitSurface(context, stub, builder, pieces, columns, false);
     if (terrainCheck == TerrainCheck.ANCHORED_BURIED)
       return fitAnchoredBuried(context, stub, builder, pieces, columns);
@@ -541,7 +579,7 @@ public final class SupportedStructure extends Structure {
     return Optional.empty();
   }
 
-  private static Optional<GenerationStub> fitSurface(
+  private Optional<GenerationStub> fitSurface(
       GenerationContext context,
       GenerationStub stub,
       StructurePiecesBuilder builder,
@@ -598,7 +636,9 @@ public final class SupportedStructure extends Structure {
       NoiseColumn natural = column(context, center.getX() + dx, center.getZ() + dz, columns);
       if (!solidFloor(natural.getBlock(targetFloor - 1))) continue;
       if (foundations && !supportedFoundations(pieces, terrain, dx, dy, dz)) continue;
-      if (!supportedSurfaceFootprint(pieces, dx, dy, dz, terrain)) continue;
+      if (terrainCheck == TerrainCheck.LEVEL_SITE) {
+        if (!levelSite(bounds.moved(dx, dy, dz), terrain)) continue;
+      } else if (!supportedSurfaceFootprint(pieces, dx, dy, dz, terrain)) continue;
       BlockPos target = stub.position().offset(dx, dy, dz);
       if (!context
           .validBiome()
@@ -615,6 +655,18 @@ public final class SupportedStructure extends Structure {
           new GenerationStub(stub.position().offset(dx, dy, dz), Either.right(builder)));
     }
     return Optional.empty();
+  }
+
+  // These rigid templates replace their entire ground layer, including the yard.
+  private static boolean levelSite(BoundingBox box, StructureTerrain terrain) {
+    int base = box.minY();
+    for (int x = box.minX() - 1; x <= box.maxX() + 1; x++) {
+      for (int z = box.minZ() - 1; z <= box.maxZ() + 1; z++) {
+        if (!terrain.solid(x, base - 2, z)) return false;
+        for (int y = base + 2; y <= box.maxY() + 2; y++) if (terrain.solid(x, y, z)) return false;
+      }
+    }
+    return true;
   }
 
   private static boolean supportedCamps(
@@ -731,7 +783,11 @@ public final class SupportedStructure extends Structure {
   }
 
   public boolean needsCavern() {
-    return terrainCheck == TerrainCheck.CAVERN;
+    return terrainCheck == TerrainCheck.CAVERN || terrainCheck == TerrainCheck.CABIN_CAVERN;
+  }
+
+  public CityCavern cavern(List<BoundingBox> bounds) {
+    return new CityCavern(bounds, terrainCheck == TerrainCheck.CABIN_CAVERN);
   }
 
   public boolean protectsArena() {
@@ -739,7 +795,8 @@ public final class SupportedStructure extends Structure {
   }
 
   public boolean protectsRoomFloors() {
-    return terrainCheck == TerrainCheck.BURIED_ROOMS;
+    // Rigid camps and outposts also need the natural floor preserved through CARVERS.
+    return terrainCheck == TerrainCheck.BURIED_ROOMS || terrainCheck == TerrainCheck.LEVEL_SITE;
   }
 
   public boolean protectsDiscoveryFootings() {
@@ -946,7 +1003,7 @@ public final class SupportedStructure extends Structure {
     return true;
   }
 
-  private static boolean cavernRoof(
+  private boolean cavernRoof(
       PiecesContainer pieces,
       int dx,
       int dy,
@@ -955,7 +1012,17 @@ public final class SupportedStructure extends Structure {
       IslandTerrain islands) {
     var shifted =
         pieces.pieces().stream().map(piece -> piece.getBoundingBox().moved(dx, dy, dz)).toList();
-    CityCavern cavern = new CityCavern(shifted);
+    CityCavern cavern = cavern(shifted);
+    if (terrainCheck == TerrainCheck.CABIN_CAVERN) {
+      var room = shifted.getFirst();
+      for (int x = room.minX() - 3; x <= room.maxX() + 3; x++) {
+        for (int z = room.minZ() - 3; z <= room.maxZ() + 3; z++) {
+          if (!terrain.solid(x, room.minY() - 1, z)
+              || !terrain.solid(x, room.maxY() + 6, z)
+              || !terrain.solid(x, room.maxY() + 8, z)) return false;
+        }
+      }
+    }
     int tested = 0;
     int covered = 0;
     for (int index = 0; index < shifted.size(); index++) {
@@ -1200,6 +1267,80 @@ public final class SupportedStructure extends Structure {
       ChunkPos chunk,
       PiecesContainer pieces) {
     delegate.afterPlace(level, structureManager, generator, random, bounds, chunk, pieces);
+    if (terrainCheck == TerrainCheck.LEVEL_SITE) {
+      for (var piece : pieces.pieces()) supportLowSpots(level, bounds, piece.getBoundingBox());
+    }
+  }
+
+  // Lush cave patches can cross chunk borders after the cabin's surface_structures step.
+  static void finishCabins(WorldGenRegion level, ChunkAccess chunk) {
+    for (var entry : chunk.getAllReferences().entrySet()) {
+      if (!(entry.getKey() instanceof SupportedStructure structure)
+          || structure.terrainCheck != TerrainCheck.CABIN_CAVERN) continue;
+      for (long key : entry.getValue()) {
+        var origin = new ChunkPos(key);
+        var source = level.getChunk(origin.x, origin.z, ChunkStatus.STRUCTURE_STARTS, false);
+        if (source == null) continue;
+        var start = source.getStartForStructure(structure);
+        if (start == null || !start.isValid()) continue;
+        finishCabin(level, chunk.getPos(), start.getPieces().getFirst().getBoundingBox());
+      }
+    }
+  }
+
+  private static void finishCabin(WorldGenRegion level, ChunkPos chunk, BoundingBox room) {
+    for (int x = Math.max(room.minX() - 1, chunk.getMinBlockX());
+        x <= Math.min(room.maxX() + 1, chunk.getMaxBlockX());
+        x++) {
+      for (int z = Math.max(room.minZ() - 1, chunk.getMinBlockZ());
+          z <= Math.min(room.maxZ() + 1, chunk.getMaxBlockZ());
+          z++) {
+        var feet = new BlockPos(x, room.minY(), z);
+        var ground = feet.below();
+        var floor = level.getBlockState(ground);
+        if (!floor.hasBlockEntity() && !solidFloor(floor))
+          level.setBlock(ground, Blocks.CLAY.defaultBlockState(), Block.UPDATE_CLIENTS);
+        boolean inside = room.isInside(feet);
+        // Clear entire plant stems so cutting the route cannot leave floating leaves or vines.
+        for (int y = room.minY(); y <= room.maxY() + 4; y++) {
+          var point = new BlockPos(x, y, z);
+          var state = level.getBlockState(point);
+          if (state.isAir() || state.hasBlockEntity()) continue;
+          boolean overRoof = inside && y > room.maxY() && y <= room.maxY() + 2;
+          boolean approach = !inside && y <= room.minY() + 1;
+          if (overRoof
+              || (approach
+                  && !state.is(Blocks.MOSS_CARPET)
+                  && (!state.getFluidState().isEmpty()
+                      || !state.getCollisionShape(level, point).isEmpty()))
+              || state.is(Blocks.BIG_DRIPLEAF)
+              || state.is(Blocks.BIG_DRIPLEAF_STEM)
+              || state.is(Blocks.SMALL_DRIPLEAF)
+              || (inside && state.is(BlockTags.CAVE_VINES)))
+            level.setBlock(point, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+        }
+      }
+    }
+  }
+
+  // A gentle slope may leave a one-block step over the protected natural bed.
+  private static void supportLowSpots(WorldGenLevel level, BoundingBox chunk, BoundingBox site) {
+    int y = site.minY() - 1;
+    for (int x = Math.max(site.minX(), chunk.minX());
+        x <= Math.min(site.maxX(), chunk.maxX());
+        x++) {
+      for (int z = Math.max(site.minZ(), chunk.minZ());
+          z <= Math.min(site.maxZ(), chunk.maxZ());
+          z++) {
+        BlockPos gap = new BlockPos(x, y, z);
+        if (!level.isEmptyBlock(gap) || level.isEmptyBlock(gap.above())) continue;
+        BlockState bed = level.getBlockState(gap.below());
+        if (!solidFloor(bed)) continue;
+        Block block =
+            bed.is(BlockTags.SAND) || bed.is(Blocks.SANDSTONE) ? Blocks.SANDSTONE : Blocks.DIRT;
+        level.setBlock(gap, block.defaultBlockState(), Block.UPDATE_CLIENTS);
+      }
+    }
   }
 
   @Override

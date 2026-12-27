@@ -1,0 +1,10 @@
+{
+  "values": [
+    { "id": "#immersive_weathering:mossable", "required": false },
+    { "id": "#immersive_weathering:mossy", "required": false }
+  ],
+  "remove": [
+    "minecraft:stone",
+    "immersive_weathering:mossy_stone"
+  ]
+}

@@ -4,7 +4,6 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.reflect.TypeToken;
 import com.mojang.blaze3d.vertex.PoseStack;
-import dev.aeroscapes.equipment.held.PackHeldModelMixinPlugin;
 import dev.kosmx.playerAnim.api.TransformType;
 import dev.kosmx.playerAnim.api.firstPerson.FirstPersonMode;
 import dev.kosmx.playerAnim.api.layered.IAnimation;
@@ -14,6 +13,7 @@ import dev.kosmx.playerAnim.api.layered.modifier.MirrorModifier;
 import dev.kosmx.playerAnim.core.data.KeyframeAnimation;
 import dev.kosmx.playerAnim.core.data.gson.AnimationJson;
 import dev.kosmx.playerAnim.core.util.Vec3f;
+import io.github.alittlemorecraft.held_models.HeldModelMixinPlugin;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
 import java.io.File;
 import java.io.IOException;
@@ -125,16 +125,18 @@ public final class AtmosphereContractTest {
             require(
                 ResourceLocation.parse(owner)
                     .equals(
-                        PackHeldItems.modelOwner(
+                        io.github.alittlemorecraft.held_models.ProviderItems.modelOwner(
                             ResourceLocation.parse(resource), registered::contains)),
                 resource + " follows only its registered item preference " + owner));
     var phial = ResourceLocation.parse("hexcasting:models/item/phial_largest_4.json");
     var shared = ResourceLocation.parse("hexcasting:models/item/equipment/held/staff/oak.json");
     require(
-        PackHeldItems.modelOwner(phial, ignored -> false) == null,
+        io.github.alittlemorecraft.held_models.ProviderItems.modelOwner(phial, ignored -> false)
+            == null,
         "Missing providers add no preferences");
     require(
-        PackHeldItems.modelOwner(shared, ignored -> true) == null,
+        io.github.alittlemorecraft.held_models.ProviderItems.modelOwner(shared, ignored -> true)
+            == null,
         "Shared geometry is not a selectable item model");
   }
 
@@ -376,8 +378,8 @@ public final class AtmosphereContractTest {
           "Pinned complete runtime versions enable the Diesel adapter: " + name);
     }
     require(
-        PackHeldModelMixinPlugin.shouldApplyForVersions(
-            "dev.aeroscapes.mixin.held_models.DieselHeldModelMixin", versions::get),
+        HeldModelMixinPlugin.shouldApplyForVersions(
+            "io.github.alittlemorecraft.held_models.mixin.DieselHeldModelMixin", versions::get),
         "Pinned complete runtime versions enable the Diesel held model adapter");
   }
 
@@ -572,8 +574,8 @@ public final class AtmosphereContractTest {
         "The sandpaper adapter targets only the native body draw, retaining the polishing overlay");
     Map<String, String> versions = Map.of("create", "6.0.10", "neoforge", "21.1.248");
     require(
-        PackHeldModelMixinPlugin.shouldApplyForVersions(
-            "dev.aeroscapes.mixin.held_models.SandpaperHeldModelMixin", versions::get),
+        HeldModelMixinPlugin.shouldApplyForVersions(
+            "io.github.alittlemorecraft.held_models.mixin.SandpaperHeldModelMixin", versions::get),
         "The sandpaper adapter uses the verified provider versions");
   }
 

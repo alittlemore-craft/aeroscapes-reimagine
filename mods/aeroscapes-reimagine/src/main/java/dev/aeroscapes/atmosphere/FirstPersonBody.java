@@ -175,6 +175,7 @@ public final class FirstPersonBody {
       root.animate();
     }
     anchorTorso(pass.bodyPoses(), model.body);
+    io.github.alittlemorecraft.endurance.rope.RopeClient.captureBody(pass.bodyPoses(), model);
     renderParts(model, pass.bodyPoses(), skin, light, overlay, color);
   }
 

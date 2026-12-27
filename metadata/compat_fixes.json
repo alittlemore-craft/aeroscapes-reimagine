@@ -1,6 +1,16 @@
 [
   {
     "targets": {
+      "LNytGWDc": "UjX6dr61",
+      "Vg5TIO6d": "Xe7EqzfQ",
+      "COlSi5iR": "avwWYPbG",
+      "owned:aeroscapes_reimagine": "0.1.0"
+    },
+    "files": [],
+    "reason": "Create Connected checks redstone link receivers during chunk unloading. Requesting a full chunk here can block its own unload. Check the resident block entity directly instead."
+  },
+  {
+    "targets": {
       "ofdM7yJE": "ReqQpW6c",
       "owned:aeroscapes_reimagine": "0.1.0"
     },
@@ -1587,5 +1597,16 @@
       "data/sky_fauna/tags/worldgen/biome/has_ancient_whale_fossil.json"
     ],
     "reason": "Keep the pack’s surface and underside fossil placements as its only whale fossil generation route."
+  },
+  {
+    "targets": {
+      "curseforge:245506": "9058295",
+      "owned:aeroscapes_reimagine": "0.1.0"
+    },
+    "files": [
+      "data/minecolonies/worldgen/structure/barbarian_camp.json",
+      "data/minecolonies/worldgen/structure/desert_camp.json"
+    ],
+    "reason": "Check the entire camp footprint before MineColonies levels the site. Reject steep slopes and unsupported corners that leave exposed platforms."
   }
 ]

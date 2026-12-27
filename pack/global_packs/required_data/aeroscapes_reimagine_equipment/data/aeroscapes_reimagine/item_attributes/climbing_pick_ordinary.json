@@ -1,0 +1,13 @@
+{
+  "id": "aeroscapes_reimagine:climbing_pick_ordinary",
+  "verifiers": [
+    {
+      "tag": "aeroscapes_reimagine:equipment_quality/climbing_pick"
+    }
+  ],
+  "weight": 1,
+  "style": {
+    "color": "white"
+  },
+  "attributes": []
+}

@@ -6,7 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.aeroscapes.aquatic.PreviewRaster.Quad;
 import dev.aeroscapes.aquatic.PreviewRaster.Vertex;
-import dev.aeroscapes.equipment.held.HeldEquipmentGrip;
+import io.github.alittlemorecraft.held_models.compat.HeldEquipmentGrip;
 import io.github.alittlemorecraft.sky_fauna.client.FaunaPreview;
 import java.awt.Color;
 import java.awt.Font;

@@ -36,6 +36,10 @@ public final class ItemModelResourcesTest {
   private ItemModelResourcesTest() {}
 
   public static void main(String[] arguments) throws IOException {
+    net.neoforged.fml.loading.LoadingModList.of(
+        List.of(), List.of(), List.of(), List.of(), Map.of());
+    net.minecraft.SharedConstants.tryDetectVersion();
+    net.minecraft.server.Bootstrap.bootStrap();
     var master = new AtomicBoolean(true);
     HeldModelsMod.registerPackItems(packs -> Map.of(COPPER_BUCKET, Category.BUCKETS), master::get);
     for (boolean enabled : new boolean[] {true, false, true}) {
@@ -52,6 +56,15 @@ public final class ItemModelResourcesTest {
         new MemoryPack(
             "mod/held_models:models", Map.of(COMPASS_FRAME, "held", UNRELATED, "untouched"));
     var provider = new MemoryPack("provider", Map.of(COMPASS_FRAME, "native"));
+    String tuning = "minecraft:punchy/compat/buckets.json";
+    var grip =
+        new MemoryPack(
+            "models",
+            Map.of(
+                tuning,
+                """
+                {"itemSpecific":{"provider:copper_bucket":{"armTransforms":{"left":{"offY":-0.52}}}}}
+                """));
     List<PackResources> packs = List.of(provider, builtIn);
     require(
         ItemModelResources.prepare(PackType.SERVER_DATA, packs) == packs,
@@ -63,6 +76,13 @@ public final class ItemModelResourcesTest {
     require(
         HeldModelsConfig.supportedItems().containsKey(COPPER_BUCKET), "Pack item remains editable");
     try (var manager = new MultiPackResourceManager(PackType.CLIENT_RESOURCES, selected)) {
+      var filtered = ItemModelResources.selectModels(grip, id -> false);
+      try (var models =
+          new MultiPackResourceManager(PackType.CLIENT_RESOURCES, List.of(filtered))) {
+        var json = read(models, ResourceLocation.parse(tuning));
+        require(json.contains("provider:copper_bucket") == enabled, "Pack grip follows master");
+        require(json.contains("offY") == enabled, "Pack arm transform follows master");
+      }
       require(
           manager
               .listPacks()

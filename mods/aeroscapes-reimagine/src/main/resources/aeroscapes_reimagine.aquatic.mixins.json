@@ -26,11 +26,7 @@
     "TideHookAccess"
   ],
   "client": [
-    "TideInfoPlacementMixin",
-    "ModefiteTideCastMixin",
-    "PunchyRodTypeMixin",
-    "TideRodLineMixin",
-    "TideRodPropertiesMixin"
+    "TideInfoPlacementMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -9,6 +9,7 @@ import dev.aeroscapes.sky.WhalePods;
 import dev.aeroscapes.sky.WhaleSpawnClearance;
 import io.github.alittlemorecraft.sky_fauna.SkyWhale;
 import io.github.alittlemorecraft.sky_fauna.WhaleAnatomy;
+import io.github.alittlemorecraft.sky_fauna.WhaleSize;
 import io.github.alittlemorecraft.sky_fauna.WhaleVariant;
 import io.github.alittlemorecraft.sky_fauna.Whales;
 import java.util.HashSet;
@@ -66,7 +67,7 @@ public final class WhaleEncounterRegression {
       require(
           WhaleEncounters.trySpawnNear(level, session.player, RandomSource.create(42)),
           "A lower island no longer excludes otherwise clear loaded sky");
-      var whale = whales(level, center).getFirst();
+      var whale = adults(level, center).getFirst();
       require(whale.getZ() > session.player.getZ(), "Whale appears in the forward view");
       require(WhaleSpawnClearance.clear(level, whale), "Placement clears the complete body");
       require(
@@ -74,7 +75,7 @@ public final class WhaleEncounterRegression {
           "Large whales no longer materialize within the former close ring");
       verifyLifecycle(level, session.player, whale);
       verifyRetreat(level, session.player, whale);
-      whale.discard();
+      for (var entity : whales(level, center)) entity.discard();
 
       level.getServer().getWorldData().overworldData().setGameTime(1);
       WhaleEncounters.onLevelTick(new LevelTickEvent.Post(() -> true, level));
@@ -84,14 +85,15 @@ public final class WhaleEncounterRegression {
       for (int opportunity = 0; opportunity < 40; opportunity++) {
         WhaleEncounters.onLevelTick(new LevelTickEvent.Post(() -> true, level));
       }
-      var natural = whales(level, center);
+      var natural = adults(level, center);
       require(
           natural.stream()
                   .filter(entity -> !entity.getPersistentData().hasUUID(WhalePods.LEADER))
                   .count()
               == WhaleEncounterConfig.maxNearbyWhales(),
           "Regional chance produces an encounter while the nearby cap stays bounded");
-      require(natural.size() <= 3, "A pod adds at most two companions");
+      require(natural.size() <= 3, "A pod adds at most two adult companions");
+      verifyCalves(level, center);
       for (var entity : whales(level, center)) entity.discard();
       verifyPods(level, session.player);
       verifyHabitats(level, center);
@@ -165,7 +167,8 @@ public final class WhaleEncounterRegression {
       for (int opportunity = 0; opportunity < 180 && target == null; opportunity++) {
         player.setYRot(opportunity * 137 % 360);
         WhaleEncounters.onLevelTick(event);
-        for (var whale : whales(level, origin)) {
+        verifyCalves(level, origin);
+        for (var whale : adults(level, origin)) {
           var form = whale.getVariant();
           require(
               form == WhaleHabitats.endAt(level, whale.blockPosition(), player.blockPosition()),
@@ -173,15 +176,15 @@ public final class WhaleEncounterRegression {
           require(WhaleSpawnClearance.clear(level, whale), "End whale clears its whole body");
           require(
               !whale.getPersistentData().hasUUID(WhalePods.LEADER),
-              "An End encounter places a single whale");
+              "An End encounter does not add pod companions");
           if (form == expected) target = whale;
-          else whale.discard();
+          else discardFamily(level, whale);
         }
       }
       require(target != null, "Native scheduler did not place " + expected + " near " + origin);
       for (int opportunity = 0; opportunity < 40; opportunity++) WhaleEncounters.onLevelTick(event);
       require(
-          whales(level, origin).size() == WhaleEncounterConfig.maxNearbyWhales(),
+          adults(level, origin).size() == WhaleEncounterConfig.maxNearbyWhales(),
           "End encounters respect the native nearby population cap");
 
       var restored = Whales.SKY_WHALE.get().create(level);
@@ -276,7 +279,8 @@ public final class WhaleEncounterRegression {
       SkyWhale lava = null;
       for (int opportunity = 0; opportunity < 180 && lava == null; opportunity++) {
         WhaleEncounters.onLevelTick(event);
-        for (var whale : whales(level, site.shore())) {
+        verifyCalves(level, site.shore());
+        for (var whale : adults(level, site.shore())) {
           var form = whale.getVariant();
           require(
               form == WhaleHabitats.netherAt(level, whale.blockPosition()),
@@ -296,9 +300,9 @@ public final class WhaleEncounterRegression {
               "A natural whale is visible from the shore");
           require(
               !whale.getPersistentData().hasUUID(WhalePods.LEADER),
-              "A Nether encounter places a single whale");
+              "A Nether encounter does not add pod companions");
           if (form == WhaleVariant.LAVA) lava = whale;
-          else whale.discard();
+          else discardFamily(level, whale);
         }
       }
       if (lava == null) {
@@ -307,7 +311,7 @@ public final class WhaleEncounterRegression {
       }
       for (int opportunity = 0; opportunity < 40; opportunity++) WhaleEncounters.onLevelTick(event);
       require(
-          whales(level, site.shore()).size() == WhaleEncounterConfig.maxNearbyWhales(),
+          adults(level, site.shore()).size() == WhaleEncounterConfig.maxNearbyWhales(),
           "Nether encounters respect the nearby population cap");
 
       var restored = Whales.SKY_WHALE.get().create(level);
@@ -455,6 +459,21 @@ public final class WhaleEncounterRegression {
     var saved = whale.saveWithoutId(new net.minecraft.nbt.CompoundTag());
     var restored = Whales.SKY_WHALE.get().create(level);
     require(restored != null, "Native restored whale exists");
+    for (var size : WhaleSize.values()) {
+      var sample = Whales.SKY_WHALE.get().create(level);
+      require(sample != null, "Missing sample whale");
+      sample.setSizeClass(size);
+      restored.load(sample.saveWithoutId(new CompoundTag()));
+      require(
+          restored.sizeClass() == size && Math.abs(restored.getScale() - size.factor()) < .0001,
+          "Age class and physical scale survive reloading " + size);
+    }
+    var legacy = saved.copy();
+    legacy.remove("WhaleSize");
+    restored.load(legacy);
+    require(
+        restored.sizeClass() == WhaleSize.ADULT && restored.getScale() == 1F,
+        "Older whales remain adults");
     restored.load(saved);
     require(
         restored.getVariant() == WhaleVariant.BASALT, "Ecological form survives native save/load");
@@ -527,7 +546,7 @@ public final class WhaleEncounterRegression {
     require(companions >= 1, "Open sky admits pod companions");
     var pod =
         level.getEntitiesOfClass(SkyWhale.class, leader.getBoundingBox().inflate(64)).stream()
-            .filter(entity -> entity != leader)
+            .filter(entity -> entity != leader && entity.sizeClass() != WhaleSize.CALF)
             .toList();
     require(pod.size() == companions, "Every placed companion is present");
     for (var companion : pod) {
@@ -549,7 +568,7 @@ public final class WhaleEncounterRegression {
         "The companion steers back toward its leader");
     companion.moveTo(leader.getX() + 20, leader.getY(), leader.getZ());
     require(!goal.canContinueToUse(), "A close companion leaves wandering to native drift");
-    leader.discard();
+    discardFamily(level, leader);
     require(!new WhaleCompanionGoal(companion).canUse(), "Without a leader, no following");
     for (var entity : pod) entity.discard();
   }
@@ -580,6 +599,37 @@ public final class WhaleEncounterRegression {
     } finally {
       previous.forEach(level::setBlockAndUpdate);
     }
+  }
+
+  private static void verifyCalves(ServerLevel level, BlockPos center) {
+    var parents = new HashSet<UUID>();
+    for (var calf : whales(level, center)) {
+      if (calf.sizeClass() != WhaleSize.CALF) continue;
+      var id = calf.saveWithoutId(new CompoundTag()).getUUID("WhaleParent");
+      require(
+          parents.add(id)
+              && level.getEntity(id) instanceof SkyWhale parent
+              && parent.sizeClass() == WhaleSize.ADULT
+              && parent.getVariant() == calf.getVariant()
+              && !calf.getBoundingBox().intersects(parent.getBoundingBox()),
+          "Each calf has a separate, matching adult");
+      require(WhaleSpawnClearance.clear(level, calf), "Calf clears terrain and ships");
+    }
+  }
+
+  private static void discardFamily(ServerLevel level, SkyWhale parent) {
+    for (var whale : whales(level, parent.blockPosition())) {
+      if (whale.sizeClass() == WhaleSize.CALF
+          && whale.saveWithoutId(new CompoundTag()).getUUID("WhaleParent").equals(parent.getUUID()))
+        whale.discard();
+    }
+    parent.discard();
+  }
+
+  private static java.util.List<SkyWhale> adults(ServerLevel level, BlockPos center) {
+    return whales(level, center).stream()
+        .filter(whale -> whale.sizeClass() != WhaleSize.CALF)
+        .toList();
   }
 
   private static java.util.List<SkyWhale> whales(ServerLevel level, BlockPos center) {

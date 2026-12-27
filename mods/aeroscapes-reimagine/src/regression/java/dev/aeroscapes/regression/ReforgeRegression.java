@@ -10,9 +10,11 @@ import dev.aeroscapes.equipment.armor.SpecialistArmor;
 import dev.aeroscapes.equipment.combat.RangedReforges;
 import dev.aeroscapes.magic.PreparedAbilities;
 import dev.aeroscapes.magic.SpellKnowledge;
+import dev.aeroscapes.movement.EnduranceClimbingReforge;
 import dev.aeroscapes.progression.ProgressionBridge;
 import io.github.alittlemorecraft.endurance.hook.HookItem;
 import io.github.alittlemorecraft.endurance.hook.Hooks;
+import io.github.alittlemorecraft.endurance.rope.ClimbingGearEvent;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.magic.MagicHelper;
 import io.redspace.ironsspellbooks.api.magic.SpellSelectionManager;
@@ -301,6 +303,37 @@ final class ReforgeRegression {
               TieredNeoAPI.getReforgeBaseItems(hook).contains(catalyst),
               material + " hook retains its reforge material");
         });
+    for (var action : ClimbingGearEvent.Action.values()) {
+      var family =
+          switch (action) {
+            case PICK_CLIMB -> "climbing_pick";
+            case TETHER_RECOVERY -> "safety_tether";
+            case TROLLEY_BRAKE -> "zipline_trolley";
+          };
+      for (String prefix : List.of("", "reinforced_")) {
+        var gear = registered("endurance:" + prefix + family);
+        verifyPool(gear, 1);
+        var material =
+            !prefix.isEmpty()
+                ? Items.DIAMOND
+                : action == ClimbingGearEvent.Action.TETHER_RECOVERY
+                    ? Items.LEATHER
+                    : Items.IRON_INGOT;
+        require(
+            TieredNeoAPI.getReforgeBaseItems(gear).contains(material),
+            family + " reforge material");
+        paidReforge(player, gear.getDefaultInstance());
+        var best = ranked(gear, family + "_legendary");
+        var path = ReforgeProfiles.path(best);
+        for (var used : ClimbingGearEvent.Action.values()) {
+          double expected =
+              used != action ? 1 : action == ClimbingGearEvent.Action.TETHER_RECOVERY ? 1.2 : 0.8;
+          require(
+              EnduranceClimbingReforge.multiplier(used, path) == expected,
+              family + " grade must only affect its own action");
+        }
+      }
+    }
     for (String tier : List.of("basic", "woven", "reinforced")) {
       var glider = registered("endurance:" + tier + "_glider");
       verifyPool(glider, 2);

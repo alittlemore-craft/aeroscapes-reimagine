@@ -47,7 +47,7 @@ PREVIEW_TINT ?= d49bfa
 PREVIEW_KIND ?= INGREDIENT
 PREVIEW_REFINED ?= true
 PREVIEW_ARM ?= classic
-PREVIEW_ASSETS ?= $(CURDIR)/pack/resourcepacks/aeroscapes-reimagine-refined-compat/assets
+PREVIEW_ASSETS ?= $(CURDIR)/$(MOD_PROJECT)/build/equipment-check/pack/resourcepacks/aeroscapes-reimagine-refined-compat/assets
 model-preview:
 	cd $(MOD_PROJECT) && ./gradlew --console plain modelPreview "-PpreviewSubject=$(SUBJECT)" "-PpreviewOutput=$(abspath $(PREVIEW_OUT))" "-PpreviewSize=$(PREVIEW_SIZE)" "-PpreviewFov=$(PREVIEW_FOV)" "-PpreviewTick=$(PREVIEW_TICK)" "-PpreviewTint=$(PREVIEW_TINT)" "-PpreviewKind=$(PREVIEW_KIND)" "-PpreviewRefined=$(PREVIEW_REFINED)" "-PpreviewArm=$(PREVIEW_ARM)" "-PpreviewAssets=$(abspath $(PREVIEW_ASSETS))"
 

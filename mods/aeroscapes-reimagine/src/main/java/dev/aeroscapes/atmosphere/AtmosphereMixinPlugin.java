@@ -60,7 +60,8 @@ public final class AtmosphereMixinPlugin implements IMixinConfigPlugin {
           Map.of("aspectalchemy", "2.0.0", "jade", "15.10.5+neoforge", "neoforge", "21.1.248");
     } else if (mixinClassName.startsWith("dev.aeroscapes.mixin.brewing.Aspect")) {
       versions = Map.of("aspectalchemy", "2.0.0", "neoforge", "21.1.248");
-    } else if (mixinClassName.endsWith("CreatePotionMixingMixin")) {
+    } else if (mixinClassName.endsWith("RedstoneLinkLivenessMixin")
+        || mixinClassName.endsWith("CreatePotionMixingMixin")) {
       versions = Map.of("create", "6.0.10", "neoforge", "21.1.248");
     } else if (mixinClassName.startsWith("dev.aeroscapes.mixin.brewing.")) {
       versions = Map.of("neoforge", "21.1.248");
@@ -143,7 +144,7 @@ public final class AtmosphereMixinPlugin implements IMixinConfigPlugin {
         return false;
       versions = Map.of("exposure", "1.9.19", "neoforge", "21.1.248");
     } else if (mixinClassName.startsWith("dev.aeroscapes.mixin.sky.")) {
-      versions = Map.of("sky_fauna", "0.1.0.alpha.7", "sable", "2.0.6", "neoforge", "21.1.248");
+      versions = Map.of("sky_fauna", "0.1.0.alpha.8", "sable", "2.0.6", "neoforge", "21.1.248");
     } else if (mixinClassName.endsWith("TooltipScrollBoundaryMixin")) {
       versions = Map.of("smart_tooltip_scroll", "1.1.1+1.21.1", "neoforge", "21.1.248");
     } else if (mixinClassName.endsWith("MiscTranslationFallbackMixin")) {
@@ -312,8 +313,7 @@ public final class AtmosphereMixinPlugin implements IMixinConfigPlugin {
               "15.0.140",
               "neoforge",
               "21.1.248");
-    } else if (mixinClassName.endsWith("ScrollFallbackModelMixin")
-        || mixinClassName.endsWith("IronCurioTradeMixin")) {
+    } else if (mixinClassName.endsWith("IronCurioTradeMixin")) {
       versions = Map.of("irons_spellbooks", "1.21.1-3.16.3", "neoforge", "21.1.248");
     } else if (mixinClassName.endsWith("PharaohScepterPresentationMixin")
         || mixinClassName.endsWith("PharaohScepterAnimationModeMixin")) {
@@ -461,8 +461,6 @@ public final class AtmosphereMixinPlugin implements IMixinConfigPlugin {
       versions = Map.of("neoforge", "21.1.248");
     } else if (mixinClassName.endsWith("QuiverEmfMixin")) {
       versions = Map.of("entity_model_features", "3.3.12");
-    } else if (mixinClassName.endsWith("StaffOfLifeFoilMixin")) {
-      versions = Map.of("neoforge", "21.1.248");
     } else if (mixinClassName.endsWith("BetterCombatThirdPersonMixin")) {
       versions =
           Map.of(
@@ -501,8 +499,6 @@ public final class AtmosphereMixinPlugin implements IMixinConfigPlugin {
               "3.3.12",
               "entity_texture_features",
               "7.2.6");
-    } else if (mixinClassName.endsWith("FastRodCaptureMixin")) {
-      versions = Map.of("punchy", "3.0", "flerovium", "1.1.2");
     } else if (mixinClassName.endsWith("RopeLauncherFirstPersonMixin")) {
       versions =
           Map.of(

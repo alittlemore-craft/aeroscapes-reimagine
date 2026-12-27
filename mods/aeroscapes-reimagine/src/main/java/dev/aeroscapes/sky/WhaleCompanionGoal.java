@@ -6,6 +6,7 @@ import dev.ryanhcode.sable.companion.math.BoundingBox3d;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import io.github.alittlemorecraft.sky_fauna.FaunaEncounters;
 import io.github.alittlemorecraft.sky_fauna.SkyWhale;
+import io.github.alittlemorecraft.sky_fauna.WhaleSize;
 import java.util.EnumSet;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -57,7 +58,10 @@ public final class WhaleCompanionGoal extends Goal {
 
   @Override
   public boolean canUse() {
-    if (whale.isRetreating() || !(whale.level() instanceof ServerLevel level)) return false;
+    // Calves steer toward their parent independently of the pack's pod and escort goals.
+    if (whale.sizeClass() == WhaleSize.CALF
+        || whale.isRetreating()
+        || !(whale.level() instanceof ServerLevel level)) return false;
     leader = WhalePods.leader(level, whale);
     if (leader != null) {
       double distance = whale.distanceToSqr(leader);

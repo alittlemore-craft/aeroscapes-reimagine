@@ -1,6 +1,5 @@
 package dev.aeroscapes.atmosphere;
 
-import dev.aeroscapes.equipment.held.PackBucketAdapters;
 import io.github.alittlemorecraft.held_models.HeldModelsMod;
 import io.github.alittlemorecraft.held_models.ItemModelResources;
 import net.minecraft.client.Minecraft;
@@ -18,7 +17,6 @@ public final class PresentationOptions {
   private PresentationOptions() {}
 
   public static void configureModels() {
-    PackBucketAdapters.register();
     HeldModelsMod.registerPackItems(
         PackHeldItems::discover,
         () -> !PresentationConfig.SPEC.isLoaded() || PresentationConfig.ITEM_MODELS_3D.get());

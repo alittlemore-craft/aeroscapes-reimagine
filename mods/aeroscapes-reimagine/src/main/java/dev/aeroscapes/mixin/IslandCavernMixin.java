@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Ancient cities need one open cavern before their individual templates are placed. */
+/** Open the chamber selected by the same placement policy that checked its roof. */
 @Mixin(Beardifier.class)
 public abstract class IslandCavernMixin {
   @Unique private List<CityCavern> aeroscapesReimagine$caverns = List.of();
@@ -32,8 +32,11 @@ public abstract class IslandCavernMixin {
         .forEach(
             start -> {
               caverns.add(
-                  new CityCavern(
-                      start.getPieces().stream().map(piece -> piece.getBoundingBox()).toList()));
+                  ((SupportedStructure) start.getStructure())
+                      .cavern(
+                          start.getPieces().stream()
+                              .map(piece -> piece.getBoundingBox())
+                              .toList()));
             });
     ((IslandCavernMixin) (Object) callback.getReturnValue()).aeroscapesReimagine$caverns =
         List.copyOf(caverns);

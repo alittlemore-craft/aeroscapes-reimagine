@@ -1,6 +1,6 @@
 {
   "type": "aeroscapes_reimagine:supported",
-  "terrain_check": "surface",
+  "terrain_check": "fortified_village",
   "delegate": {
     "type": "minecraft:jigsaw",
     "biomes": "#terralith:has_structure/fortified_village",

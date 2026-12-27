@@ -8,43 +8,34 @@
 
 ![Золотистое название Aeroscapes Reimagine под парящей скальной аркой, освещённой солнцем](https://raw.githubusercontent.com/alittlemore-craft/docs/main/tools/docs/src/assets/branding/mysterious-islands.webp)
 
-**Постройте корабль. Пересеките море облаков. Найдите новый дом.**
+Одиночное выживание на парящих островах. Соберите воздушный корабль в мастерской на краю утёса и отправьтесь в полёт рядом с небесными китами.
 
-Одиночное выживание в Minecraft с **Create** и **Create Aeronautics** в мире парящих островов.
+![Деревянный воздушный корабль оставляет за собой дымовую завесу](https://raw.githubusercontent.com/alittlemore-craft/docs/main/tools/docs/src/assets/evasion/airship.png)
 
-> **Проверка сборки продолжается.** У меня мало времени на проверку всех механик. Некоторые могут не работать, вести себя иначе, чем задумано, или ощущаться несбалансированными. С 1.0.0 я планирую проходить сборку сам и исправлять проблемы по мере их обнаружения. Если заметили проблему, укажите версию сборки, что ожидали, что произошло и как это повторить. [Сообщить об ошибке на GitHub](https://github.com/alittlemore-craft/aeroscapes-reimagine/issues/new?template=bug.yml)
+- 🛩️ **Корабли и мастерские.** Механизмы Create автоматизируют производство. С Create Aeronautics построенный из блоков корабль становится летающей базой.
+- 🪢 **Альпинизм и полёты.** В Endurance есть крюки-кошки, ледорубы, верёвочные переправы, зиплайны и парапланы.
 
-## 🧭 Исследуйте острова
+![Киты с вишнями и глициниями на спинах летят над островами на закате](https://raw.githubusercontent.com/alittlemore-craft/docs/main/tools/docs/src/assets/sky-fauna/crossing.jpeg)
 
-- 🏝️ **Мир над пустотой.** Ищите леса, засушливые острова, пещеры и деревни над отвесными обрывами.
-- 🪝 **Спуститесь на планере или заберитесь по тросу.** Поймайте восходящий поток, зацепитесь за скалу и добывайте руду прямо с верёвки.
-- 🏕️ **Идите на дым.** Иногда в лагере разведчиков есть указатель к рудной жиле. Дальше по пути можно найти руины или забраться на брошенный корабль.
+- 🐋 **Жизнь над облаками.** На спинах китов из Sky Fauna растут целые рощи. Снимки с камеры Exposure пополняют небесный фотожурнал.
+- 🧭 **Экспедиции.** В лагерях изыскателей встречаются указания на рудные жилы. Среди островов скрываются руины и заброшенные корабли.
 
-![Осенние деревья и зубчатые парящие острова, вид с каменного уступа](https://raw.githubusercontent.com/alittlemore-craft/docs/main/tools/docs/src/assets/screenshots/rocky-islands.webp)
+![Деревянный дом в скале на краю парящего острова](https://raw.githubusercontent.com/alittlemore-craft/docs/main/tools/docs/src/assets/screenshots/cliffside-house.webp)
 
-## 🛠️ Соберите механизмы и поднимитесь в небо
+- 🌱 **Дом на острове.** Для обустройства поселения есть скрещивание культур, кухня Farmer’s Delight, новые породы дерева и мебель.
+- ✨ **Развитие персонажа.** Раса, класс, таланты, перековка снаряжения и свитки заклинаний влияют на исследование мира и бой.
 
-- 🛩️ **Летайте на корабле, который построили сами.** Соберите по блокам лёгкий разведчик или грузовой дирижабль. Проверьте подъёмную силу, загрузите припасы и выберите место посадки.
-- ⚙️ **Запустите мастерскую Create.** Автоматизируйте выпуск нужных деталей и поручите механизмам часть работы по подготовке к вылету.
-- 🐋 **Возьмите на борт камеру.** Высматривайте небесных китов и фотографируйте их для Небесного фотожурнала.
+**Minecraft Java Edition 1.21.1 · NeoForge · Java 25**
 
-![Вид на облака и лесистые острова, между которыми можно проложить маршрут](https://raw.githubusercontent.com/alittlemore-craft/docs/main/tools/docs/src/assets/screenshots/island-panorama.webp)
+[Скачать сборку](https://github.com/alittlemore-craft/aeroscapes-reimagine/releases) · [Установка](https://alittlemore-craft.github.io/docs/ru/install/) · [Галерея](https://alittlemore-craft.github.io/docs/ru/gallery/)
 
-## 🌿 Обустройте свой остров
+Проверка сборки продолжается. [Сообщить об ошибке](https://github.com/alittlemore-craft/aeroscapes-reimagine/issues/new?template=bug.yml)
 
-- 🍲 **Вырастите, приготовьте и возьмите с собой.** Скрещивайте культуры, готовьте в Farmer’s Delight и запасайте еду к следующему вылету.
-- 🪚 **Постройте дом в скале.** Обустройте жилище или мастерскую с разными породами дерева, мебелью и деталями, которые можно вырезать под нужную форму.
-- ✨ **Развивайте то, чем занимаетесь.** Выберите расу и класс, тренируйте навыки на практике, перековывайте снаряжение и изучайте заклинания по найденным свиткам.
-
-![Деревянный дом в отвесной каменной стене парящего острова](https://raw.githubusercontent.com/alittlemore-craft/docs/main/tools/docs/src/assets/screenshots/cliffside-house.webp)
-
-**Minecraft Java Edition 1.21.1 · NeoForge · Java 25.** Начните новый мир с типом «По умолчанию». [Скачать сборку](https://github.com/alittlemore-craft/aeroscapes-reimagine/releases) · [Установка](https://alittlemore-craft.github.io/docs/ru/install/)
-
-Reimagine вырос в самостоятельный проект на основе части данных Isabel’s Aeroscapes. Otherworld D&D послужила ориентиром для развития персонажа, боя и магии. [Isabel’s Aeroscapes](https://modrinth.com/modpack/aeroscapes) · [Otherworld D&D](https://www.curseforge.com/minecraft/modpacks/otherworld-dnd) · [Авторы и лицензии](https://alittlemore-craft.github.io/docs/ru/credits/)
+Reimagine использует часть данных Isabel’s Aeroscapes и развивается независимо. На развитие персонажа, бой и магию повлияла Otherworld D&D. [Isabel’s Aeroscapes](https://modrinth.com/modpack/aeroscapes) · [Otherworld D&D](https://www.curseforge.com/minecraft/modpacks/otherworld-dnd) · [Авторы и лицензии](https://alittlemore-craft.github.io/docs/ru/credits/)
 
 <!-- description:end -->
 
-[Документация](https://alittlemore-craft.github.io/docs/ru/) · [Галерея](https://alittlemore-craft.github.io/docs/ru/gallery/) · [История изменений](https://alittlemore-craft.github.io/docs/ru/changelog/) · [Предложить идею](https://alittlemore-craft.github.io/docs/ru/suggestions/) · [Руководство разработчика](CONTRIBUTING.md)
+[Документация](https://alittlemore-craft.github.io/docs/ru/) · [История изменений](https://alittlemore-craft.github.io/docs/ru/changelog/) · [Предложить идею](https://alittlemore-craft.github.io/docs/ru/suggestions/) · [Руководство разработчика](CONTRIBUTING.md)
 
 [Сообщить об ошибке или предложить улучшение](https://github.com/alittlemore-craft/aeroscapes-reimagine/issues/new/choose) · [Доска проекта](https://github.com/orgs/alittlemore-craft/projects/2)
 

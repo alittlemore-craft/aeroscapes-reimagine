@@ -8,6 +8,7 @@ import dev.ryanhcode.sable.companion.math.BoundingBox3i;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import dev.ryanhcode.sable.sublevel.storage.SubLevelRemovalReason;
 import io.github.alittlemorecraft.sky_fauna.SkyWhale;
+import io.github.alittlemorecraft.sky_fauna.WhaleSize;
 import io.github.alittlemorecraft.sky_fauna.WhaleVariant;
 import io.github.alittlemorecraft.sky_fauna.Whales;
 import io.github.mortuusars.exposure.Exposure;
@@ -25,6 +26,8 @@ import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
@@ -111,13 +114,8 @@ final class WhalePhotographyRegression {
     whale.moveTo(center.add(36, 1, 0));
     require(level.addFreshEntity(whale), "Could not place escort whale");
     try {
-      var goal =
-          whale.goalSelector.getAvailableGoals().stream()
-              .filter(candidate -> candidate.getGoal() instanceof WhaleCompanionGoal)
-              .findFirst()
-              .orElseThrow();
-      whale.tickCount = 100 + Math.floorMod(-whale.getId(), WhaleCompanionGoal.ESCORT_CHECK_TICKS);
-      whale.getRandom().setSeed(4096);
+      familyBesideShip(player, whale, center, entry);
+      var goal = escortOpportunity(whale);
       require(goal.canUse(), "The ship must be eligible for an escort");
       goal.start();
       goal.tick();
@@ -171,6 +169,45 @@ final class WhalePhotographyRegression {
     } finally {
       player.setPos(previous);
       whale.discard();
+    }
+  }
+
+  private static WrappedGoal escortOpportunity(SkyWhale whale) {
+    whale.tickCount = 100 + Math.floorMod(-whale.getId(), WhaleCompanionGoal.ESCORT_CHECK_TICKS);
+    whale.getRandom().setSeed(4096);
+    return whale.goalSelector.getAvailableGoals().stream()
+        .filter(candidate -> candidate.getGoal() instanceof WhaleCompanionGoal)
+        .findFirst()
+        .orElseThrow();
+  }
+
+  private static void familyBesideShip(
+      ServerPlayer player, SkyWhale adult, Vec3 center, AdvancementHolder entry) {
+    var level = player.serverLevel();
+    var previous = player.position();
+    float yaw = adult.getYRot();
+    adult.setYRot(180);
+    Whales.tryAddCalf(level, adult, RandomSource.create(0));
+    var calf =
+        level
+            .getEntitiesOfClass(
+                SkyWhale.class,
+                adult.getBoundingBox().inflate(20),
+                whale -> whale.sizeClass() == WhaleSize.CALF)
+            .getFirst();
+    try {
+      var goal = escortOpportunity(calf);
+      if (goal.canUse()) {
+        goal.start();
+        goal.tick();
+      }
+      calf.aiStep();
+      player.setPos(center.add(18, 0, 72));
+      shoot(player, center.lerp(calf.getEyePosition(), .5), entry, false, calf);
+    } finally {
+      player.setPos(previous);
+      adult.setYRot(yaw);
+      calf.discard();
     }
   }
 

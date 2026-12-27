@@ -1,7 +1,0 @@
-{
-  "loader": "neoforge:separate_transforms",
-  "gui_light": "front",
-  "base": {"parent": "minecraft:item/handheld", "textures": {"layer0": "overgeared:item/copper_sword"}},
-  "textures": {"layer0": "overgeared:item/copper_sword", "particle": "#layer0"},
-  "perspectives": {"firstperson_righthand": {"parent": "overgeared:item/equipment/held/copper_sword"}, "firstperson_lefthand": {"parent": "overgeared:item/equipment/held/copper_sword"}, "thirdperson_righthand": {"parent": "overgeared:item/equipment/held/copper_sword"}, "thirdperson_lefthand": {"parent": "overgeared:item/equipment/held/copper_sword"}}
-}

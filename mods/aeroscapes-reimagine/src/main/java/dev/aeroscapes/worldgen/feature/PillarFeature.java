@@ -12,8 +12,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Plane;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.VineBlock;
@@ -22,9 +26,16 @@ import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.synth.ImprovedNoise;
 
 public final class PillarFeature extends Feature<PillarFeatureConfig> {
+  private static final ResourceLocation BASALT = ResourceLocation.parse("aeroscapes:basalt_pillar");
+  private static final ResourceLocation RAY =
+      ResourceLocation.parse("sky_fauna:giant_sky_ray_fossil");
+  private static final ResourceLocation FLYER =
+      ResourceLocation.parse("sky_fauna:long_necked_flyer_fossil");
+
   public PillarFeature(Codec<PillarFeatureConfig> codec) {
     super(codec);
   }
@@ -36,10 +47,51 @@ public final class PillarFeature extends Feature<PillarFeatureConfig> {
     LongSet pillarPositions =
         collectPositions(
             context.level(), context.origin(), parameters, context.config().maxGroundDrop());
-    fillPillar(context.level(), random, pillarPositions, context.config().checkedBlockPlacement());
+    // The constant basalt state providers consume no random draws.
+    if (!crossesFossil(context, parameters.radius(), pillarPositions)) {
+      fillPillar(
+          context.level(), random, pillarPositions, context.config().checkedBlockPlacement());
+    }
     // Even zero-length vines consume the published per-direction random draws.
     placeVines(context.level(), random, pillarPositions, parameters.vineLength());
     return true;
+  }
+
+  private static boolean crossesFossil(
+      FeaturePlaceContext<PillarFeatureConfig> context, int radius, LongSet positions) {
+    if (positions.isEmpty() || !(context.level() instanceof WorldGenRegion region)) return false;
+    var registries = region.registryAccess();
+    // ConfiguredFeature passes its config directly. FeaturePlaceContext has no key here.
+    var basalt = registries.registryOrThrow(Registries.CONFIGURED_FEATURE).get(BASALT);
+    if (basalt == null || basalt.config() != context.config()) return false;
+
+    // Raw generation precedes the bones. Read existing starts within the decoration region.
+    var structures = context.level().getLevel().structureManager().forWorldGenRegion(region);
+    var registry = registries.registryOrThrow(Registries.STRUCTURE);
+    var ray = registry.get(RAY);
+    var flyer = registry.get(FLYER);
+    int x = context.origin().getX();
+    int z = context.origin().getZ();
+    for (int cx = (x - radius) >> 4; cx <= (x + radius) >> 4; cx++) {
+      for (int cz = (z - radius) >> 4; cz <= (z + radius) >> 4; cz++) {
+        var starts =
+            structures.startsForStructure(
+                new ChunkPos(cx, cz), structure -> structure == ray || structure == flyer);
+        for (var start : starts) {
+          if (intersects(positions, start.getBoundingBox())) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  private static boolean intersects(LongSet positions, BoundingBox bounds) {
+    var iterator = positions.iterator();
+    while (iterator.hasNext()) {
+      long pos = iterator.nextLong();
+      if (bounds.isInside(BlockPos.getX(pos), BlockPos.getY(pos), BlockPos.getZ(pos))) return true;
+    }
+    return false;
   }
 
   private static PillarParameters sample(PillarFeatureConfig config, RandomSource random) {

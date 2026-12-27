@@ -10,7 +10,13 @@
           }
         },
         "check": {
-          "type": "minecraft:true"
+          "type": "minecraft:not",
+          "predicate": {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:bone_block"
+            ]
+          }
         }
       },
       {
@@ -21,15 +27,29 @@
           }
         },
         "check": {
-          "type": "minecraft:matching_blocks",
-          "blocks": [
-            "minecraft:air",
-            "minecraft:cave_air"
-          ],
-          "offset": [
-            0,
-            1,
-            0
+          "type": "minecraft:all_of",
+          "predicates": [
+            {
+              "type": "minecraft:not",
+              "predicate": {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:bone_block"
+                ]
+              }
+            },
+            {
+              "type": "minecraft:matching_blocks",
+              "blocks": [
+                "minecraft:air",
+                "minecraft:cave_air"
+              ],
+              "offset": [
+                0,
+                1,
+                0
+              ]
+            }
           ]
         }
       }

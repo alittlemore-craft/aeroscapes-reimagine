@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "sky_fauna:long_necked_flyer_fossil",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 24,
+    "separation": 12,
+    "salt": 36218517,
+    "exclusion_zone": {
+      "other_set": "sky_fauna:giant_sky_ray_fossil",
+      "chunk_count": 6
+    }
+  }
+}

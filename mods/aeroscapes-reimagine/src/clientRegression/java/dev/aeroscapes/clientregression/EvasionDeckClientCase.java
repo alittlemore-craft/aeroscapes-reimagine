@@ -59,8 +59,11 @@ final class EvasionDeckClientCase {
     new EvasionDeckClientCase(test).schedule(true);
   }
 
-  private void schedule(boolean crouch) {
-    String route = test.optionalFixtureValue("evasion-deck.route");
+  static void createWorld(ClientTest test, String name) {
+    createWorld(test, name, 145L, false);
+  }
+
+  static void createWorld(ClientTest test, String name, long seed, boolean structures) {
     Consumer<PlayerEvent.PlayerLoggedInEvent> choose = EvasionDeckClientCase::chooseGoblin;
     test.step(
         "Use a fresh goblin in the disposable world", () -> NeoForge.EVENT_BUS.addListener(choose));
@@ -70,16 +73,16 @@ final class EvasionDeckClientCase {
             test.game
                 .createWorldOpenFlows()
                 .createFreshLevel(
-                    "evasion-deck",
+                    name,
                     new LevelSettings(
-                        "Evasion deck test",
+                        name,
                         GameType.CREATIVE,
                         false,
                         Difficulty.PEACEFUL,
                         true,
                         new GameRules(),
                         WorldDataConfiguration.DEFAULT),
-                    new WorldOptions(145L, false, false),
+                    new WorldOptions(seed, structures, false),
                     registries ->
                         registries
                             .registryOrThrow(Registries.WORLD_PRESET)
@@ -103,6 +106,11 @@ final class EvasionDeckClientCase {
               && test.game.getOverlay() == null;
         });
     test.step("Stop listening for character creation", () -> NeoForge.EVENT_BUS.unregister(choose));
+  }
+
+  private void schedule(boolean crouch) {
+    String route = test.optionalFixtureValue("evasion-deck.route");
+    createWorld(test, "evasion-deck");
     test.await(
         "Prepare the launch platform",
         () ->

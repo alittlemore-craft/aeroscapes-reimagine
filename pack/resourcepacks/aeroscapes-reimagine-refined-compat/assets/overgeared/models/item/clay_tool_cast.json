@@ -1,7 +1,0 @@
-{
-  "loader": "neoforge:separate_transforms",
-  "gui_light": "front",
-  "base": {"parent": "minecraft:item/generated", "textures": {"layer0": "overgeared:item/clay_tool_cast"}},
-  "textures": {"layer0": "overgeared:item/clay_tool_cast", "particle": "#layer0"},
-  "perspectives": {"firstperson_righthand": {"parent": "overgeared:item/equipment/held/clay_tool_cast"}, "firstperson_lefthand": {"parent": "overgeared:item/equipment/held/clay_tool_cast"}, "thirdperson_righthand": {"parent": "overgeared:item/equipment/held/clay_tool_cast"}, "thirdperson_lefthand": {"parent": "overgeared:item/equipment/held/clay_tool_cast"}}
-}

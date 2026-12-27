@@ -32,9 +32,10 @@ its advancement IDs and switches its predicates to the new entity and variant
 key. Existing saves should be backed up with their matching pack before opening
 the upgraded world.
 
-Held Models includes its vanilla hand models. The artifact inventories pin
-Modefite and Puzzle for item definitions and model loading. The companion
-keeps the pack's equipment models for other mods and its Punchy adapters.
+Held Models provides the vanilla and third-party hand models, including
+optional renderers and Punchy grips. Modefite and Puzzle load the item
+definitions. The companion registers the pack's own items and master switch.
+Equipment checks combine the pinned client JAR with the pack's resources.
 
 ## Island and workshop visuals in 1.3.0
 

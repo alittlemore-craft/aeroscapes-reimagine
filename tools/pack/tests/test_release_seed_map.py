@@ -1,6 +1,7 @@
 """A missing desktop package must stop the release before any GitHub write."""
 
 import io
+import sys
 import zipfile
 from pathlib import Path
 
@@ -11,6 +12,17 @@ from aeroscapes_pack.github_api import GitHub
 from aeroscapes_pack.github_release import checksum
 from aeroscapes_pack.release_cli import checked_map_packages
 from aeroscapes_pack.release_seed_map import APPIMAGE, MACOS, PACKAGES, WINDOWS, check_map_target
+from aeroscapes_pack.runtime import run_command
+
+
+@pytest.mark.parametrize("name", PACKAGES)
+def test_native_checksum_matches_release_format(tmp_path: Path, name: str) -> None:
+    script = Path(__file__).resolve().parents[2] / "seed-map/packaging/checksum.py"
+    package = tmp_path / name
+    payload = b"\x00\r\n\xff\n"
+    package.write_bytes(payload)
+    run_command([sys.executable, str(script), str(package)])
+    assert (tmp_path / (name + ".sha256")).read_bytes() == checksum(name, payload)
 
 
 def test_map_target(tmp_path: Path) -> None:

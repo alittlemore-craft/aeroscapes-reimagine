@@ -26,6 +26,6 @@ DESKTOP
 mksquashfs "$app" "$dir/image" -noappend -no-progress -all-root -processors 2 -comp zstd
 cat "$runtime" "$dir/image" > "$dir/seed-map.AppImage"
 install -m755 "$dir/seed-map.AppImage" dist/seed-map-x86_64.AppImage
+python3 packaging/checksum.py dist/seed-map-x86_64.AppImage
 cd dist
-sha256sum seed-map-x86_64.AppImage > seed-map-x86_64.AppImage.sha256
 sha256sum --check seed-map-x86_64.AppImage.sha256

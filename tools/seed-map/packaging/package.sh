@@ -36,7 +36,7 @@ case "$host" in
     "$python" -m zipfile -c "dist/$file" "${CARGO_TARGET_DIR:-target}/release/seed-map.exe" \
       NOTICE.md COPYING fonts/OFL.txt dist/THIRD-PARTY.txt
     "$python" -m zipfile -t "dist/$file"
-    (cd dist && sha256sum "$file" > "$file.sha256")
+    "$python" packaging/checksum.py "dist/$file"
     ;;
   aarch64-apple-darwin)
     cargo test --release --locked
@@ -64,7 +64,7 @@ PLIST
     codesign --force --sign - "$app"
     codesign --verify --strict "$app"
     ditto -c -k --keepParent "$app" "dist/$file"
-    (cd dist && shasum -a 256 "$file" > "$file.sha256")
+    "$python" packaging/checksum.py "dist/$file"
     ;;
   *) echo "Unsupported target: $host" >&2; exit 1 ;;
 esac
